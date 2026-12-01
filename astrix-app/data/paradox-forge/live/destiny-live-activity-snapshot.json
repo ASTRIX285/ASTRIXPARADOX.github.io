@@ -144,7 +144,7 @@
             2006149364,
             4038464106,
             2626834038,
-            2691200658,
+            3196075844,
             3810297122
           ],
           "modifiers": [
@@ -227,10 +227,10 @@
               "icon": "/common/destiny2_content/icons/b1db6bd79264f6ed90647eec71146a63.png"
             },
             {
-              "hash": 2691200658,
-              "name": "Arc Surge",
-              "description": "{var:2189146210}% bonus to outgoing Arc damage.",
-              "icon": "/common/destiny2_content/icons/226a64add0dbb3919e3f34ae778fd9b8.png"
+              "hash": 3196075844,
+              "name": "Void Surge",
+              "description": "{var:2189146210}% bonus to outgoing Void damage.",
+              "icon": "/common/destiny2_content/icons/382ae8c952160e4272ffb0b852f55142.png"
             },
             {
               "hash": 3810297122,
@@ -366,7 +366,7 @@
               2006149364,
               4038464106,
               2626834038,
-              2691200658,
+              3196075844,
               3810297122
             ],
             "phaseHashes": [
@@ -849,7 +849,7 @@
             3307318061,
             40182179,
             2626834038,
-            2691200658,
+            3196075844,
             3810297122
           ],
           "modifiers": [
@@ -926,10 +926,10 @@
               "icon": "/common/destiny2_content/icons/b1db6bd79264f6ed90647eec71146a63.png"
             },
             {
-              "hash": 2691200658,
-              "name": "Arc Surge",
-              "description": "{var:2189146210}% bonus to outgoing Arc damage.",
-              "icon": "/common/destiny2_content/icons/226a64add0dbb3919e3f34ae778fd9b8.png"
+              "hash": 3196075844,
+              "name": "Void Surge",
+              "description": "{var:2189146210}% bonus to outgoing Void damage.",
+              "icon": "/common/destiny2_content/icons/382ae8c952160e4272ffb0b852f55142.png"
             },
             {
               "hash": 3810297122,
@@ -1039,7 +1039,7 @@
               3307318061,
               40182179,
               2626834038,
-              2691200658,
+              3196075844,
               3810297122
             ],
             "phaseHashes": [
@@ -1359,5 +1359,5 @@
       }
     }
   ],
-  "generatedAt": "2026-11-25T01:28:23Z"
+  "generatedAt": "2026-12-01T07:47:31Z"
 }
