@@ -7,7 +7,8 @@
 //     destination must be prerendering, covered (html.apx-transfer) or held behind the outgoing
 //     page (native view transition) until then;
 //   - the readiness event fires more than once;
-//   - the portal loader (ring or breach) appears on an internal move;
+//   - the entry loader (is-entry, or the retired ring or breach) appears on an internal move. The
+//     transfer screen (is-transfer, the same key art and bar, Miguel 12 Dec 2026) is the cover;
 //   - the layout jumps after the page is shown (layout shift over 0.1 in the first second).
 // It also reports the time from tap to the new page shown, per tab.
 //   SEAMLESS_ROOT=<checkout>        measure another checkout (with SEAMLESS_MEASURE_ONLY=1: no asserts)
@@ -194,5 +195,5 @@ console.log('| Tab | Width | From | Tap to new page shown | Prerendered | Frames
 for(const row of timings)console.log(`| ${row.name} | ${row.width} | ${row.from} | ${row.shownMs===null?'not shown':`${row.shownMs} ms`} | ${row.prerendered?'yes':'no'} | ${row.earlyFrames} |`);
 if(!measureOnly){
   assert.deepEqual(failures,[],`Seamless transitions:\n${failures.join('\n')}`);
-  console.log(`SEAMLESS_TRANSITIONS=PASS ${TABS.length} tool tabs at 1600 and 390: no frame before readiness, readiness once, no portal loader on internal moves, no layout jump after reveal; a failed transfer shows still recovery with retry; a tap with no hover keeps the outgoing page until the warm step finishes`);
+  console.log(`SEAMLESS_TRANSITIONS=PASS ${TABS.length} tool tabs at 1600 and 390: no frame before readiness, readiness once, no entry loader on internal moves, no layout jump after reveal; a failed transfer shows still recovery with retry; a tap with no hover keeps the outgoing page until the warm step finishes`);
 }else console.log(`SEAMLESS_TRANSITIONS=MEASURED ${failures.length} problem(s)${failures.length?`:\n${failures.join('\n')}`:''}`);

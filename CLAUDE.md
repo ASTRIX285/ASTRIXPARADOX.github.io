@@ -114,10 +114,10 @@ These rules apply to every game, tool and page. Where DESIGN.md or an older brie
 - A manual refresh control stays available. Whether it is an icon or a button is still undecided, so keep what a page already has unless a brief says otherwise.
 
 ## Tool entry and navigation rule
-- Show the portal loader only on a fresh navigation from the public entry, The Hub (/hub/, formerly /tools/). Never show its ring, its wordmark or its loading bar on internal tool transfers, reloads, history traversal or direct links.
-- Internal tool transfers show the transfer cover instead (Miguel, 14 Oct 2026): the ASTRIX X slabs over the map art with the strobe on their lit edges, and the stage label in the notched tab on the bottom edge. It lives in `astrix-portal-loader.css` (`html.apx-transfer`). Reduced motion and a failed transfer get the same X, still.
+- The entry loader (`.apx-gate.is-entry`) shows only on a fresh navigation from the public entry: The Hub (/hub/, formerly /tools/) or the Destiny 2 landing page (/tools/destiny-2/). Never on reloads, history traversal or direct links.
+- Internal tool transfers show the same screen (Miguel, 12 Dec 2026, replacing the X cover of 14 Oct): the Destiny 2 key art with the crimson to black shade from the first frame (`html.apx-transfer`), then, if the wait passes 150 ms, the gate (`.apx-gate.is-transfer`) with the ASTRIX PARADOX lockup, the real stage label, the loading bar with its percentage and the Bungie credit. It lives in `astrix-portal-loader.css` and `.js`. Reduced motion: no sheen, no easing.
 - Retain the outgoing page until the selected destination has fully rendered and reported readiness. Never show a half-built page. Reveal immediately when ready; 3 to 4 seconds is the maximum target, never an artificial delay.
-- A failed transfer exposes recovery actions without a loader animation. Preserve authentication and retry controls.
+- A failed transfer becomes the still recovery panel on the same art, with no bar or loader animation. Preserve authentication and retry controls.
 
 ## Cache keys
 - Until `perf/single-module-instances` (#415) is merged: bump `?v=` on every changed shared file and on every page and module that loads it.
