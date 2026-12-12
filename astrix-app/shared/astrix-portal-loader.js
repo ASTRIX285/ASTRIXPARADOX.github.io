@@ -88,9 +88,10 @@
   // Keep the outgoing browser snapshot visible until the destination has
   // rendered its data and decoded the images actually inside the viewport.
   var navigationTransition=null,navigationRendered=false,navigationAssets=null,navigationTimer=null,navigationRecovering=false,headerRendered=false;
-  // A slow but healthy page is revealed with its own progress at 4 s. Only a page
-  // that has still not rendered after 30 s is treated as a failure.
-  var NAVIGATION_REVEAL_MS=4000,NAVIGATION_FAILURE_MS=30000,navigationFailureTimer=null;
+  // A slow but healthy page is revealed at 1.2 s (Miguel, 12 Dec 2026; was 4 s, which left a frozen
+  // gap before Builder): the transfer screen then shows its real stage, bar and percentage. Only a
+  // page that has still not rendered after 30 s is treated as a failure.
+  var NAVIGATION_REVEAL_MS=1200,NAVIGATION_FAILURE_MS=30000,navigationFailureTimer=null;
   function navigationImageReady(image){
     if(image.complete)return image.decode?image.decode().catch(function(){}):Promise.resolve();
     return new Promise(function(resolve){

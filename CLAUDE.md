@@ -116,7 +116,7 @@ These rules apply to every game, tool and page. Where DESIGN.md or an older brie
 ## Tool entry and navigation rule
 - The entry loader (`.apx-gate.is-entry`) shows only on a fresh navigation from the public entry: The Hub (/hub/, formerly /tools/) or the Destiny 2 landing page (/tools/destiny-2/). Never on reloads, history traversal or direct links.
 - Internal tool transfers show the same screen (Miguel, 12 Dec 2026, replacing the X cover of 14 Oct): the Destiny 2 key art with the crimson to black shade from the first frame (`html.apx-transfer`), then, if the wait passes 150 ms, the gate (`.apx-gate.is-transfer`) with the ASTRIX PARADOX lockup, the real stage label, the loading bar with its percentage and the Bungie credit. It lives in `astrix-portal-loader.css` and `.js`. Reduced motion: no sheen, no easing.
-- Retain the outgoing page until the selected destination has fully rendered and reported readiness. Never show a half-built page. Reveal immediately when ready; 3 to 4 seconds is the maximum target, never an artificial delay.
+- Retain the outgoing page until the selected destination has fully rendered and reported readiness, for at most 1.2 seconds (Miguel, 12 Dec 2026); a slower destination then shows the transfer screen with its real progress. Never show a half-built page. Reveal immediately when ready; 3 to 4 seconds is the maximum target, never an artificial delay.
 - A failed transfer becomes the still recovery panel on the same art, with no bar or loader animation. Preserve authentication and retry controls.
 
 ## Cache keys

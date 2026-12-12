@@ -24,3 +24,4 @@ astrix-app/tools/test-seamless-transitions.mjs
 astrix-app/tools/test-transfer-cover.mjs
 astrix-app/tools/test-portal-single-skin.mjs
 astrix-app/tools/validate-single-loader.mjs
+astrix-app/tools/validate-portal-loader.mjs

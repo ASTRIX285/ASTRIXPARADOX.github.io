@@ -156,7 +156,7 @@ try{
  await Promise.all([transfer.waitForURL('**/*navigationFixture*',{waitUntil:'domcontentloaded'}),transfer.locator('#fixture-link').click()]);
  // Since 12 Dec 2026 (Miguel) a transfer may mount the transfer screen (is-transfer) under the held page, never the entry loader.
 assert.equal(await transfer.locator('.apx-gate:not(.is-transfer)').count(),0,'Internal transfer never mounts the entry loader');
- // Ready when the destination populated in time; on a machine too slow for that, the 4 second cap reveals it as loading.
+ // Ready when the destination populated in time; on a machine too slow for that, the 1.2 second cap reveals the transfer screen.
  // Chrome itself skips a cross-page view transition whose destination takes too long: then there is no snapshot to hold
  // and the page simply loads, which is said, not failed.
  await transfer.waitForSelector('#fixture-populated',{state:'attached'});
@@ -170,10 +170,10 @@ assert.equal(await transfer.locator('.apx-gate:not(.is-transfer)').count(),0,'In
   assert.ok(Number.isFinite(done.populated)&&Number.isFinite(done.ready),`All three marks seen (${JSON.stringify(done)})`);
   assert.ok(done.emptyWhileRendering&&done.rendering<=Math.min(done.populated,done.ready),'Native snapshot holds while destination is unpopulated');
   if(done.state==='ready')assert.ok(done.ready-done.populated<=500,`Revealed as soon as populated: ${Math.round(done.ready-done.populated)}ms after, never an artificial delay`);
-  else assert.ok(done.ready-done.rendering>=3900&&done.populated>=done.ready-50,`Slow destination: held to the 4 second cap (${Math.round(done.ready-done.rendering)}ms), then shown loading`);
+  else assert.ok(done.ready-done.rendering>=1100&&done.populated>=done.ready-50,`Slow destination: held to the 1.2 second cap (${Math.round(done.ready-done.rendering)}ms), then the transfer screen shows`);
  }
  assert.ok(Date.now()-started<=10000,`The transfer does not hang (${Date.now()-started}ms on this machine)`);
  await transfer.close();
- console.log('TOOL_ENTRY_NAVIGATION=PASS loader only from Tools, internal recovery without animation, populated snapshot transfer revealed as soon as the destination is ready, held to the 4 second cap when slow');
+ console.log('TOOL_ENTRY_NAVIGATION=PASS loader only from Tools, internal recovery without animation, populated snapshot transfer revealed as soon as the destination is ready, held to the 1.2 second cap when slow, then the transfer screen');
  console.log('PORTAL_SINGLE_SKIN=PASS five routes, one entry skin (D2 art, bar driven by set(), stage label, percentage, credit), eased below the next stage, reduced motion, late completion and recovery on the same art');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

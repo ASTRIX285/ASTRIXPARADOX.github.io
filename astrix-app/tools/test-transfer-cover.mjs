@@ -26,6 +26,7 @@ assert.match(css,/\.apx-gate\.is-transfer :is\(\.apx-stage,\.apx-credit\)\{anima
 assert.match(css,/html\.apx-transfer:has\(\.apx-gate\)::before\{display:none\}/,'The first-frame cover steps aside for the gate');
 assert.match(js,/entryPortal\?'is-entry':internalTransfer\?'is-transfer':'is-recovery'/,'A transfer mounts the same gate as the entry loader');
 assert.match(js,/function toRecovery\(\)\{if\(gate&&gate\.classList\.contains\('is-transfer'\)\)\{stopEasing\(\);gate\.classList\.remove\('is-transfer'\);gate\.classList\.add\('is-recovery'\);\}\}/,'A failed transfer becomes the still recovery screen');
+assert.match(js,/var NAVIGATION_REVEAL_MS=1200,/,'A slow move holds the old page at most 1.2 s, then the transfer screen shows (no frozen gap before Builder)');
 console.log('TRANSFER_SCREEN_SOURCE=PASS');
 
 const {warlockInventoryFixture,routeWarlockFixture}=await import(pathToFileURL(join(root,'astrix-app/tools/fixtures/warlock-inventory-fixture.mjs')).href);
