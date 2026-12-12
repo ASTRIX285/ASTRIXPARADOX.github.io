@@ -41,7 +41,7 @@
       <p class="landing-kicker">Destiny 2 tools</p>
       <h1 id="landing-title">Destiny 2 build advisor</h1>
       <p class="landing-intro">Most build tools show you what to equip. ASTRIX PARADOX explains why it works: how your subclass, weapons, armour and mods feed each other, with every claim traced back to Bungie's own data.</p>
-      <div class="landing-actions"><a class="btn-primary ax-btn-dial" data-dial="arrow" href="/astrix-app/pages/tool-intro/?game=destiny-2">Enter The Forge</a><a class="landing-text-link" href="/tools/destiny-2/dim-loadout-viewer/">Explore the DIM loadout viewer</a></div>
+      <div class="landing-actions"><a class="btn-primary ax-btn-dial" data-dial="arrow" href="/astrix-app/pages/journey/">Enter The Forge</a><a class="landing-text-link" href="/tools/destiny-2/dim-loadout-viewer/">Explore the DIM loadout viewer</a></div>
     </div>
     <figure class="landing-art"><img src="/astrix-app/shared/locations/throne-world.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The pale fortress of Savathûn's Throne World in Destiny 2"><figcaption>Savathûn's Throne World. Destiny 2 artwork by Bungie.</figcaption></figure>
   </section>
@@ -67,7 +67,65 @@
   <p class="apx-bungie-attribution">Destiny 2 content and materials are trademarks and copyrights of Bungie, Inc. ASTRIX PARADOX is not affiliated with or endorsed by Bungie.</p>
   <p class="footer-disclaimer">DIM (Destiny Item Manager) is an independent project. ASTRIX PARADOX is not affiliated with DIM or Bungie.</p>
 </footer>
+  <script type="importmap" data-module-versions>
+{"imports":{
+"/astrix-app/core/active-profile-refresh.mjs":"/astrix-app/core/active-profile-refresh.mjs?v=5006e8dadc",
+
+"/astrix-app/core/bounded-json.mjs":"/astrix-app/core/bounded-json.mjs?v=3fb7642429",
+
+"/astrix-app/core/bungie-item-identity.mjs":"/astrix-app/core/bungie-item-identity.mjs?v=b367ae7d9a",
+
+"/astrix-app/core/bungie-profile-plugs.mjs":"/astrix-app/core/bungie-profile-plugs.mjs?v=11043b9a74",
+
+"/astrix-app/core/engine-profile-client.mjs":"/astrix-app/core/engine-profile-client.mjs?v=1b554a5d4b",
+
+"/astrix-app/core/engine-profile-worker.mjs":"/astrix-app/core/engine-profile-worker.mjs?v=4bc3c00b4b",
+
+"/astrix-app/core/engine-timing.mjs":"/astrix-app/core/engine-timing.mjs?v=bed8960779",
+
+"/astrix-app/core/forge-index-transport.mjs":"/astrix-app/core/forge-index-transport.mjs?v=4c40749881",
+
+"/astrix-app/core/page-ready-contract.mjs":"/astrix-app/core/page-ready-contract.mjs?v=a5fcd4c480",
+
+"/astrix-app/core/prepared-bundle-cache.mjs":"/astrix-app/core/prepared-bundle-cache.mjs?v=843d26d6cd",
+
+"/astrix-app/core/prepared-page-client.mjs":"/astrix-app/core/prepared-page-client.mjs?v=847f187dca",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-artifact-catalog.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-artifact-catalog.mjs?v=b4dd5e6bbf",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-artifact-provenance.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-artifact-provenance.mjs?v=c08ed347fe",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-bungie-auth.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-bungie-auth.mjs?v=65fa4bd080",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-bungie-profile.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-bungie-profile.mjs?v=f55418d5d9",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-equipped-loadout.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-equipped-loadout.mjs?v=29457982b9",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-manifest-service.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-manifest-service.mjs?v=ead5c822c5",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-semantic-resolver.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-semantic-resolver.mjs?v=ee8df72e36",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-session-cache.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-session-cache.mjs?v=e8325e7602",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-capture.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-capture.mjs?v=21f11cc0fb",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-evidence.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-evidence.mjs?v=2d53a63381",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-inline.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-shooting-range-inline.mjs?v=d0f95ff0bd",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-subclass-plug-classifier.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-subclass-plug-classifier.mjs?v=3cc08a9e69",
+
+"/astrix-app/pages/guardian-workspace-v2/guardian-super-catalog.mjs":"/astrix-app/pages/guardian-workspace-v2/guardian-super-catalog.mjs?v=e21688a166",
+
+"/astrix-app/pages/guardian-workspace-v2/paradox-build-binding.mjs":"/astrix-app/pages/guardian-workspace-v2/paradox-build-binding.mjs?v=764da1b8ed",
+
+"/astrix-app/pages/guardian-workspace-v2/paradox-build-space/paradox-build-state.mjs":"/astrix-app/pages/guardian-workspace-v2/paradox-build-space/paradox-build-state.mjs?v=813c0b7d03",
+
+"/astrix-app/shared/forge-entry-warmup.mjs":"/astrix-app/shared/forge-entry-warmup.mjs?v=5738027fed"
+}}
+  </script>
 <script src="/js/main.js?v=20261005-source-quality-1"></script>
 <script src="/js/ax-brand.js?v=20260929-brand-1" defer></script>
+<script type="module" src="/astrix-app/shared/forge-entry-warmup.mjs?v=5738027fed"></script>
 </body>
 </html>

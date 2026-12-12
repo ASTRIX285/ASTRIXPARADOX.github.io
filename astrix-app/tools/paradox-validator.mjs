@@ -85,7 +85,8 @@ export const validators=[
   'validate-portal-loader.mjs',
   'validate-single-loader.mjs',
   browser('validate-single-module-urls.mjs'),
-  {name:'test-portal-single-skin.mjs',browser:true,serial:true}, // Serial: its 200 ms breach readiness window failed under load (18 Oct 2026).
+  {name:'test-portal-single-skin.mjs',browser:true,serial:true}, // Serial: it times the eased bar between stages (12 Dec 2026).
+  browser('test-forge-entry-warmup.mjs'), // feature/forge-entry-loader: landing page warm-up and Journey hand-off.
   browser('test-seamless-transitions.mjs'), // feature/seamless-tool-transitions: no frame before readiness.
   browser('test-home-browser.mjs'),
   browser('test-asset-weight.mjs'), // perf/asset-weight: no first-load image over 300 KB, no full manifest.

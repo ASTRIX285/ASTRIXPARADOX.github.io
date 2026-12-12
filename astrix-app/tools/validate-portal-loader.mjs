@@ -62,6 +62,15 @@ assert.match(portalCss,/--apx-loader-gold:var\(--apx-loader-steel\)/,'Portal gol
 assert.doesNotMatch(portalCss,/#ffd36a|#c88a26|#f0bc5c/,'Portal must not keep the retired gold treatment');
 assert.doesNotMatch(portalCss,/--apx-(?:cyan|blue|glow|deep):/,'Portal must not retain the old blue palette');
 assert.match(portalJs,/function ready\(root\)[\s\S]*?document\.fonts[\s\S]*?querySelectorAll\('img'\)[\s\S]*?requestAnimationFrame/,'Portal ready state must wait for fonts, visible images and final paint');
+// Forge entry loader (12 Dec 2026): the bar always moves, but only real stages reach a stage value.
+assert.match(portalJs,/ENTRY_STAGES=\[8,18,42,72,92,96,100\]/,'The eased bar knows the real prepared page stages');
+assert.match(portalJs,/var cap=nextStage\(pendingPct\)-1;/,'Easing stops short of the next real stage');
+assert.match(portalJs,/if\(shownPct<pendingPct\)shownPct=pendingPct;/,'Real progress always replaces the eased value');
+assert.match(portalJs,/reducedMotion\(\)\)return;/,'Reduced motion shows real values only');
+assert.match(portalJs,/aria-valuenow',String\(pendingPct\)/,'Assistive tech hears the real value, never the eased one');
+assert.match(portalCss,/prefers-reduced-motion:reduce\)\{\n  \.apx-prog-fill\{transition:none\}\n  \.apx-prog-fill::after\{animation:none;display:none\}/,'Reduced motion: no sheen and no eased fill');
+assert.match(portalJs,/notice\.textContent='Still loading Guardian data'/,'The slow notice stays, on its own line');
+assert.match(portalJs,/sessionStorage\.getItem\('astrix:forge-entry-progress:v1'\)[\s\S]*?sessionStorage\.removeItem\('astrix:forge-entry-progress:v1'\)/,'The warm-up stage is read once, then cleared');
 
 assert.doesNotMatch(mainHtml,/guardian-loading-gate|guardianLoadingProgress|data-lit-edges/,'Main legacy red-diamond gate must be removed');
 assert.doesNotMatch(buildHtml,/build-loading-gate|buildLoadingProgress|data-lit-edges/,'Build legacy hex gate must be removed');

@@ -21,64 +21,97 @@
 html.apx-booting::before{content:"";position:fixed;inset:0;z-index:99998;background:#080102}
 html.apx-booting body{visibility:hidden!important}
 
-.apx-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;
-  background:#080102;transition:opacity .45s ease,visibility .45s ease;}
+.apx-gate{position:fixed;inset:0;z-index:99999;overflow:hidden;background:var(--apx-loader-black);
+  transition:opacity .45s ease,visibility .45s ease;}
 .apx-gate.is-done{opacity:0;visibility:hidden}
-.apx-gate::before{content:"";position:absolute;inset:-4px;pointer-events:none;
-  background:var(--apx-loader-art) center/cover no-repeat;filter:blur(1.5px);transform:scale(1.008)}
-.apx-gate::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 44%,rgba(186,31,18,.1) 0%,rgba(121,8,16,.34) 50%,rgba(8,1,2,.94) 100%),
-    linear-gradient(180deg,rgba(10,1,2,.32),rgba(91,4,13,.45) 58%,rgba(7,1,2,.9));}
 body.apx-loading{overflow:hidden!important}
 
-.apx-stage{--apx-portal-size:min(520px,84vw,58vh);display:grid;justify-items:center;gap:clamp(12px,2.2vh,26px);position:relative;z-index:2}
-.apx-pct{font:800 2rem bahnschrift-semicondensed,sans-serif;color:#fff;letter-spacing:.02em;
-  text-shadow:0 0 12px rgba(186,31,18,.95),0 0 28px rgba(201,201,200,.6)}
+/* ============ Forge entry loader (12 Dec 2026) ============
+   One screen for every state: Destiny 2 key art (Bungie) under a crimson to black shade, the
+   ASTRIX PARADOX lockup, then the loading bar (stage label above, percentage beside) or the
+   recovery panel, and the Bungie credit on the bottom edge. The text sits in the dark lower band,
+   clear of the Traveler. Replaces the breach X on the entry path. */
+.apx-gate{--apx-entry-art:url("/img/games/D2_JB.jpg")}
+/* The art fills the upper three quarters and fades into Forge Black, so the Traveler always sits
+   above the text band at every size. */
+.apx-art{position:absolute;inset:0;pointer-events:none;background:var(--apx-loader-black)}
+.apx-art::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;
+  background:var(--apx-entry-art) 50% 32%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)}
+.apx-art::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 100%,rgba(186,31,18,.34) 0%,rgba(115,32,34,.16) 45%,rgba(11,11,12,0) 100%),
+    linear-gradient(180deg,rgba(11,11,12,.62) 0%,rgba(11,11,12,.18) 26%,rgba(11,11,12,.12) 46%,rgba(26,8,9,.62) 66%,rgba(11,11,12,.94) 84%,var(--apx-loader-black) 100%),
+    radial-gradient(ellipse 120% 90% at 50% 45%,rgba(11,11,12,0) 55%,rgba(11,11,12,.7) 100%)}
+/* Wider than 16:9: fit the art to the height so the Traveler never drops behind the text. The art's
+   own edges are near black, so the sides fall away into the Forge Black ground. */
+@media (min-aspect-ratio:2/1){.apx-art::before{background-size:auto 100%}}
 
-.apx-portal{position:relative;width:var(--apx-portal-size);height:var(--apx-portal-size);display:grid;place-items:center;perspective:1400px}
-.apx-aura{position:absolute;width:88.5%;height:88.5%;border-radius:50%;
-  background:radial-gradient(circle,rgba(186,31,18,.36),rgba(121,8,16,.17) 48%,transparent 70%);filter:blur(20px);
-  animation:apxBreathe 1.7s ease-in-out infinite}
-.apx-tunnel{position:absolute;width:84.6%;height:84.6%;transform-style:preserve-3d}
-.apx-tunnel i{position:absolute;inset:0;margin:auto;width:100%;height:100%;border-radius:50%;
-  border:4px solid rgba(186,31,18,.58);box-shadow:0 0 36px rgba(186,31,18,.44) inset;
-  animation:apxRush 1.5s linear infinite;opacity:0}
-.apx-tunnel i:nth-child(2){animation-delay:.3s}
-.apx-tunnel i:nth-child(3){animation-delay:.6s}
-.apx-tunnel i:nth-child(4){animation-delay:.9s}
-.apx-tunnel i:nth-child(5){animation-delay:1.2s}
-.apx-ring{position:absolute;border-radius:50%}
-.apx-ring.a{width:81.5%;height:81.5%;border:2px solid rgba(186,31,18,.3);
-  border-top-color:var(--apx-loader-gold);border-right-color:var(--apx-loader-gold);
-  box-shadow:0 0 44px rgba(186,31,18,.46);animation:apxSpin 3s linear infinite}
-.apx-ring.b{width:67.7%;height:67.7%;border:2px dashed rgba(201,201,200,.42);
-  animation:apxSpinRev 4.5s linear infinite}
-.apx-prog{position:absolute;width:76.9%;height:76.9%;border-radius:50%;
-  background:conic-gradient(var(--apx-loader-gold) calc(var(--p,0)*1%),rgba(186,31,18,.13) 0);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 5px));
-          mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 5px));
-  filter:drop-shadow(0 0 12px rgba(201,201,200,.78));transition:background .1s linear}
-.apx-core{position:absolute;width:57.7%;height:57.7%;border-radius:50%;
-  background:radial-gradient(circle at 50% 46%,#160104 0%,#4b050b 42%,var(--apx-loader-crimson) 66%,var(--apx-loader-deep-red) 82%,#090102 100%);
-  box-shadow:0 0 80px rgba(186,31,18,.52),0 0 180px rgba(121,8,16,.4)}
+.apx-stage{position:absolute;left:50%;bottom:calc(var(--apx-credit-h) + clamp(28px,5.5vh,64px));transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px);width:max-content;max-width:calc(100vw - 32px)}
+.apx-gate{--apx-credit-h:clamp(44px,6vh,60px)}
+.apx-credit{position:absolute;left:50%;bottom:0;z-index:2;transform:translateX(-50%);box-sizing:border-box;width:min(760px,calc(100vw - 32px));
+  margin:0;padding:0 0 max(16px,env(safe-area-inset-bottom));min-height:var(--apx-credit-h);display:flex;align-items:flex-end;justify-content:center;
+  font:400 12px/1.5 "Barlow Semi Condensed",sans-serif;letter-spacing:.02em;color:var(--apx-loader-gold-deep);text-align:center}
 
-.apx-brandcore{position:absolute;z-index:3;display:grid;place-items:center;width:220px;height:220px}
-.apx-pulse{position:absolute;width:87%;height:87%;border-radius:50%;
-  background:radial-gradient(circle,rgba(138,138,137,.55),rgba(192,67,63,.4) 46%,transparent 72%);
-  animation:apxBrandPulse 1.1s ease-in-out infinite}
-.apx-pulse-ring{position:absolute;width:60%;height:60%;border-radius:50%;border:4px solid var(--apx-loader-gold);
-  animation:apxEmanate 1.1s ease-out infinite}
-.apx-pulse-ring.two{animation-delay:.55s}
-.apx-logo{position:relative;width:var(--apx-icon-portal-logo,7.5rem);height:auto;aspect-ratio:1;object-fit:contain;
-  filter:drop-shadow(0 0 16px rgba(138,138,137,.5))}
+/* The lockup: AX logo beside the ASTRIX wordmark, smaller than the old scene. */
+.apx-brand{display:flex;flex-direction:row;align-items:center;gap:clamp(12px,1.2vw,18px)}
+.apx-logo{display:block;width:clamp(46px,3.6vw,64px);height:auto;aspect-ratio:1;object-fit:contain}
+.apx-brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.apx-gate .apx-brand-kicker{font:600 10px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.5em;padding-left:0;color:var(--apx-loader-gold-deep)}
+.apx-gate .apx-brand-word{font:400 clamp(28px,2.4vw,40px)/1 Michroma,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.apx-gate .apx-brand em{font:400 clamp(10px,.8vw,13px)/1 Michroma,sans-serif;font-style:normal;letter-spacing:.62em;padding-left:0;color:var(--apx-loader-gold-deep)}
 
-.apx-brand{display:flex;align-items:center;gap:10px;font:800 1.05rem bahnschrift-semicondensed,sans-serif;
-  letter-spacing:.14em;color:var(--apx-loader-text)}
-.apx-brand em{font-style:normal;color:var(--apx-loader-gold)}
-.apx-status{font:600 .7rem bahnschrift-semicondensed,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8a8a89}
-.apx-auth-panel,.apx-failure-panel{display:grid;justify-items:center;gap:10px;width:min(420px,82vw);padding:18px 22px;
-  border:1px solid rgba(201,201,200,.42);border-radius:12px;background:rgba(27,2,5,.9);
-  box-shadow:0 18px 54px rgba(0,0,0,.46),inset 0 0 24px rgba(138,138,137,.05);text-align:center}
+/* The meter: stage label above, the bar centred on the screen, the percentage beside it. */
+.apx-meter{--apx-bar-w:clamp(300px,44vw,1120px);display:grid;justify-items:center;gap:12px;width:var(--apx-bar-w)}
+.apx-stage-label{min-height:1.4em;margin:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 15px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.04em;color:var(--apx-loader-text);text-shadow:0 1px 12px rgba(11,11,12,.9)}
+.apx-meter-row{position:relative;width:100%}
+.apx-prog{position:relative;display:block;width:100%;height:6px;overflow:hidden;border-radius:3px;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px #2c2c30}
+.apx-prog-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*1%);overflow:hidden;border-radius:inherit;
+  background:linear-gradient(90deg,var(--apx-loader-red) 0%,var(--apx-loader-crimson) 55%,#e6391f 100%);
+  box-shadow:0 0 14px rgba(230,57,31,.7);transition:width .35s cubic-bezier(.23,1,.32,1)}
+/* A slow sheen runs over the filled part, so the bar reads as working between stages. */
+.apx-prog-fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:140px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,225,220,.55) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-140px);animation:apxBarSheen 1.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes apxBarSheen{from{transform:translateX(-140px)}to{transform:translateX(calc(var(--apx-bar-w) + 140px))}}
+.apx-pct{position:absolute;top:50%;left:calc(100% + 16px);transform:translateY(-50%);min-width:4ch;
+  font:700 16px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--apx-loader-text)}
+.apx-slow-notice{margin:2px 0 0;font:600 13px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.04em;color:var(--apx-loader-gold-deep)}
+.apx-slow-notice[hidden]{display:none}
+
+/* Recovery (signed out, Bungie down, worker down): the same screen, the panel in place of the bar. */
+.apx-gate.is-recovery .apx-meter,.apx-gate.is-auth-required .apx-meter,.apx-gate.is-live-blocked .apx-meter{display:none}
+
+@media (max-width:640px){
+  .apx-gate{--apx-credit-h:76px}
+  .apx-stage{gap:18px}
+  .apx-meter{--apx-bar-w:80vw;gap:10px}
+  /* Phone: the label wraps above the bar, the percentage sits on its right. */
+  .apx-meter{position:relative}
+  .apx-meter-row{position:static}
+  .apx-stage-label{justify-self:stretch;box-sizing:border-box;padding-right:5ch;white-space:normal;overflow:visible;font-size:13px;line-height:1.35}
+  .apx-pct{top:0;left:auto;right:0;transform:none;min-width:0;text-align:right;font-size:14px;line-height:1.35}
+  .apx-credit{font-size:11px}
+  .apx-logo{width:40px}
+  .apx-gate .apx-brand-word{font-size:24px}
+  .apx-gate .apx-brand-kicker{font-size:9px;letter-spacing:.42em}
+  .apx-gate .apx-brand em{font-size:10px;letter-spacing:.52em}
+  .apx-auth-panel,.apx-failure-panel{box-sizing:border-box;width:min(420px,90vw);padding:14px 16px}
+}
+@media (max-height:560px){
+  .apx-stage{gap:12px}
+  .apx-gate .apx-brand-kicker{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .apx-prog-fill{transition:none}
+  .apx-prog-fill::after{animation:none;display:none}
+  .apx-brand-chrome{animation:none}
+}
+
+.apx-auth-panel,.apx-failure-panel{display:grid;justify-items:center;gap:10px;width:min(420px,82vw);padding:18px 22px;text-align:center}
 .apx-auth-panel[hidden],.apx-failure-panel[hidden]{display:none}
 /* One recovery panel on every tool page: one font, one message, Retry or Sign in as the one primary button. */
 .apx-recovery-panel{font-family:bahnschrift,"Segoe UI",sans-serif}
@@ -87,36 +120,7 @@ body.apx-loading{overflow:hidden!important}
 .apx-recovery-message{margin:0;font:600 1rem/1.5 bahnschrift,"Segoe UI",sans-serif;letter-spacing:.01em;color:#fff}
 .apx-recovery-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .apx-recovery-actions [hidden]{display:none}
-.apx-auth-button{appearance:none;min-width:210px;margin-top:4px;padding:12px 18px;border:1px solid rgba(138,138,137,.78);
-  border-radius:8px;background:linear-gradient(180deg,rgba(138,138,137,.24),rgba(192,67,63,.16));color:#fff;
-  font:800 .68rem bahnschrift-semicondensed,sans-serif;letter-spacing:.13em;cursor:pointer;
-  box-shadow:0 0 22px rgba(138,138,137,.12),inset 0 0 0 1px rgba(255,255,255,.04)}
-.apx-auth-button:hover{border-color:#d6d6d5;background:linear-gradient(180deg,rgba(138,138,137,.34),rgba(192,67,63,.24))}
-.apx-auth-button:focus-visible{outline:2px solid var(--apx-loader-gold);outline-offset:3px}
-.apx-gate.is-auth-required .apx-pct,.apx-gate.is-live-blocked .apx-pct{visibility:hidden}
-.apx-gate.is-auth-required .apx-status,.apx-gate.is-live-blocked .apx-status{color:var(--apx-loader-gold)}
-.apx-gate.is-auth-required .apx-prog,.apx-gate.is-live-blocked .apx-prog{opacity:.25}
-
-@keyframes apxSpin{to{transform:rotate(360deg)}}
-@keyframes apxSpinRev{to{transform:rotate(-360deg)}}
-@keyframes apxBreathe{50%{opacity:.7;transform:scale(1.06)}}
-@keyframes apxRush{0%{transform:scale(.12);opacity:0}25%{opacity:.9}80%{opacity:.5}100%{transform:scale(1.5);opacity:0}}
-@keyframes apxBrandPulse{0%,100%{transform:scale(.86);opacity:.65}50%{transform:scale(1.14);opacity:1}}
-@keyframes apxEmanate{0%{transform:scale(.6);opacity:.95;border-color:var(--apx-loader-gold)}
-  100%{transform:scale(1.7);opacity:0;border-color:var(--apx-loader-crimson)}}
-@media(prefers-reduced-motion:reduce){
-  .apx-tunnel i,.apx-ring,.apx-aura,.apx-pulse,.apx-pulse-ring{animation:none}
-}
-@media(max-width:640px),(max-height:760px){
-  .apx-stage{--apx-portal-size:min(380px,78vw,48vh);gap:10px}
-  .apx-gate.is-auth-required .apx-stage{--apx-portal-size:min(300px,66vw,34vh)}
-  .apx-pct{font-size:1.45rem}
-  .apx-brandcore{width:42%;height:42%}
-  .apx-logo{width:55%;height:55%}
-  .apx-brand{font-size:.88rem}
-  .apx-status{margin:0;font-size:.62rem;letter-spacing:.2em}
-  .apx-auth-panel,.apx-failure-panel{box-sizing:border-box;width:min(420px,90vw);padding:14px 16px}
-}
+.apx-auth-button{appearance:none;min-width:210px;margin-top:4px;padding:12px 18px;color:#fff;cursor:pointer}
 
 /* Native cross-document transitions retain the outgoing rendered page while
    the destination resolves. No page geometry or equipment sizes change. */
@@ -153,26 +157,6 @@ html.apx-transfer:not(.apx-transfer-label)::after{visibility:hidden}
   .apx-navigation-ready::view-transition-old(root),.apx-navigation-ready::view-transition-new(root){animation-duration:.001s}
 }
 
-
-
-
-/* Glass breach is a skin of the existing gate, not another loader. */
-.apx-breach-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.apx-breach-stage canvas{display:block;width:100%;height:100%}
-.apx-gate.is-breach{background:radial-gradient(ellipse at 50% 55%,var(--apx-loader-deep-red) 0,color-mix(in srgb,var(--apx-loader-deep-red) 22%,black) 58%,black 100%)}
-.apx-gate.is-breach::before,.apx-gate.is-breach::after{display:none}
-.apx-gate.is-breach :is(.apx-portal,.apx-pct,.apx-brand){display:none}
-.apx-gate.is-breach .apx-stage{align-self:end;padding-bottom:7vh;z-index:2}
-.apx-breach-hud{position:absolute;left:50%;top:calc(50% + 29vh);transform:translateX(-50%);display:grid;justify-items:center;gap:10px;opacity:0;transition:opacity .6s ease}
-.apx-breach-hud.is-on{opacity:1}
-.apx-breach-label{color:var(--apx-loader-gold);font:700 14px/1 bahnschrift-semicondensed,sans-serif;letter-spacing:.35em}
-.apx-breach-bar{width:180px;height:2px;overflow:hidden;background:color-mix(in srgb,var(--apx-loader-gold) 18%,transparent)}
-.apx-breach-bar span{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--apx-loader-crimson),var(--apx-loader-gold))}
-.apx-gate.is-live-blocked .apx-breach-hud,.apx-gate.is-auth-required .apx-breach-hud{display:none}
-/* A way past a failed live load. */
-.apx-gate::after{background:radial-gradient(ellipse at 50% 44%,rgba(186,31,18,.05) 0%,rgba(121,8,16,.16) 50%,rgba(8,1,2,.96) 100%),
-    linear-gradient(180deg,rgba(10,1,2,.4),rgba(40,3,7,.3) 58%,rgba(7,1,2,.94))}
-.apx-gate::before{opacity:.5}
 /* Primary tier: the Ember action fill, as every tool page's primary button. */
 .apx-recovery-panel .apx-recovery-primary{border:1px solid var(--apx-colour-action,#ba1f12);
   background:linear-gradient(180deg,var(--apx-colour-action-glow,#e6391f) 0%,var(--apx-colour-action,#ba1f12) 60%,var(--apx-colour-deep,#732022) 100%);
@@ -182,21 +166,9 @@ html.apx-transfer:not(.apx-transfer-label)::after{visibility:hidden}
 .apx-failure-panel .apx-continue-button{border-color:rgba(255,247,228,.34);background:transparent;box-shadow:none}
 .apx-failure-panel .apx-continue-button:hover{border-color:rgba(255,247,228,.7);background:rgba(255,247,228,.08)}
 
-/* Neutral first paint. Only the controller's final choice reveals a skin. */
-.apx-gate.breach-pending::before,.apx-gate.breach-pending::after{display:none}
-.apx-gate.breach-pending .apx-stage{visibility:hidden}
-.apx-gate:not(.is-breach) .apx-breach-stage{display:none}
-
-/* Transfers can expose recovery actions, never a second loading skin. */
-.apx-gate.is-recovery::before,.apx-gate.is-recovery::after{display:none}
-.apx-gate.is-recovery :is(.apx-portal,.apx-pct,.apx-brand,.apx-breach-stage){display:none}
-
-
-/* ============ ASTRIX brand skin (approved 28 Sep 2026) ============
-   Entry skin: the concept scene built by astrix-breach-loader.mjs: slabs forming
-   the X, edge strobe, chrome ASTRIX wordmark with the red X, notched loading tab.
-   Still skin (reduced motion, slow module): the same wordmark and tab, no motion.
-   No rings, no glass, no gold. */
+/* ============ ASTRIX brand faces and recovery panel ============
+   The .apx-xscene rules below belong to astrix-breach-loader.mjs, which nothing loads since the
+   Forge entry loader (12 Dec 2026). Remove them together with that module in the cleanup. */
 @font-face{font-family:"Michroma";src:url("/fonts/michroma-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow Semi Condensed";src:url("/fonts/barlow-semi-condensed-600.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow Semi Condensed";src:url("/fonts/barlow-semi-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -205,28 +177,16 @@ html.apx-transfer:not(.apx-transfer-label)::after{visibility:hidden}
 @keyframes apxXSheen{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
 
 html.apx-booting::before{background:var(--apx-loader-black)}
-.apx-gate,.apx-gate.is-breach{background:radial-gradient(900px 520px at 50% 48%,#1c0d0a 0%,var(--apx-loader-black) 55%,#060504 100%)}
-.apx-gate::before{display:none}
-.apx-gate::after{background:none}
 
-/* Wordmark shared by both skins */
-.apx-xscene-word,.apx-brand{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.apx-xscene-kicker,.apx-brand-kicker{font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.62em;padding-left:.62em;color:#c9c9c8}
-.apx-xscene-top,.apx-brand-word{font:400 clamp(52px,9.2vw,118px)/1 Michroma,sans-serif;letter-spacing:.02em;white-space:nowrap}
+/* Wordmark faces: the chrome ASTRIX with the red X */
+.apx-xscene-word{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.apx-xscene-kicker{font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.62em;padding-left:.62em;color:#c9c9c8}
+.apx-xscene-top{font:400 clamp(52px,9.2vw,118px)/1 Michroma,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .apx-xscene-chrome,.apx-brand-chrome{background:linear-gradient(100deg,#8a8a89 0%,#ffffff 22%,#c9c9c8 40%,#ffffff 50%,#6b6b6a 72%,#e9e9e8 100%);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:apxXSheen 6s ease-in-out infinite}
 .apx-xscene-top b,.apx-brand-word b{font-weight:400;color:#e6391f;-webkit-text-fill-color:#e6391f;text-shadow:0 0 18px rgba(230,57,31,.75),0 0 42px rgba(186,31,18,.45)}
-.apx-xscene-sub,.apx-brand em{font:400 clamp(16px,2.3vw,30px)/1 Michroma,sans-serif;font-style:normal;letter-spacing:.5em;padding-left:.5em;color:#8a8a89}
+.apx-xscene-sub{font:400 clamp(16px,2.3vw,30px)/1 Michroma,sans-serif;font-style:normal;letter-spacing:.5em;padding-left:.5em;color:#8a8a89}
 
-/* Still skin */
-.apx-stage{display:flex;flex-direction:column;align-items:center;gap:22px}
-.apx-portal{position:fixed;left:50%;bottom:0;width:auto;height:auto;transform:translateX(-50%);display:block;perspective:none}
-.apx-aura,.apx-tunnel,.apx-ring,.apx-core,.apx-pulse,.apx-pulse-ring,.apx-brandcore,.apx-pct{display:none}
-.apx-prog{position:relative;display:block;width:280px;height:38px;border-radius:0;-webkit-mask:none;mask:none;filter:none;
-  background:var(--apx-loader-black);clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 100%,0 100%);box-shadow:inset 0 1px 0 #2c2c30}
-.apx-prog::after{content:"";position:absolute;left:60px;right:60px;bottom:14px;height:2px;
-  background:linear-gradient(90deg,#e6391f calc(var(--p,0)*1%),#232326 0)}
-.apx-status{color:#8a8a89}
 .apx-auth-panel,.apx-failure-panel{border:0;border-radius:0;background:rgba(19,19,21,.94);
   box-shadow:inset 0 0 0 1px #2c2c30,0 18px 54px rgba(0,0,0,.5);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .apx-auth-panel strong,.apx-failure-panel strong{font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.16em}
@@ -239,7 +199,7 @@ html.apx-booting::before{background:var(--apx-loader-black)}
 .apx-failure-panel .apx-continue-button{background:linear-gradient(180deg,#28282c,#18181a);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px #46464c}
 .apx-failure-panel .apx-continue-button:hover{background:linear-gradient(180deg,#323236,#1f1f22)}
 
-/* Entry skin: the concept scene */
+/* Retired breach scene (unused, see above) */
 .apx-xscene{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
 .apx-xscene.is-on{opacity:1}
 .apx-xscene svg{position:absolute;inset:0;width:100%;height:100%}
