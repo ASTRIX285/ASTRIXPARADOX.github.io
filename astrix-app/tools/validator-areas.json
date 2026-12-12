@@ -207,7 +207,8 @@
         "validate-visible-release-state.mjs",
         "validate-public-deep-space.mjs",
         "test-aetherium-pages.mjs",
-        "test-background-prebuild.mjs"
+        "test-background-prebuild.mjs",
+        "validate-patch-watch.mjs"
       ]
     },
     "data": {
@@ -245,7 +246,8 @@
         "validate-guardian-semantics.mjs",
         "validate-weapon-rolls.mjs",
         "test-clips-design.mjs",
-        "validate-bungie-footer.mjs"
+        "validate-bungie-footer.mjs",
+        "validate-patch-watch.mjs"
       ]
     },
     "destiny": {
@@ -374,7 +376,21 @@
         "validate-live-actions-worker.mjs",
         "validate-guardian-semantics.mjs",
         "validate-weapon-perk-apply.mjs",
-        "validate-weapon-rolls.mjs"
+        "validate-weapon-rolls.mjs",
+        "validate-patch-watch.mjs"
+      ]
+    },
+    "patchWatch": {
+      "label": "Patch Watch",
+      "paths": [
+        ".github/workflows/patch-watch.yml",
+        "admin/patch-watch/",
+        "astrix-app/data/patch-watch/",
+        "astrix-app/tools/patch-watch.py",
+        "astrix-app/tools/validate-patch-watch.mjs"
+      ],
+      "suites": [
+        "validate-patch-watch.mjs"
       ]
     }
   }

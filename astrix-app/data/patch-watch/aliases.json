@@ -1,0 +1,223 @@
+{
+  "about": "Names Bungie uses in patch notes for things we hold under another name. Each alias is confirmed from the Bungie manifest: the set's items (DestinyEquipableItemSetDefinition.setItems) all carry the same collectible source string naming the raid or dungeon. A raid or dungeon alias only counts when the line also says set bonus or piece, so activity bug fixes do not match. Never add an alias the manifest does not confirm.",
+  "manifestVersion": "245114.26.10.13.2000-1-bnet.66137",
+  "checkedAt": "2026-12-12",
+  "aliases": [
+    {
+      "bungieName": "Crota's End",
+      "ourName": "Crota's Memory",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 2620550053,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Crota's End\" Raid"
+      }
+    },
+    {
+      "bungieName": "Deep Stone Crypt",
+      "ourName": "Legacy's Oath",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 774717709,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Deep Stone Crypt\" Raid"
+      }
+    },
+    {
+      "bungieName": "Duality",
+      "ourName": "Deep Explorer",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1557540933,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: Dungeon \"Duality\""
+      }
+    },
+    {
+      "bungieName": "Garden of Salvation",
+      "ourName": "Kentarch 3",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 640349758,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Garden of Salvation\" Raid"
+      }
+    },
+    {
+      "bungieName": "Ghosts of the Deep",
+      "ourName": "Taken King",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1624798568,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Ghosts of the Deep\" Dungeon"
+      }
+    },
+    {
+      "bungieName": "Grasp of Avarice",
+      "ourName": "Yearning Echo",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1507061013,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Grasp of Avarice\" Dungeon"
+      }
+    },
+    {
+      "bungieName": "King's Fall",
+      "ourName": "Oryx's Memory",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 305091568,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"King's Fall\" Raid"
+      }
+    },
+    {
+      "bungieName": "Last Wish",
+      "ourName": "Great Hunt",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 673904900,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: Last Wish raid."
+      }
+    },
+    {
+      "bungieName": "Pit of Heresy",
+      "ourName": "Apostate's Blade",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1439803506,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Pit of Heresy\" Dungeon"
+      }
+    },
+    {
+      "bungieName": "Prophecy",
+      "ourName": "CODA",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1490136267,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Prophecy\" Dungeon"
+      }
+    },
+    {
+      "bungieName": "Root of Nightmares",
+      "ourName": "Nezarec's Nightmare",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 2586994783,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Root of Nightmares\" Raid"
+      }
+    },
+    {
+      "bungieName": "Salvation's Edge",
+      "ourName": "Promised",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 2687807560,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Salvation's Edge\" Raid"
+      }
+    },
+    {
+      "bungieName": "Shattered Throne",
+      "ourName": "Techeun's Regalia",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1339137760,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Complete the \"Shattered Throne\" dungeon."
+      }
+    },
+    {
+      "bungieName": "Spire of the Watcher",
+      "ourName": "TM Custom",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1523985791,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Spire of the Watcher\" Dungeon"
+      }
+    },
+    {
+      "bungieName": "Sundered Doctrine",
+      "ourName": "Flain",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 3656317458,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: Sundered Doctrine"
+      }
+    },
+    {
+      "bungieName": "Vault of Glass",
+      "ourName": "Atheon's Memory",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 741162535,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Vault of Glass\" Raid"
+      }
+    },
+    {
+      "bungieName": "Vesper's Host",
+      "ourName": "Spacewalk",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 3639539903,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: Vesper's Host"
+      }
+    },
+    {
+      "bungieName": "Vow of the Disciple",
+      "ourName": "Resonant Fury",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 338646742,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Vow of the Disciple\" Raid"
+      }
+    },
+    {
+      "bungieName": "Warlord's Ruin",
+      "ourName": "Dark Age",
+      "requires": "set bonus|piece",
+      "source": {
+        "definition": "DestinyEquipableItemSetDefinition",
+        "hash": 1658353742,
+        "via": "DestinyCollectibleDefinition.sourceString of every item in the set",
+        "sourceString": "Source: \"Warlord's Ruin\" Dungeon"
+      }
+    }
+  ],
+  "unconfirmed": [
+    {
+      "bungieName": "Pale Heart",
+      "ourName": "First Ascent",
+      "reason": "Patch notes 9.7.0.2 call it the Pale Heart 2-piece set bonus. The manifest gives the First Ascent items no collectible source, so the name is not confirmed and no alias is added. The same line names Stack 'Em Up, which matches on its own."
+    }
+  ]
+}

@@ -545,19 +545,24 @@
       "type": "setBonus",
       "subclass": null,
       "element": null,
-      "effect": "Defeating targets with unique elemental damage types grants a stacking bonus to Transcendence-energy gains while Transcendence is inactive.\nWhile Transcendence is active, using your grenade consumes all Stack 'Em Up stacks to grant an escalating amount of grenade energy.",
+      "effect": "Defeating targets with unique elemental damage types grants stacks of Stack 'Em Up while Transcendence is inactive. Each stack grants a flat amount of both Light and Dark Transcendence energy.\nWhile Transcendence is active, using your grenade consumes all Stack 'Em Up stacks to grant an escalating amount of grenade energy.",
       "verified": true,
       "sources": [
         {
           "title": "Destiny 2 Armor Set Bonus: Full List & Effects",
           "publisher": "blueberries.gg",
           "date": "2026-07-08"
+        },
+        {
+          "title": "Destiny 2 Update 9.7.0.2",
+          "publisher": "Bungie",
+          "date": "2026-06-23"
         }
       ],
       "setBonus": {
         "twoPiece": {
           "name": "Stack 'Em Up",
-          "effect": "Defeating targets with unique elemental damage types grants a stacking bonus to Transcendence-energy gains while Transcendence is inactive.",
+          "effect": "Defeating targets with unique elemental damage types grants stacks of Stack 'Em Up while Transcendence is inactive. Each stack grants a flat amount of both Light and Dark Transcendence energy.",
           "verified": true
         },
         "fourPiece": {

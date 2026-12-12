@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "tool": "patch-watch",
+  "version": "9.7.0.1",
+  "title": "Destiny 2 Update 9.7.0.1",
+  "articleId": "blt62cb33ecff3018f8",
+  "link": "https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0_1",
+  "publishedAt": "2026-06-16T16:00:00Z",
+  "generatedAt": "2026-12-12T16:50:49Z",
+  "reviewedGameVersion": "9.7.0.3",
+  "needsManualReview": false,
+  "counts": {
+    "action": 1,
+    "check": 7,
+    "notTracked": 6,
+    "info": 33
+  },
+  "items": [
+    {
+      "grade": "ACTION",
+      "section": "General",
+      "heading": "General",
+      "line": "Changed the armor sets available in the World Pool Engram to Techsec, Swordmaster, and Bushido Sets.",
+      "matches": [
+        {
+          "name": "Swordmaster",
+          "matchedName": "Swordmaster",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[42].effect",
+          "currentText": "Damaging a target with a Sword, Glaive, or standard melee leaves them exhausted, dealing reduced damage to you and your fireteam.\nSuccessfully blocking attacks with a Sword or Glaive grants a short period of heavy damage resistance the next time you drop your guard."
+        },
+        {
+          "name": "Bushido",
+          "matchedName": "Bushido",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[4].effect",
+          "currentText": "Final blows with freshly drawn or reloaded weapons heal you.\nBow, Shotgun, or Sword final blows temporarily reduce incoming damage; damaging targets with those weapons extends the effect."
+        },
+        {
+          "name": "Techsec",
+          "matchedName": "Techsec",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[45].effect",
+          "currentText": "You deal significantly increased Kinetic damage to combatant shields, overshields, vehicles, and constructs such as barricades, turrets, and Stasis crystals.\nDefeating powerful combatants or breaking a combatant shield with Kinetic damage releases a disorienting Kinetic shockwave."
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue where Hazardous Propulsion's Exodus Rockets would not fire more than once per life when using Rally Barricade without the Shieldburst aspect equipped.",
+      "matches": [
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[138].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[139].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[140].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[141].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[142].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[143].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[177].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[201].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[217].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[244].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[369].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[511].officialDescription"
+        },
+        {
+          "name": "Rally Barricade",
+          "matchedName": "Rally Barricade",
+          "file": "astrix-app/data/armor-3-builds.json",
+          "jsonPath": "builds[2].subclassSetup.classAbility"
+        },
+        {
+          "name": "Shieldburst",
+          "matchedName": "Shieldburst",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[159].effect"
+        },
+        {
+          "name": "Shieldburst",
+          "matchedName": "Shieldburst",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[85].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue where the Shattered Throne 4-piece set bonus Truth to Power increased the damage players take.",
+      "matches": [
+        {
+          "name": "Techeun's Regalia",
+          "matchedName": "Shattered Throne",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[44].effect",
+          "alias": "Shattered Throne"
+        },
+        {
+          "name": "Queensfoil Rush",
+          "matchedName": "Shattered Throne",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[44].setBonus.twoPiece.effect",
+          "alias": "Shattered Throne"
+        },
+        {
+          "name": "Truth to Power",
+          "matchedName": "Shattered Throne",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[44].setBonus.fourPiece.effect",
+          "alias": "Shattered Throne"
+        },
+        {
+          "name": "Truth to Power",
+          "matchedName": "Truth to Power",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[44].setBonus.fourPiece.effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Titan",
+      "line": "Howl of the Storm (Aspect) > Fixed an issue where Howl of the Storm was not using the right type of Stasis Freeze on boss combatants.",
+      "matches": [
+        {
+          "name": "Howl of the Storm",
+          "matchedName": "Howl of the Storm",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[198].effect"
+        },
+        {
+          "name": "Howl of the Storm",
+          "matchedName": "Howl of the Storm",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[67].officialDescription"
+        },
+        {
+          "name": "Howl of the Storm",
+          "matchedName": "Howl of the Storm",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[95].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Warlock",
+      "line": "Heat Rises (Aspect) > Fixed a bug where Heat Rises wasn't providing the expected initial directional acceleration to Strafe and Balanced Glide.",
+      "matches": [
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[610].officialDescription"
+        },
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[611].officialDescription"
+        },
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[612].officialDescription"
+        },
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[613].officialDescription"
+        },
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[614].officialDescription"
+        },
+        {
+          "name": "Balanced Glide",
+          "matchedName": "Balanced Glide",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[615].officialDescription"
+        },
+        {
+          "name": "Heat Rises",
+          "matchedName": "Heat Rises",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[202].effect"
+        },
+        {
+          "name": "Heat Rises",
+          "matchedName": "Heat Rises",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[64].officialDescription"
+        },
+        {
+          "name": "Heat Rises",
+          "matchedName": "Heat Rises",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[10].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Artifacts",
+      "heading": "Artifact",
+      "line": "Fixed an issue that caused the Weakened Clear mod to overheat blasters when triggered instead of clearing their heat.",
+      "matches": [
+        {
+          "name": "Weakened Clear",
+          "matchedName": "Weakened Clear",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[334].effect"
+        },
+        {
+          "name": "Weakened Clear",
+          "matchedName": "Weakened Clear",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[377].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Activities",
+      "heading": "Quests and Pursuits",
+      "line": "Fixed access to Xenophage quest The Journey for players who had a full Consumables inventory when they opened the chest to receive the Strange Hive Tablet.",
+      "matches": [
+        {
+          "name": "Xenophage",
+          "matchedName": "Xenophage",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[85].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Activities",
+      "heading": "Quests and Pursuits",
+      "line": "Fixed access to Xenophage quest The Journey for players who had a full Consumables inventory when they opened the chest to receive the Strange Hive Tablet. > Affected players will now have access to the quest next time they talk to Eris on the Moon.",
+      "matches": [
+        {
+          "name": "Xenophage",
+          "matchedName": "Xenophage",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[85].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "Power and Progression",
+      "line": "Increased the power level of gear from base Sparrow Racing League rewards.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "Activities",
+      "heading": "Quests and Pursuits",
+      "line": "Changed Eris weekly Slow-Wave Disruption bounty reward to a guaranteed Tier 5 Moon weapon.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "Activities",
+      "heading": "Quests and Pursuits",
+      "line": "Changed Eris weekly Slow-Wave Disruption bounty reward to a guaranteed Tier 5 Moon weapon. > No longer grants Hymn of Desecration, due to its lack of function after the Moon reward pool updates.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "Identity and Expression",
+      "line": "The Olivaceous shader from the Monument of Triumph will now have its intended appearance, rather than that of the Winning Look shader. Its inventory icon has also been updated to correspond to the expected appearance.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "Identity and Expression",
+      "line": "The Digi-Teal shader from Dawning 2025 will now have its intended appearance again, rather than that of the New Old City shader. Its inventory icon was not impacted by this issue and remains as it was.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "Identity and Expression",
+      "line": "The Spineretted Weapon Ornament for the Cull's Shadow Exotic Weapon will now appear in the Seasonal tab of the Eververse for players who have acquired it. As of June 23, it will move to show for all players.",
+      "matches": []
+    }
+  ],
+  "issue": {
+    "title": "Patch Watch: Destiny 2 Update 9.7.0.1",
+    "needed": true,
+    "url": null
+  }
+}

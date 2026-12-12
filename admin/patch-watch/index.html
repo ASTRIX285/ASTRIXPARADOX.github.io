@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Patch Watch | ASTRIX PARADOX</title>
+  <link rel="stylesheet" href="https://use.typekit.net/tnp6kbq.css">
+  <link rel="stylesheet" href="/css/astrix-brand.css?v=20261005-live-immersion-1&amp;neutral=20261016-1&amp;capsule=20261016-1&amp;stream-capsule=20261016-1">
+  <link rel="stylesheet" href="/css/astrix-palette.css?v=20260917-approved-1&amp;gloss=20260926-1&amp;recovery=20261004-1&amp;neutral=20261016-1&amp;forge-tint=20261016-1">
+  <link rel="stylesheet" href="/css/astrix-site-typography.css?v=20260903-bahnschrift-1">
+  <link rel="stylesheet" href="/astrix-app/shared/astrix-paradox-background.css?v=20260830-global-map-background&amp;neutral=20261016-1">
+  <link rel="stylesheet" href="patch-watch.css?v=20261212-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+  <script type="module" src="patch-watch.mjs?v=20261212-1"></script>
+</head>
+<body class="ax-brand ax-map ax-stroke pw-page">
+  <header class="pw-header">
+    <a class="pw-logo" href="/" aria-label="ASTRIX PARADOX home">
+      <img src="/img/ax-logo-160.webp" width="49" height="40" alt="">
+      <span class="ax-wordmark"><span class="ax-wordmark-top">ASTRI<b>X</b></span><span class="ax-wordmark-sub">PARADOX</span></span>
+    </a>
+    <span class="pw-private">Private</span>
+  </header>
+
+  <main class="pw-main">
+    <section class="pw-hero">
+      <p class="pw-kicker">The Forge, Destiny 2</p>
+      <h1>Patch Watch</h1>
+      <p class="pw-lede">Every Destiny 2 Update from Bungie, checked against the data The Forge uses. ACTION means our text needs changing. CHECK means a fix to something we track. NOT TRACKED is a balance change to something we don't hold yet.</p>
+    </section>
+
+    <section class="pw-status ax-map-panel" aria-labelledby="pw-status-title">
+      <h2 id="pw-status-title" class="pw-visually-hidden">Version status</h2>
+      <div class="pw-stat">
+        <span class="pw-stat-label">Our reviewed version</span>
+        <span class="pw-stat-value" id="pw-reviewed">-</span>
+      </div>
+      <div class="pw-stat">
+        <span class="pw-stat-label">Bungie's latest update</span>
+        <span class="pw-stat-value" id="pw-latest">-</span>
+      </div>
+      <div class="pw-stat pw-stat-wide">
+        <span class="pw-stat-label">Status</span>
+        <span class="pw-stat-value pw-stat-note" id="pw-behind">Loading</span>
+      </div>
+      <p class="pw-updated" id="pw-updated"></p>
+    </section>
+
+    <section class="pw-filters" aria-label="Filter items">
+      <span class="ax-chip-label">Show</span>
+      <div class="ax-chip-row" role="group" aria-label="Grades">
+        <button type="button" class="ax-chip active" data-grade="ACTION" aria-pressed="true">Action</button>
+        <button type="button" class="ax-chip active" data-grade="CHECK" aria-pressed="true">Check</button>
+        <button type="button" class="ax-chip" data-grade="NOT TRACKED" aria-pressed="false">Not tracked</button>
+      </div>
+    </section>
+
+    <section class="pw-patches" id="pw-patches" aria-live="polite">
+      <p class="pw-empty">Loading patches.</p>
+    </section>
+  </main>
+
+  <footer class="apx-bungie-attribution pw-footer">Destiny 2 content and materials are trademarks and copyrights of Bungie, Inc. ASTRIX PARADOX is not affiliated with or endorsed by Bungie.</footer>
+</body>
+</html>

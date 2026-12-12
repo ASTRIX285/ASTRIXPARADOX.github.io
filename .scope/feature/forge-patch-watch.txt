@@ -1,0 +1,20 @@
+# feature/forge-patch-watch: Patch Watch job, private page, backfill from 9.7.0 and the Stack 'Em Up fix.
+.github/workflows/patch-watch.yml
+admin/patch-watch/index.html
+admin/patch-watch/patch-watch.css
+admin/patch-watch/patch-watch.mjs
+astrix-app/data/armor-3-builds.json
+astrix-app/data/armor-3-components.json
+astrix-app/data/patch-watch/aliases.json
+astrix-app/data/patch-watch/latest.json
+astrix-app/data/patch-watch/state.json
+astrix-app/data/patch-watch/reports/9.7.0.json
+astrix-app/data/patch-watch/reports/9.7.0.1.json
+astrix-app/data/patch-watch/reports/9.7.0.2.json
+astrix-app/data/patch-watch/reports/9.7.0.3.json
+astrix-app/data/patch-watch/reports/9.7.0.5.json
+astrix-app/data/patch-watch/reports/9.7.0.6.json
+astrix-app/tools/paradox-validator.mjs
+astrix-app/tools/patch-watch.py
+astrix-app/tools/validate-patch-watch.mjs
+astrix-app/tools/validator-areas.json

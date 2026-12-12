@@ -1,0 +1,129 @@
+name: Patch Watch
+
+# Checks the official Bungie news feed for new "Destiny 2 Update" articles,
+# grades every line against the data The Forge uses, writes a report under
+# astrix-app/data/patch-watch/ and opens one issue per patch that needs a look.
+# It never edits curated data. No new article means no commit and no issue.
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: Review every Update article from this version on, for example 9.7.0
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: Write the would-be issue bodies to the run summary instead of opening issues, and commit nothing
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: '17 18 * * *'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: forge-patch-watch-main
+  cancel-in-progress: false
+
+jobs:
+  patch-watch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Review new Destiny 2 patch notes
+        id: watch
+        env:
+          BUNGIE_API_KEY: ${{ secrets.BUNGIE_API_KEY }}
+          BACKFILL_FROM: ${{ inputs.backfill_from || '' }}
+        run: |
+          args=(--issues-out "${RUNNER_TEMP}/patch-watch-issues")
+          if [ -n "${BACKFILL_FROM}" ]; then
+            args+=(--backfill-from "${BACKFILL_FROM}")
+          fi
+          python3 astrix-app/tools/patch-watch.py "${args[@]}"
+
+      - name: Open one issue per patch that needs a look
+        if: steps.watch.outputs.issues != '' && steps.watch.outputs.issues != '0' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create patch-watch --color B60205 --description "Patch Watch: Destiny 2 patch notes that touch data The Forge uses" 2>/dev/null || true
+          for file in "${RUNNER_TEMP}"/patch-watch-issues/*.json; do
+            title=$(jq -r .title "$file")
+            version=$(jq -r .version "$file")
+            jq -r .body "$file" > "${RUNNER_TEMP}/issue-body.md"
+            existing=$(gh issue list --state open --label patch-watch --limit 200 --json title,url \
+              | jq -r --arg t "$title" '.[] | select(.title == $t) | .url' | head -n 1)
+            if [ -n "$existing" ]; then
+              echo "Issue already open for ${version}: ${existing}"
+              url="$existing"
+            else
+              url=$(gh issue create --title "$title" --label patch-watch --body-file "${RUNNER_TEMP}/issue-body.md")
+              echo "Opened ${url}"
+            fi
+            python3 astrix-app/tools/patch-watch.py --record-issue "$version" "$url"
+          done
+
+      - name: Commit the Patch Watch reports
+        if: steps.watch.outputs.new_reports != '' && steps.watch.outputs.new_reports != '0' && inputs.dry_run != true
+        env:
+          VERSIONS: ${{ steps.watch.outputs.versions }}
+          ACTIONS: ${{ steps.watch.outputs.action_count }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astrix-app/data/patch-watch
+          if git diff --cached --quiet; then
+            echo "No Patch Watch changes to commit."
+            exit 0
+          fi
+          if [ "${ACTIONS:-0}" != "0" ]; then
+            message="Patch Watch: ACTION needed for Destiny 2 Update ${VERSIONS}"
+          else
+            message="Patch Watch: reviewed Destiny 2 Update ${VERSIONS}"
+          fi
+          git commit -m "$message"
+          git push origin HEAD:main
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          NEW_REPORTS: ${{ steps.watch.outputs.new_reports }}
+          VERSIONS: ${{ steps.watch.outputs.versions }}
+          ACTIONS: ${{ steps.watch.outputs.action_count }}
+          ISSUES: ${{ steps.watch.outputs.issues }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          {
+            echo "## Patch Watch"
+            echo
+            echo "- New Update articles reviewed: ${NEW_REPORTS:-none}"
+            echo "- Versions: ${VERSIONS:-none}"
+            echo "- ACTION lines: ${ACTIONS:-0}"
+            echo "- Patches that need an issue: ${ISSUES:-0}"
+            echo "- Dry run: ${DRY_RUN}"
+            if [ "${DRY_RUN}" = "true" ] && ls "${RUNNER_TEMP}"/patch-watch-issues/*.json >/dev/null 2>&1; then
+              for file in "${RUNNER_TEMP}"/patch-watch-issues/*.json; do
+                echo
+                echo "### Would open: $(jq -r .title "$file")"
+                echo
+                jq -r .body "$file"
+              done
+            fi
+            echo
+            echo "Patch Watch only reports. Curated data is never modified by this workflow."
+          } >> "$GITHUB_STEP_SUMMARY"

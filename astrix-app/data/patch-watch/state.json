@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "about": "Bungie news article IDs Patch Watch has already reviewed. Seen articles are skipped.",
+  "processed": [
+    {
+      "articleId": "blta758eb2c1081e0b4",
+      "version": "9.7.0",
+      "processedAt": "2026-12-12T16:50:49Z"
+    },
+    {
+      "articleId": "blt62cb33ecff3018f8",
+      "version": "9.7.0.1",
+      "processedAt": "2026-12-12T16:50:49Z"
+    },
+    {
+      "articleId": "blt7e491bdc7391434a",
+      "version": "9.7.0.2",
+      "processedAt": "2026-12-12T16:50:49Z"
+    },
+    {
+      "articleId": "blt6c9690ef2b72fc25",
+      "version": "9.7.0.3",
+      "processedAt": "2026-12-12T16:50:49Z"
+    },
+    {
+      "articleId": "blt9cf6771940bc9aba",
+      "version": "9.7.0.5",
+      "processedAt": "2026-12-12T16:50:49Z"
+    },
+    {
+      "articleId": "blt46ddf16b0dee1d9f",
+      "version": "9.7.0.6",
+      "processedAt": "2026-12-12T16:50:49Z"
+    }
+  ]
+}

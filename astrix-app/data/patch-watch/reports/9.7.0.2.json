@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "tool": "patch-watch",
+  "version": "9.7.0.2",
+  "title": "Destiny 2 Update 9.7.0.2",
+  "articleId": "blt7e491bdc7391434a",
+  "link": "https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0_2",
+  "publishedAt": "2026-06-23T16:30:00Z",
+  "generatedAt": "2026-12-12T16:50:49Z",
+  "reviewedGameVersion": "9.7.0.3",
+  "needsManualReview": false,
+  "counts": {
+    "action": 6,
+    "check": 23,
+    "notTracked": 4,
+    "info": 38
+  },
+  "items": [
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Fixed an issue causing the Pit of Heresy four-piece armor set bonus to loop, instantly igniting targets. > Additionally reduced the scorch applied by this armor set from 30+10 to 20 +10.",
+      "matches": [
+        {
+          "name": "Apostate's Blade",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].effect",
+          "alias": "Pit of Heresy",
+          "currentText": "Performing a finisher stores power; the next time your shields break, it is spent to instantly heal you and trigger health regeneration.\nWhile under the effect of Radiant, Restoration, or Cure, your standard melee hits release a scorching burst of energy."
+        },
+        {
+          "name": "Regenerative Threshold",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].setBonus.twoPiece.effect",
+          "alias": "Pit of Heresy",
+          "currentText": "Performing a finisher stores power; the next time your shields break, it is spent to instantly heal you and trigger health regeneration."
+        },
+        {
+          "name": "Melee Conduction",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].setBonus.fourPiece.effect",
+          "alias": "Pit of Heresy",
+          "currentText": "While under the effect of Radiant, Restoration, or Cure, your standard melee hits release a scorching burst of energy."
+        }
+      ]
+    },
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reduced the ammo progress bonus granted by the King's Fall 2-piece set bonus.",
+      "matches": [
+        {
+          "name": "Oryx's Memory",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress.\nAfter securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        },
+        {
+          "name": "Iron Sharpens Iron",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.twoPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress."
+        },
+        {
+          "name": "Ascendant Escape",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.fourPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "After securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        }
+      ]
+    },
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reduced the ammo progress bonus granted by the King's Fall 2-piece set bonus. > The King's Fall Set Bonus's 2 piece perk is currently significantly overperforming, making it hard to justify using other set bonuses. We want to keep this effect strong, but we need to reduce its performance to create some space for other choices.",
+      "matches": [
+        {
+          "name": "Oryx's Memory",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress.\nAfter securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        },
+        {
+          "name": "Iron Sharpens Iron",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.twoPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress."
+        },
+        {
+          "name": "Ascendant Escape",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.fourPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "After securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        }
+      ]
+    },
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reduced the ammo progress bonus granted by the King's Fall 2-piece set bonus. > Decreased the Special ammo progress bonus by 70%.",
+      "matches": [
+        {
+          "name": "Oryx's Memory",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress.\nAfter securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        },
+        {
+          "name": "Iron Sharpens Iron",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.twoPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress."
+        },
+        {
+          "name": "Ascendant Escape",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.fourPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "After securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        }
+      ]
+    },
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reduced the ammo progress bonus granted by the King's Fall 2-piece set bonus. > Decreased the Heavy ammo progress bonus by 75%.",
+      "matches": [
+        {
+          "name": "Oryx's Memory",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress.\nAfter securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        },
+        {
+          "name": "Iron Sharpens Iron",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.twoPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "Landing final blows on Guardians or powerful combatants generates additional ammo progress."
+        },
+        {
+          "name": "Ascendant Escape",
+          "matchedName": "King's Fall",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[31].setBonus.fourPiece.effect",
+          "alias": "King's Fall",
+          "currentText": "After securing a final blow on a powerful combatant, you become entirely invisible the next time your shields are broken."
+        }
+      ]
+    },
+    {
+      "grade": "ACTION",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reworked the Pale Heart 2-piece set bonus to provide a static amount of both Light and Dark Transcendence energy each time players gain a stack of Stack 'Em 'Up.",
+      "matches": [
+        {
+          "name": "Stack 'Em Up",
+          "matchedName": "Stack 'Em Up",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[19].setBonus.twoPiece.effect",
+          "currentText": "Defeating targets with unique elemental damage types grants a stacking bonus to Transcendence-energy gains while Transcendence is inactive."
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue where Stasis turrets created with the Stasis Shatter Grenade would not inherit the effects of Rime-Coat Raiment.",
+      "matches": [
+        {
+          "name": "Shatter Grenade",
+          "matchedName": "Shatter Grenade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[469].officialDescription"
+        },
+        {
+          "name": "Shatter Grenade",
+          "matchedName": "Shatter Grenade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[0].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue where the Ex Diris & Mothkeeper's Wraps interaction would only work if you had active moth grenade charge(s) instead of all the time.",
+      "matches": [
+        {
+          "name": "Mothkeeper's Wraps",
+          "matchedName": "Mothkeeper's Wraps",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[694].officialDescription"
+        },
+        {
+          "name": "Ex Diris",
+          "matchedName": "Ex Diris",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[310].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue causing Shinobu's Vow enhanced skip grenades to not skip off of surfaces when they should.",
+      "matches": [
+        {
+          "name": "Skip Grenade",
+          "matchedName": "Skip Grenade",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[470].officialDescription"
+        },
+        {
+          "name": "Skip Grenade",
+          "matchedName": "Skip Grenade",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[18].officialDescription"
+        },
+        {
+          "name": "Shinobu's Vow",
+          "matchedName": "Shinobu's Vow",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[99].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue causing the Vesper of Radius Exotic Warlock armor to not blind targets if used on an Arc subclass.",
+      "matches": [
+        {
+          "name": "Vesper of Radius",
+          "matchedName": "Vesper of Radius",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[108].officialDescription"
+        },
+        {
+          "name": "Blind",
+          "matchedName": "Blind",
+          "file": "astrix-app/data/counter-rules.json",
+          "jsonPath": "rules[2].counters[2].value"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Fixed an issue causing Shards of Galanor's new knife explosions to play inconsistently over the network, leading to less damage than intended in some cases.",
+      "matches": [
+        {
+          "name": "Shards of Galanor",
+          "matchedName": "Shards of Galanor",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[287].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Fixed an issue causing the Pit of Heresy four-piece armor set bonus to loop, instantly igniting targets.",
+      "matches": [
+        {
+          "name": "Apostate's Blade",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].effect",
+          "alias": "Pit of Heresy"
+        },
+        {
+          "name": "Regenerative Threshold",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].setBonus.twoPiece.effect",
+          "alias": "Pit of Heresy"
+        },
+        {
+          "name": "Melee Conduction",
+          "matchedName": "Pit of Heresy",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[2].setBonus.fourPiece.effect",
+          "alias": "Pit of Heresy"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Fixed an issue where the Exodus Down two-piece set bonus perk, Emergency Electromagnet, would not trigger more than once per life.",
+      "matches": [
+        {
+          "name": "Emergency Electromagnet",
+          "matchedName": "Emergency Electromagnet",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[17].setBonus.twoPiece.effect"
+        },
+        {
+          "name": "Exodus Down",
+          "matchedName": "Exodus Down",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[17].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Fixed an issue where Grasp of Avarice's four-piece set bonus was providing the incorrect orb size which led to it being a Super generating outlier. It is reduced to bring it more in line with other sources.",
+      "matches": [
+        {
+          "name": "Yearning Echo",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].effect",
+          "alias": "Grasp of Avarice"
+        },
+        {
+          "name": "Untold Greed",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].setBonus.twoPiece.effect",
+          "alias": "Grasp of Avarice"
+        },
+        {
+          "name": "Overflowing Coffers",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].setBonus.fourPiece.effect",
+          "alias": "Grasp of Avarice"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Fixed an issue where Grasp of Avarice's four-piece set bonus was making Tangles deal far more damage than Supers.",
+      "matches": [
+        {
+          "name": "Yearning Echo",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].effect",
+          "alias": "Grasp of Avarice"
+        },
+        {
+          "name": "Untold Greed",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].setBonus.twoPiece.effect",
+          "alias": "Grasp of Avarice"
+        },
+        {
+          "name": "Overflowing Coffers",
+          "matchedName": "Grasp of Avarice",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[55].setBonus.fourPiece.effect",
+          "alias": "Grasp of Avarice"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reworked the Pale Heart 2-piece set bonus to provide a static amount of both Light and Dark Transcendence energy each time players gain a stack of Stack 'Em 'Up. > Due to a technical issue, the Pale Heart Set Bonus's 2 piece perk was not granting an energy gain multiplier to Transcendence as intended.",
+      "matches": [
+        {
+          "name": "Stack 'Em Up",
+          "matchedName": "Stack 'Em Up",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[19].setBonus.twoPiece.effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Armor Set Bonuses",
+      "heading": "Armor Set Bonuses",
+      "line": "Reworked the Pale Heart 2-piece set bonus to provide a static amount of both Light and Dark Transcendence energy each time players gain a stack of Stack 'Em 'Up. > On average, this new flat amount will give slightly more energy than the original intended effect.",
+      "matches": [
+        {
+          "name": "Stack 'Em Up",
+          "matchedName": "Stack 'Em Up",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[19].setBonus.twoPiece.effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Exotic Weapons",
+      "heading": "Exotic Weapons",
+      "line": "Fixed an issue where Turncoat could not damage objects, like Gunpowder Gamble, while empowered.",
+      "matches": [
+        {
+          "name": "Gunpowder Gamble",
+          "matchedName": "Gunpowder Gamble",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[171].effect"
+        },
+        {
+          "name": "Gunpowder Gamble",
+          "matchedName": "Gunpowder Gamble",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[62].officialDescription"
+        },
+        {
+          "name": "Gunpowder Gamble",
+          "matchedName": "Gunpowder Gamble",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[63].officialDescription"
+        },
+        {
+          "name": "Gunpowder Gamble",
+          "matchedName": "Gunpowder Gamble",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[214].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Weapons",
+      "heading": "General",
+      "line": "Fixed an issue where the Cynosure Rocket Launcher would not drop with extra traits when getting higher tier versions of the weapon.",
+      "matches": [
+        {
+          "name": "Cynosure",
+          "matchedName": "Cynosure",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[211].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Weapons",
+      "heading": "General",
+      "line": "Fixed an issue where the Helmsman Sniper Rifle's Accelerated Assault didn't work as expected.",
+      "matches": [
+        {
+          "name": "Accelerated Assault",
+          "matchedName": "Accelerated Assault",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[589].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Weapons",
+      "heading": "General",
+      "line": "Fixed an issue where the Europa and Moon Rocket Launchers could drop with Lead from Gold. This was not intended (as the perk is reserved for Special ammo weapons only) and instances have been updated to have Impromptu Ammunition.",
+      "matches": [
+        {
+          "name": "Impromptu Ammunition",
+          "matchedName": "Impromptu Ammunition",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[415].effect"
+        },
+        {
+          "name": "Lead from Gold",
+          "matchedName": "Lead from Gold",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[390].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Weapons",
+      "heading": "General",
+      "line": "Fixed an issue where the Lingering Dread Grenade Launcher was not benefitting from the Discord perk.",
+      "matches": [
+        {
+          "name": "Lingering Dread",
+          "matchedName": "Lingering Dread",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[375].officialDescription"
+        },
+        {
+          "name": "Lingering Dread",
+          "matchedName": "Lingering Dread",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[376].officialDescription"
+        },
+        {
+          "name": "Lingering Dread",
+          "matchedName": "Lingering Dread",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[377].officialDescription"
+        },
+        {
+          "name": "Discord",
+          "matchedName": "Discord",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[471].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Weapons",
+      "heading": "General",
+      "line": "Fixed an issue where the non-enhanced version of Forge's Kin was not gaining the increased benefits from multiple Black Armory weapons being equipped.",
+      "matches": [
+        {
+          "name": "Forge's Kin",
+          "matchedName": "Forge's Kin",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[597].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Abilities",
+      "line": "Fixed an issue where the Hunter's Lethal Current Aspect could activate multiple times on a single attack, causing one-shots in PvP.",
+      "matches": [
+        {
+          "name": "Lethal Current",
+          "matchedName": "Lethal Current",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[174].effect"
+        },
+        {
+          "name": "Lethal Current",
+          "matchedName": "Lethal Current",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[76].officialDescription"
+        },
+        {
+          "name": "Lethal Current",
+          "matchedName": "Lethal Current",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[303].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Abilities",
+      "line": "Fixed an issue where the Hunter's Crackshot Aspect would not properly target enemies with the Medusa bane active.",
+      "matches": [
+        {
+          "name": "Crackshot",
+          "matchedName": "Crackshot",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[157].effect"
+        },
+        {
+          "name": "Crackshot",
+          "matchedName": "Crackshot",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[47].officialDescription"
+        },
+        {
+          "name": "Crackshot",
+          "matchedName": "Crackshot",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[234].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Artifacts",
+      "heading": "Artifacts",
+      "line": "Fixed an issue where the Vile Weave artifact perk on the Tablet of Ruin was not reducing Tangle cooldowns as intended.",
+      "matches": [
+        {
+          "name": "Vile Weave",
+          "matchedName": "Vile Weave",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[356].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Artifacts",
+      "heading": "Artifacts",
+      "line": "Fixed an issue where the Unto the Breach artifact perk was not providing benefits when the player was on a Prismatic Subclass.",
+      "matches": [
+        {
+          "name": "Unto the Breach",
+          "matchedName": "Unto the Breach",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[291].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "General",
+      "heading": "Identity & Expression",
+      "line": "Fixed an issue causing the Hunter's Triumphal Anthem Mask to appear dented or warped when equipped.",
+      "matches": [
+        {
+          "name": "Triumphal Anthem",
+          "matchedName": "Triumphal Anthem",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[49].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "General",
+      "heading": "General",
+      "line": "Updated the Old Lights and Toast to the Monument emblems to their final visuals.",
+      "matches": [
+        {
+          "name": "Toast to the Monument",
+          "matchedName": "Toast to the Monument",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[735].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "Armor",
+      "heading": "Armor",
+      "line": "Reduced the rate at which the Frostees Exotic generates Frost Armor in PvP.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "Exotic Weapons",
+      "heading": "Exotic Weapons",
+      "line": "Reduced maximum ammo reserves on the Truth Exotic Rocket Launcher from 14 to 10.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "Identity & Expression",
+      "line": "Iridescent Engrams can now be exchanged for an Eververse Engram in the Bright Engram Focusing tab of the Eververse.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "General",
+      "line": "Xûr now has a chance to sell Imperial Decree, Goldtusk, Death's Razor and Throne-Cleaver, and these weapons now have a chance to drop from Xûr's Strange Engrams. These weapons are un-tiered, but can have their patterns unlocked for crafting via Deepsight Harmonizers.",
+      "matches": []
+    }
+  ],
+  "issue": {
+    "title": "Patch Watch: Destiny 2 Update 9.7.0.2",
+    "needed": true,
+    "url": null
+  }
+}
