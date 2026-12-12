@@ -8,8 +8,6 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=path=>readFileSync(resolve(root,path),'utf8');
 const portal='astrix-app/shared/astrix-portal-loader.js';
 const files=execFileSync('git',['ls-files','*.html'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(path=>!path.startsWith('ASTRIX285.github.io/'));
-// JS module versions come from module-versions.json (one URL per module, 3 Oct 2026).
-const breachUrl=`/astrix-app/shared/astrix-breach-loader.mjs?v=${JSON.parse(read('astrix-app/module-versions.json')).modules['/astrix-app/shared/astrix-breach-loader.mjs']}`;
 // The generated import map lists module paths only; it loads nothing by itself.
 const withoutImportMap=html=>html.replace(/<script type="importmap" data-module-versions>[\s\S]*?<\/script>/,'');
 const componentPattern=/<(?:div|section|main|aside|dialog|output)\b[^>]*(?:data-page-loader|(?:class|id)=["'][^"']*(?:apx-gate|apx-breach|forgeGenerationLoader|(?:[\w-]+-)?(?:loader|preloader|loading-gate|loading-screen|loading-overlay|splash))(?:\s|["']))/gi;
@@ -18,13 +16,19 @@ function assertOneLoader(html,label){
  const extra=[...html.matchAll(componentPattern)].length;
  assert.equal(controllers,1,`${label}: must have exactly one portal controller`);
  assert.equal(extra,0,`${label}: additional loader component`);
- // A preload fetches bytes only. No executable breach entry point is allowed.
- const preload=`<link rel="modulepreload" href="${breachUrl}">`;
- assert.doesNotMatch(withoutImportMap(html).replace(preload,''),/astrix-breach-loader|tool-intro-panel|apx-navigation-progress/,`${label}: retired loader`);
+ // Forge entry loader (12 Dec 2026): the breach skin is retired, so nothing loads or preloads it.
+ assert.doesNotMatch(withoutImportMap(html),/astrix-breach-loader|tool-intro-panel|apx-navigation-progress/,`${label}: retired loader`);
 }
 function isTool(file){return file.startsWith('astrix-app/')&&!file.startsWith('astrix-app/pages/sign-in/');}
-function assertNoLoader(html,label){
- assert.doesNotMatch(html,/astrix-portal-loader|ForgeLoader|APX_AUTO_READY|apx-booting|apx-loading/,`${label}: public navigation must not load or call the tool portal`);
+// Shared Forge modules a public page may warm (the Destiny 2 landing page, 12 Dec 2026) touch the loader
+// only through optional calls such as globalThis.ForgeLoader?.set?.(18), which do nothing where no loader
+// is mounted, and through names such as cacheForgeLoaderTransfer. Those are set aside here; any other
+// mention, any mount and the loader script itself still fail.
+const optionalPortalCalls=source=>String(source)
+ .replace(/globalThis\.ForgeLoader\?\.[A-Za-z]+\?\.\(/g,'')
+ .replace(/\b\w+ForgeLoader\w*\b|\bForgeLoader\w+\b/g,'');
+function assertNoLoader(html,label,{module=false}={}){
+ assert.doesNotMatch(module?optionalPortalCalls(html):html,/astrix-portal-loader|ForgeLoader|APX_AUTO_READY|apx-booting|apx-loading/,`${label}: public navigation must not load or call the tool portal`);
  assert.equal([...html.matchAll(componentPattern)].length,0,`${label}: public loader component`);
 }
 let checked=0,publicPages=0;
@@ -34,13 +38,9 @@ for(const file of files){
  const tool=isTool(file);
  if(tool){
   assertOneLoader(html,file);
-  // The X entry skin needs no three.js (28 Sep 2026), so only its own module is preloaded.
+  // The entry loader needs no three.js and no skin module: nothing is preloaded for it.
   assert.doesNotMatch(html,/vendor\/three\/three\.module\.js/,`${file}: three.js is no longer preloaded`);
-  for(const url of [breachUrl]){
-   const tag=`<link rel="modulepreload" href="${url}">`;
-   assert.equal(html.split(tag).length-1,1,`${file}: exactly one local module preload`);
-   assert.ok(html.indexOf(tag)<html.indexOf('astrix-portal-loader.js'),`${file}: preload before controller`);
-  }
+  assert.doesNotMatch(html,/modulepreload[^>]*astrix-breach-loader/,`${file}: the retired breach skin is not preloaded`);
   checked++;
  }
  else{assertNoLoader(html,file);publicPages++;}
@@ -51,7 +51,7 @@ for(const file of files){
   const path=resolve(url.startsWith('/')?root:base,url.replace(/^\//,'').split('?')[0]);
   if(!path.startsWith(root)||visited.has(path)||!existsSync(path)||!/[.]m?js$/.test(path))return;
   visited.add(path);const source=readFileSync(path,'utf8');
-  if(!tool)assertNoLoader(source,path);
+  if(!tool)assertNoLoader(source,path,{module:true});
   if(path!==resolve(root,portal)){
    assert.equal([...source.matchAll(componentPattern)].length,0,`${file}: second loader injected by ${path.slice(root.length)}`);
    assert.doesNotMatch(source,/astrix-breach-loader|apx-navigation-progress|tool-intro-panel/);
@@ -66,6 +66,13 @@ assert.throws(()=>assertNoLoader(simple,'public controller'),/public navigation/
 assert.throws(()=>assertNoLoader('<script>ForgeLoader.mount()</script>','public initializer'),/public navigation/);
 assert.throws(()=>assertOneLoader(simple+'<script type="module" src="/astrix-app/shared/astrix-breach-loader.mjs"></script>','executable breach'),/retired loader/);
 assert.throws(()=>assertOneLoader(simple+simple,'duplicate script'),/exactly one/);
+// The narrowed module check still rejects a real call or mount, and still allows only optional calls.
+assert.throws(()=>assertNoLoader('window.ForgeLoader.mount();','public module',{module:true}),/public navigation/);
+assert.throws(()=>assertNoLoader('ForgeLoader?.done?.();','public module',{module:true}),/public navigation/);
+assert.throws(()=>assertNoLoader("import '/astrix-app/shared/astrix-portal-loader.js';",'public module',{module:true}),/public navigation/);
+assert.throws(()=>assertNoLoader("document.body.classList.add('apx-loading');",'public module',{module:true}),/public navigation/);
+assert.doesNotThrow(()=>assertNoLoader('globalThis.ForgeLoader?.set?.(18);function cacheForgeLoaderTransfer(){}','public module',{module:true}));
+assert.throws(()=>assertNoLoader('globalThis.ForgeLoader?.set?.(18);','public page HTML'),/public navigation/,'Page HTML itself gets no exemption');
 assert.throws(()=>assertOneLoader(simple+'<div class="second-loader"></div>','duplicate component'),/additional loader/);
 assert.throws(()=>assertOneLoader(simple+'<section data-page-loader></section>','duplicate component'),/additional loader/);
 
@@ -101,6 +108,18 @@ for(const options of [
  h.loader.done();h.loader.done();assert.equal(h.ready(),1,'A transfer without a loader still reports readiness once');
 }
 assert.doesNotMatch(read(portal),/holdForBreach|hasWarmPage/);
-assert.match(read(portal),/module.createBreach/,'The one tool loader must use the approved entry skin module');
+// Forge entry loader (12 Dec 2026, replaces the breach entry skin): D2 key art, a loading bar driven by
+// set(), the stage label, the Bungie credit, and no breach module.
+assert.doesNotMatch(read(portal),/createBreach|import\(/,'The entry loader loads no skin module');
+assert.match(read(portal),/class="apx-art"/,'The entry loader shows the Destiny 2 key art');
+assert.match(read('astrix-app/shared/astrix-portal-loader.css'),/--apx-entry-art:url\("\/img\/games\/D2_JB\.jpg"\)/,'The key art is /img/games/D2_JB.jpg');
+assert.match(read(portal),/class="apx-prog" role="progressbar"/,'The entry loader has a real progress bar');
+assert.match(read(portal),/Destiny 2 content and materials are trademarks and copyrights of Bungie, Inc\. ASTRIX PARADOX is not affiliated with or endorsed by Bungie\./,'The loader carries the Bungie credit');
+{
+ const h=harness();const fill=h.elements.get('.apx-prog'),label=h.elements.get('.apx-pct');
+ const values=[];fill.style.setProperty=(name,value)=>{if(name==='--p')values.push(Number(value));};
+ h.loader.set(42);assert.equal(values.at(-1),42,'set() drives the bar');assert.equal(label.textContent,'42%','set() drives the percentage');
+ h.loader.set(18);assert.equal(values.at(-1),42,'The bar never moves backwards');
+}
 assert.match(read(portal),/apx-retry-button apx-recovery-primary" type="button">Retry</);assert.match(read(portal),/>Continue without live data</);
 console.log(`SINGLE_LOADER=PASS tool-pages=${checked} public-pages-without-loader=${publicPages} duplicate-components-rejected lifecycle-once recovery-preserved`);

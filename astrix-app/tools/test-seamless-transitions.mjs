@@ -48,7 +48,7 @@ const INSTRUMENT=()=>{
       const recovery=Boolean(gate&&gate.classList.contains('is-recovery')&&!gate.classList.contains('is-done'));
       const visible=!covered&&!held;
       state.samples.push({t:performance.now(),visible,ready:state.ready.length>0,recovery});
-      if(gate&&/breach-pending|is-breach|ring-visible/.test(gate.className))state.gates.push(gate.className);
+      if(gate&&/breach-pending|is-breach|ring-visible|is-entry/.test(gate.className))state.gates.push(gate.className);
       if(visible&&state.shownAt===null)state.shownAt=performance.now();
     }
     requestAnimationFrame(sample);
@@ -148,7 +148,7 @@ try{
     await page.locator('.apx-destination-ribbon a[href="/astrix-app/pages/vault/"]').click();
     await page.waitForURL(url=>new URL(url).pathname==='/astrix-app/pages/vault/',{timeout:15000});
     const recovery=await page.waitForFunction(()=>{const gate=document.querySelector('.apx-gate');return gate&&!gate.querySelector('.apx-failure-panel')?.hidden&&{
-      recovery:gate.classList.contains('is-recovery'),animated:/breach-pending|is-breach|ring-visible/.test(gate.className),
+      recovery:gate.classList.contains('is-recovery'),animated:/breach-pending|is-breach|ring-visible|is-entry/.test(gate.className),
       retry:Boolean(gate.querySelector('.apx-retry-button')?.offsetParent),covered:document.documentElement.classList.contains('apx-transfer')};},null,{timeout:35000}).then(handle=>handle.jsonValue()).catch(()=>null);
     if(!recovery)failures.push('failed transfer: no recovery actions shown');
     else{

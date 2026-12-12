@@ -3,21 +3,23 @@
    Include on tool pages only, after astrix-portal-loader.css.
    API:
      ForgeLoader.mount()        // shows the portal as soon as <body> exists
-     ForgeLoader.set(pct)       // 0..100, updates ring + %
-     ForgeLoader.status(text)   // optional status line
+     ForgeLoader.set(pct)       // 0..100, updates the loading bar + %
+     ForgeLoader.status(text)   // stage label above the bar
      ForgeLoader.done()         // fade out — call when the page is RENDERED
      ForgeLoader.ready(root)    // wait for fonts/images + final paint, then fade
    Set the logo path once:  window.APX_LOGO = '/img/logo.png';
    ===================================================================== */
 (function(){
   if(window.ForgeLoader?.owner==='astrix-portal')return;
-  // Only a fresh navigation from the public entry, The Hub (/hub/, formerly /tools/), can show animation.
-  // Reloads, bookmarks, history and transfers between tools never mount it.
+  // Only a fresh navigation from the public entry can show the entry loader: The Hub (/hub/, formerly
+  // /tools/), the Destiny 2 landing page (/tools/destiny-2/, its "Enter The Forge" button) and the old
+  // tool-intro redirect that older links still use. Reloads, bookmarks, history and transfers between
+  // tools never mount it.
   var entryPortal=false;
   try{
     var source=new URL(document.referrer);
     var navigationType=window.performance?.getEntriesByType('navigation')[0]?.type;
-    entryPortal=source.origin===window.location.origin&&/^\/(?:hub|tools)(?:\/|\/index\.html)?$/.test(source.pathname)&&(!navigationType||navigationType==='navigate');
+    entryPortal=source.origin===window.location.origin&&/^\/(?:(?:hub|tools|tools\/destiny-2)(?:\/|\/index\.html)?|astrix-app\/pages\/tool-intro\/(?:index\.html)?)$/.test(source.pathname)&&(!navigationType||navigationType==='navigate');
   }catch{}
   // Seamless tool transitions (4 Oct 2026). A move from one tool page to another never shows
   // the page half-built: the destination stays under a still cover (map art and its real stage
@@ -54,41 +56,41 @@
     document.head.appendChild(rules);
   }
   installSpeculationRules();
-  var loaderScriptSrc=(document.currentScript&&document.currentScript.src)||'';
-  var breach=null,breachStarted=false,skin='',skinTimer=null,breachAbort=null;
-  var BREACH_READY_MS=1200;
-  // A page chooses once. Late imports cannot replace the fallback or revive a gate.
-  // The entry scene plays for at least ENTRY_MIN_MS once shown, so a fast page never just flashes it.
-  var ENTRY_MIN_MS=2400,skinShownAt=0,interrupted=false,holdTimer=null;
-  function chooseSkin(next){
-    if(skin||pendingDone||!gate)return false;
-    skin=next;skinShownAt=Date.now();clearTimeout(skinTimer);
-    gate.classList.add(next==='breach'?'is-breach':'ring-visible');
-    gate.classList.remove('breach-pending');
-    if(next==='ring')breachAbort?.abort();
-    return true;
+  // Forge entry loader (12 Dec 2026): Destiny 2 key art, the ASTRIX PARADOX lockup and a loading bar
+  // with the current stage label and a percentage. It replaces the breach X on the entry path; the
+  // breach module (astrix-breach-loader.mjs) is no longer loaded by anything.
+  // The bar always moves: between the real stages a page reports through set(), the shown value eases
+  // towards the next stage but stops short of it, so real progress always lands as a visible step.
+  // The eased value is cosmetic only. Reduced motion shows the real values only, with no easing.
+  var ENTRY_STAGES=[8,18,42,72,92,96,100],ENTRY_EASE_MS=6000;
+  var shownPct=0,easeFrame=0,easeAt=0,easeBusy=false;
+  function reducedMotion(){return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);}
+  function nextStage(value){for(var i=0;i<ENTRY_STAGES.length;i++)if(ENTRY_STAGES[i]>value)return ENTRY_STAGES[i];return 100;}
+  function paintProgress(){
+    var value=Math.max(pendingPct,Math.floor(shownPct));
+    if(prog)prog.style.setProperty('--p',value);
+    if(pct)pct.textContent=value+'%';
   }
-  function startBreach(){
-    if(!entryPortal||breachStarted||!gate||pendingDone)return;
-    breachStarted=true;
-    if(!loaderScriptSrc||!window.WebGLRenderingContext||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){chooseSkin('ring');return;}
-    var deadline=Date.now()+BREACH_READY_MS;
-    breachAbort=new AbortController();
-    skinTimer=setTimeout(function(){chooseSkin('ring');},BREACH_READY_MS);
-    var host=document.createElement('div');host.className='apx-breach-stage';host.setAttribute('aria-hidden','true');gate.insertBefore(host,gate.firstChild);
-    import(new URL('./astrix-breach-loader.mjs',loaderScriptSrc).href)
-      .then(function(module){
-        if(skin||pendingDone||Date.now()>=deadline){chooseSkin('ring');return null;}
-        return module.createBreach({host:host,logoUrl:LOGO,lowTier:(navigator.hardwareConcurrency||8)<=4,signal:breachAbort.signal});
-      })
-      .then(function(api){
-        if(!api){host.remove();return;}
-        if(Date.now()>=deadline)chooseSkin('ring');
-        if(!chooseSkin('breach')){api.dispose();host.remove();return;}
-        breach=api;api.setProgress(pendingPct/100);
-      }).catch(function(){host.remove();chooseSkin('ring');});
+  function easeStep(now){
+    if(easeBusy)return;
+    easeFrame=0;
+    if(!gate||pendingDone||pendingAuthUrl||pendingBlockedMessage||reducedMotion())return;
+    easeBusy=true;
+    now=Number(now);
+    var dt=isFinite(now)&&easeAt?Math.min(250,Math.max(0,now-easeAt)):0;easeAt=isFinite(now)?now:0;
+    // Stop one point short of the next real stage: only the page's own report may reach it.
+    var cap=nextStage(pendingPct)-1;
+    if(shownPct<pendingPct)shownPct=pendingPct;
+    if(shownPct<cap)shownPct=Math.min(cap,shownPct+(cap-shownPct)*(1-Math.exp(-dt/ENTRY_EASE_MS)));
+    paintProgress();
+    easeFrame=requestAnimationFrame(easeStep);
+    easeBusy=false;
   }
-  function disposeBreach(){clearTimeout(skinTimer);breachAbort?.abort();if(breach){breach.dispose();breach=null;}}
+  function startEasing(){
+    if(easeFrame||!entryPortal||typeof requestAnimationFrame!=='function')return;
+    easeAt=0;easeFrame=requestAnimationFrame(easeStep);
+  }
+  function stopEasing(){if(easeFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(easeFrame);easeFrame=0;}
   // Keep the outgoing browser snapshot visible until the destination has
   // rendered its data and decoded the images actually inside the viewport.
   var navigationTransition=null,navigationRendered=false,navigationAssets=null,navigationTimer=null,navigationRecovering=false,headerRendered=false;
@@ -182,9 +184,16 @@
   });
   var warmNavigation=false;
   if(entryPortal)document.documentElement.classList.add('apx-booting');
+  // The landing page warm-up (forge-entry-warmup.mjs) leaves the real stage it reached. The bar starts
+  // there, not at 0. Read once, then cleared, so it never carries over to a later visit.
+  var warmStart=0;
+  if(entryPortal){try{var warm=JSON.parse(sessionStorage.getItem('astrix:forge-entry-progress:v1')||'null');sessionStorage.removeItem('astrix:forge-entry-progress:v1');if(warm&&Date.now()-Number(warm.at||0)<10*60*1000)warmStart=Math.max(0,Math.min(96,Math.round(Number(warm.percent)||0)));}catch{}}
+  // Start the key art download while the head is still parsing, so the gate opens on the art.
+  if(entryPortal&&typeof Image==='function'){try{new Image().src='/img/games/D2_JB.jpg';}catch{}}
   var LOGO = (window.APX_LOGO || '/img/logo.png');
   var SLOW_LOAD_NOTICE_MS=2800,ASSET_WAIT_MS=1800;
-  var gate, prog, pct, status, authPanel, authButton, failurePanel, failureMessage, retryButton, continueButton, noticeTimer, pendingPct=0, pendingStatus='Opening portal', pendingDone=false, pendingAuthUrl='', pendingBlockedMessage='', pendingRecoveryKind='';
+  var gate, prog, pct, status, notice, authPanel, authButton, failurePanel, failureMessage, retryButton, continueButton, noticeTimer, pendingPct=warmStart, pendingStatus='', pendingDone=false, pendingAuthUrl='', pendingBlockedMessage='', pendingRecoveryKind='';
+  var BUNGIE_CREDIT='Destiny 2 content and materials are trademarks and copyrights of Bungie, Inc. ASTRIX PARADOX is not affiliated with or endorsed by Bungie.';
   // One recovery panel for every tool page (4 Oct 2026): three states, three messages.
   var RECOVERY_MESSAGES={
     'signed-out':'Sign in with Bungie to load your Guardian.',
@@ -193,24 +202,20 @@
   };
   function markup(){
     return ''+
-    '<div class="apx-gate '+(entryPortal?'breach-pending':'is-recovery')+'" role="status" aria-live="polite" aria-label="Loading">'+
+    // Every state is one screen: the Destiny 2 key art under a crimson to black shade, the ASTRIX
+    // PARADOX lockup, then either the loading bar or the recovery panel, and the Bungie credit.
+    '<div class="apx-gate '+(entryPortal?'is-entry':'is-recovery')+'" role="status" aria-live="polite" aria-label="Loading">'+
+      '<div class="apx-art" aria-hidden="true"></div>'+
       '<div class="apx-stage">'+
-        '<div class="apx-pct">0%</div>'+
-        '<div class="apx-portal">'+
-          '<div class="apx-aura"></div>'+
-          '<div class="apx-tunnel"><i></i><i></i><i></i><i></i><i></i></div>'+
-          '<div class="apx-ring a"></div>'+
-          '<div class="apx-ring b"></div>'+
-          '<div class="apx-prog"></div>'+
-          '<div class="apx-core"></div>'+
-          '<div class="apx-brandcore">'+
-            '<div class="apx-pulse"></div>'+
-            '<div class="apx-pulse-ring"></div>'+
-            '<div class="apx-pulse-ring two"></div>'+
-            '<img class="apx-logo" src="'+LOGO+'" alt="">'+
+        '<div class="apx-brand"><img class="apx-logo" src="'+LOGO+'" alt=""><span class="apx-brand-lockup"><span class="apx-brand-kicker">GAMING INTELLIGENCE</span><span class="apx-brand-word"><span class="apx-brand-chrome">ASTRI</span><b>X</b></span><em>PARADOX</em></span></div>'+
+        '<div class="apx-meter">'+
+          '<p class="apx-stage-label"></p>'+
+          '<div class="apx-meter-row">'+
+            '<div class="apx-prog" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="apx-prog-fill"></span></div>'+
+            '<span class="apx-pct" aria-hidden="true">0%</span>'+
           '</div>'+
+          '<p class="apx-slow-notice" hidden></p>'+
         '</div>'+
-        '<div class="apx-brand"><span class="apx-brand-kicker">GAMING INTELLIGENCE</span><span class="apx-brand-word"><span class="apx-brand-chrome">ASTRI</span><b>X</b></span><em>PARADOX</em></div>'+
         '<div class="apx-auth-panel apx-recovery-panel" data-recovery="signed-out" hidden>'+
           '<p class="apx-recovery-message">'+RECOVERY_MESSAGES['signed-out']+'</p>'+
           '<div class="apx-recovery-actions"><button class="apx-auth-button apx-recovery-primary" type="button">Sign in with Bungie</button></div>'+
@@ -222,14 +227,14 @@
             '<button class="apx-auth-button apx-continue-button" type="button">Continue without live data</button>'+
           '</div>'+
         '</div>'+
-        // Loading copy is percentage-only. Status calls remain API-compatible.
       '</div>'+
+      '<p class="apx-credit">'+BUNGIE_CREDIT+'</p>'+
     '</div>';
   }
   function cache(){
     gate=document.querySelector('.apx-gate');
     if(!gate)return;
-    prog=gate.querySelector('.apx-prog');pct=gate.querySelector('.apx-pct');status=gate.querySelector('.apx-status');
+    prog=gate.querySelector('.apx-prog');pct=gate.querySelector('.apx-pct');status=gate.querySelector('.apx-stage-label');notice=gate.querySelector('.apx-slow-notice');
     authPanel=gate.querySelector('.apx-auth-panel');authButton=authPanel&&authPanel.querySelector('.apx-auth-button');
     failurePanel=gate.querySelector('.apx-failure-panel');failureMessage=failurePanel&&failurePanel.querySelector('.apx-recovery-message');retryButton=failurePanel&&failurePanel.querySelector('.apx-retry-button');continueButton=failurePanel&&failurePanel.querySelector('.apx-continue-button');
   }
@@ -252,8 +257,8 @@
     if(continueButton){continueButton.hidden=!blocked||pendingRecoveryKind!=='bungie';continueButton.onclick=blocked?function(){pendingBlockedMessage='';pendingAuthUrl='';pendingRecoveryKind='';applyBlocked();applyAuth();done();}:null;}
   }
   function apply(){
-    if(prog)prog.style.setProperty('--p',pendingPct);
-    if(pct)pct.textContent=pendingPct+'%';
+    paintProgress();
+    if(prog)prog.setAttribute?.('aria-valuenow',String(pendingPct));
     if(status)status.textContent=pendingStatus;
     applyAuth();applyBlocked();
     if(pendingDone)finish();
@@ -266,19 +271,21 @@
     if(!document.body)return;
     var wrap=document.createElement('div');wrap.innerHTML=markup();
     gate=wrap.firstElementChild;document.body.appendChild(gate);
-    document.body.classList.add('apx-loading');cache();apply();startBreach();
+    document.body.classList.add('apx-loading');cache();apply();startEasing();
     clearTimeout(noticeTimer);noticeTimer=setTimeout(function(){
       if(pendingAuthUrl||pendingBlockedMessage||pendingDone)return;
-      setStatus('Still loading Guardian data');
+      // Its own line under the bar, so the real stage label stays readable above it.
+      if(notice){notice.textContent='Still loading Guardian data';notice.hidden=false;}
     },SLOW_LOAD_NOTICE_MS);
     document.documentElement.classList.remove('apx-booting');
   }
   function set(v){
     v=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
     pendingPct=Math.max(pendingPct,v);
-    if(prog)prog.style.setProperty('--p',pendingPct);
-    if(pct)pct.textContent=pendingPct+'%';
-    if(breach)breach.setProgress(pendingPct/100);
+    // Real progress always wins: a reported stage replaces the eased value at once.
+    if(shownPct<pendingPct)shownPct=pendingPct;
+    paintProgress();
+    if(prog)prog.setAttribute?.('aria-valuenow',String(pendingPct));
   }
   function setStatus(t){
     pendingStatus=String(t||'Opening portal');
@@ -292,7 +299,7 @@
   function authRequired(url){
     if(pendingDone)return;
     if(!url){authResolved();bungieDown();return;}
-    interrupted=true;pendingAuthUrl=String(url||'');pendingBlockedMessage='';pendingDone=false;
+    pendingAuthUrl=String(url||'');pendingBlockedMessage='';pendingDone=false;
     warmNavigation=false;uncover();mount();setStatus('Sign in to Bungie');applyAuth();revealNavigation(true);
   }
   function authResolved(){pendingAuthUrl='';applyAuth();}
@@ -300,7 +307,7 @@
   // own message; a page's detail is kept on the gate for support only, never shown.
   function blocked(detail,kind){
     if(pendingDone)return;
-    interrupted=true;pendingRecoveryKind=kind==='worker'?'worker':'bungie';
+    pendingRecoveryKind=kind==='worker'?'worker':'bungie';
     pendingBlockedMessage=String(detail||RECOVERY_MESSAGES[pendingRecoveryKind]);pendingDone=false;
     warmNavigation=false;uncover();mount();setStatus(RECOVERY_MESSAGES[pendingRecoveryKind]);applyBlocked();revealNavigation(true);
     if(gate)gate.dataset.recoveryDetail=pendingBlockedMessage;
@@ -343,11 +350,10 @@
     });
   }
   function finish(){
-    disposeBreach();
+    stopEasing();
     if(!gate||gate.classList.contains('is-done'))return;
-    clearTimeout(noticeTimer);pendingPct=100;
-    if(prog)prog.style.setProperty('--p',100);
-    if(pct)pct.textContent='100%';
+    clearTimeout(noticeTimer);pendingPct=100;shownPct=100;
+    paintProgress();
     gate.classList.add('is-done');document.body.classList.remove('apx-loading');
     if(navigationTransition){gate.remove();gate=null;return;}
     var removeGate=function(event){
@@ -360,15 +366,16 @@
   }
   window.addEventListener?.('pageshow',function(event){
     if(!event.persisted)return;
-    entryPortal=false;disposeBreach();clearTimeout(noticeTimer);
+    entryPortal=false;stopEasing();clearTimeout(noticeTimer);
     uncover();
     document.documentElement.classList.remove('apx-booting');
     if(!gate)return;
-    gate.classList.remove('breach-pending','ring-visible','is-breach');
+    gate.classList.remove('is-entry');
     if(pendingAuthUrl||pendingBlockedMessage){gate.classList.add('is-recovery');return;}
     gate.remove();gate=null;document.body.classList.remove('apx-loading');
   });
-  function done(){if(pendingAuthUrl||pendingBlockedMessage||pendingDone)return;pendingDone=true;uncover(true);set(100);var wait=entryPortal&&skinShownAt&&!interrupted&&!navigationTransition&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?ENTRY_MIN_MS-(Date.now()-skinShownAt):0;if(gate){if(wait>0){clearTimeout(holdTimer);holdTimer=setTimeout(finish,wait);}else finish();}document.dispatchEvent?.(new CustomEvent('forge:portal-ready'));navigationRenderComplete();}
+  // The bar fills to 100% while the gate fades: the page is revealed as soon as it is ready, never held.
+  function done(){if(pendingAuthUrl||pendingBlockedMessage||pendingDone)return;pendingDone=true;uncover(true);set(100);if(gate)finish();document.dispatchEvent?.(new CustomEvent('forge:portal-ready'));navigationRenderComplete();}
   if(document.body)mount();
   else{
     var bodyObserver=new MutationObserver(function(){

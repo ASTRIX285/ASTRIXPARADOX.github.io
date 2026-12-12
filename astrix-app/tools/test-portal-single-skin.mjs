@@ -34,32 +34,23 @@ const origin=`http://127.0.0.1:${server.address().port}`;
 let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'],...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{})});
- // `delay` is how long the breach takes to become ready. By default a stub module
- // stands in for the real WebGL breach, so the result never depends on the
- // machine's GPU or CPU speed. One `real` smoke case uses the real module and
- // only asserts a single skin per load.
- async function run(route,delay,{reduced=false,noWebGL=false,earlyDone=false,entry=true,real=false}={}){
-  const page=await browser.newPage({viewport:{width:1100,height:800},reducedMotion:reduced?'reduce':'no-preference'});
-  const errors=[],diagnostics=[];let threeRequests=0;
+ // Forge entry loader (12 Dec 2026). One entry skin replaces the breach X and its ring fallback: the
+ // Destiny 2 key art, the ASTRIX PARADOX lockup, a loading bar driven by ForgeLoader.set() with the
+ // stage label above it and the percentage beside it, and the Bungie credit. Each case checks what is
+ // on screen (computed styles and boxes), not only class names.
+ async function run(route,{reduced=false,earlyDone=false,entry=true,viewport={width:1100,height:800}}={}){
+  const page=await browser.newPage({viewport,reducedMotion:reduced?'reduce':'no-preference'});
+  const errors=[],diagnostics=[];let retiredRequests=0;
   page.on('console',message=>{if(message.type()==='error')diagnostics.push(message.text());});
   page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/*',async request=>{
    const url=new URL(request.request().url());
    if(url.origin!==origin)return request.abort();
-   if(url.pathname.endsWith('/vendor/three/three.module.js')){
-    threeRequests++;if(real)await new Promise(resolve=>setTimeout(resolve,delay));
-   }
-   if(!real&&url.pathname.endsWith('/shared/astrix-breach-loader.mjs')){
-    return request.fulfill({contentType:'text/javascript',body:`export async function createBreach({signal}={}){const canvas=document.createElement('canvas');if(!(canvas.getContext('webgl2')||canvas.getContext('webgl')))throw new Error('WebGL unavailable');await new Promise(resolve=>setTimeout(resolve,${delay}));window.__breachReadyAt=performance.now();signal?.throwIfAborted?.();return {setProgress(){},dispose(){}};}`});
-   }
+   if(/\/vendor\/three\/three\.module\.js$|\/shared\/astrix-breach-loader\.mjs$/.test(url.pathname))retiredRequests++;
    return request.continue();
   });
-  await page.addInitScript(({noWebGL})=>{
-   if(noWebGL){
-    const getContext=HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext=function(type,...args){return /webgl/.test(type)?null:getContext.call(this,type,...args);};
-   }
-   window.skinSamples=[];window.skinMutations=[];
+  await page.addInitScript(()=>{
+   window.skinSamples=[];
    const visible=node=>{
     if(!node||!node.getClientRects().length)return false;
     for(let p=node;p;p=p.parentElement){const s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||Number(s.opacity)===0)return false;}
@@ -67,39 +58,62 @@ try{
    };
    const sample=()=>{
     const gate=document.querySelector('.apx-gate');
-    window.skinSamples.push({t:performance.now(),gate:!!gate,pending:gate?.classList.contains('breach-pending')||false,
-     ring:visible(gate?.querySelector('.apx-portal')),pct:visible(gate?.querySelector('.apx-pct')),
-     breach:!!gate?.classList.contains('is-breach'),gateAt:window.__gateAt??(gate?(window.__gateAt=performance.now()):null),chosen:gate?.classList.contains('ring-visible')?'ring':gate?.classList.contains('is-breach')?'breach':null});
+    window.skinSamples.push({gate:!!gate,entry:!!gate?.classList.contains('is-entry'),bar:visible(gate?.querySelector('.apx-prog')),pct:visible(gate?.querySelector('.apx-pct')),
+     retired:!!gate&&/breach-pending|is-breach|ring-visible/.test(gate.className)||!!document.querySelector('.apx-breach-stage,.apx-xscene,.apx-ring')});
    };
-   new MutationObserver(records=>{
-    for(const record of records)if(record.target.matches?.('.apx-gate'))window.skinMutations.push({before:record.oldValue,after:record.target.className});
-    sample();
-   }).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+   new MutationObserver(sample).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
    setInterval(sample,100);
-  },{noWebGL});
+  });
   await page.goto(origin+`/astrix-app/pages/${route}/`,{waitUntil:'domcontentloaded',referer:origin+(entry?'/hub/':'/astrix-app/pages/loadout/')});
   if(earlyDone)await page.evaluate(()=>ForgeLoader.done());
-  await page.waitForTimeout(2500);
-  const label=`${route} breachReady=${delay}ms real=${real} reduced=${reduced} noWebGL=${noWebGL} earlyDone=${earlyDone} entry=${entry}`;
+  if(!entry||earlyDone)await page.waitForTimeout(1200);
+  const label=`${route} reduced=${reduced} earlyDone=${earlyDone} entry=${entry} ${viewport.width}x${viewport.height}`;
+  if(entry&&!earlyDone){
+   await page.evaluate(()=>{ForgeLoader.set(42);ForgeLoader.status('Loading prepared bulk manifest and Guardian data');});
+   const shown=await page.evaluate(()=>{
+    const gate=document.querySelector('.apx-gate'),box=node=>node.getBoundingClientRect().toJSON();
+    const art=getComputedStyle(gate.querySelector('.apx-art'),'::before').backgroundImage;
+    return {art,bar:box(gate.querySelector('.apx-prog')),stage:box(gate.querySelector('.apx-stage')),credit:box(gate.querySelector('.apx-credit')),
+     label:gate.querySelector('.apx-stage-label').textContent,credits:gate.querySelector('.apx-credit').textContent,
+     logo:box(gate.querySelector('.apx-logo')),word:box(gate.querySelector('.apx-brand-word')),
+     sheen:getComputedStyle(gate.querySelector('.apx-prog-fill'),'::after').animationName,vw:innerWidth,scroll:document.documentElement.scrollWidth};
+   });
+   assert.match(shown.art,/\/img\/games\/D2_JB\.jpg/,`${label}: the Destiny 2 key art is on screen`);
+   assert.equal(shown.label,'Loading prepared bulk manifest and Guardian data',`${label}: the real stage label shows above the bar`);
+   assert.match(shown.credits,/trademarks and copyrights of Bungie, Inc\. ASTRIX PARADOX is not affiliated with or endorsed by Bungie\./,`${label}: Bungie credit`);
+   const share=shown.bar.width/shown.vw,wide=shown.vw>640;
+   assert.ok(wide?share>=0.38&&share<=0.52:share>=0.78&&share<=0.82,`${label}: bar is ${Math.round(share*100)}% of the viewport`);
+   assert.ok(Math.abs(shown.bar.x+shown.bar.width/2-shown.vw/2)<=2,`${label}: the bar is centred`);
+   assert.ok(shown.stage.bottom<=shown.credit.top+1,`${label}: the bar and lockup sit above the credit`);
+   assert.ok(shown.logo.right<=shown.word.left,`${label}: the AX logo sits beside the wordmark`);
+   assert.ok(shown.scroll<=shown.vw,`${label}: no horizontal scroll`);
+   assert.equal(shown.sheen,reduced?'none':'apxBarSheen',`${label}: sheen ${reduced?'off':'on'}`);
+   // The fill width follows set(); the shown number never drops below the real value.
+   await page.waitForTimeout(400);
+   const fill=await page.evaluate(()=>{const g=document.querySelector('.apx-gate');return {ratio:g.querySelector('.apx-prog-fill').getBoundingClientRect().width/g.querySelector('.apx-prog').getBoundingClientRect().width,pct:parseInt(g.querySelector('.apx-pct').textContent,10),aria:g.querySelector('.apx-prog').getAttribute('aria-valuenow')};});
+   assert.ok(fill.ratio>=0.41,`${label}: the fill follows set() (${fill.ratio.toFixed(3)})`);
+   assert.ok(fill.pct>=42,`${label}: the percentage is at least the real value`);
+   assert.equal(fill.aria,'42','The progress bar reports the real value to assistive tech, never the eased one');
+   // Between stages the bar eases towards the next stage (72) but never reaches it; reduced motion holds still.
+   await page.waitForTimeout(1600);
+   const later=await page.evaluate(()=>parseInt(document.querySelector('.apx-pct').textContent,10));
+   if(reduced)assert.equal(later,42,`${label}: reduced motion steps to real values only`);
+   else assert.ok(later>fill.pct-0.5&&later>42&&later<72,`${label}: eased ${fill.pct}% to ${later}%, capped below the next real stage`);
+   // Real progress always wins at once.
+   await page.evaluate(()=>ForgeLoader.set(92));
+   assert.ok(await page.evaluate(()=>parseInt(document.querySelector('.apx-pct').textContent,10))>=92,`${label}: a real stage replaces the eased value at once`);
+  }
   const samples=await page.evaluate(()=>window.skinSamples);
-  // The loader gives the breach 1200ms from the gate. A breach that was really ready in time must win; one that missed
-  // the deadline (a slow or loaded machine) must fall back to the ring. Judged on when it was ready, not the delay set.
-  const readyAt=await page.evaluate(()=>window.__breachReadyAt??null),gateAt=samples.find(s=>s.gateAt!=null)?.gateAt??null;
-  const late=readyAt==null||gateAt==null?null:readyAt-gateAt;
-  const breachExpected=late==null?delay<1200:late<=1100?true:late>=1300?false:'either';
-  const expected=earlyDone||!entry?null:real?'any':reduced||noWebGL?'ring':breachExpected==='either'?'any':breachExpected?'breach':'ring';
-  const states=[...new Set(samples.map(s=>s.chosen).filter(Boolean))];
-  if(expected==='any')assert.equal(states.length,1,`${label}: exactly one skin per load; ${diagnostics.join("; ")}`);
-  else assert.deepEqual(states,expected?[expected]:[],`${label}: exactly the expected final skin; ${diagnostics.join("; ")}`);
-  assert.ok(samples.length>=10,`${label}: sampled throughout load`);
-  if(expected==='breach'||(expected==='any'&&states[0]==='breach'))assert.ok(!samples.some(s=>s.ring),`${label}: no ring before breach`);
-  assert.ok(!samples.some(s=>s.ring&&s.breach),`${label}: no simultaneous skins`);
-  assert.ok(!samples.some(s=>s.pending&&(s.ring||s.pct)),`${label}: pending is neutral`);
+  assert.ok(samples.length>=5,`${label}: sampled throughout load`);
+  assert.ok(!samples.some(s=>s.retired),`${label}: the retired breach X and ring never appear`);
+  if(entry&&!earlyDone)assert.ok(samples.some(s=>s.entry&&s.bar&&s.pct),`${label}: bar and percentage shown`);
   if(!earlyDone){
-   if(expected&&expected!=='any')assert.ok(samples.some(s=>s[expected]),`${label}: chosen skin actually shown`);
    assert.equal(await page.locator('.apx-gate').count(),entry?1:0);
    await page.evaluate(()=>{ForgeLoader.authRequired('/connect');ForgeLoader.mount();});
    await page.locator('.apx-auth-button').first().waitFor({state:'visible'});
+   const recoveryArt=await page.evaluate(()=>getComputedStyle(document.querySelector('.apx-gate .apx-art'),'::before').backgroundImage);
+   assert.match(recoveryArt,/D2_JB\.jpg/,`${label}: the signed-out panel sits on the same art`);
+   assert.equal(await page.locator('.apx-gate .apx-prog').isVisible(),false,`${label}: the recovery panel replaces the bar`);
    await page.evaluate(()=>{ForgeLoader.authResolved();ForgeLoader.blocked('Fixture failure');});
    await page.getByRole('button',{name:'Retry',exact:true}).waitFor({state:'visible'});
    await page.getByRole('button',{name:'Continue without live data',exact:true}).click();
@@ -108,18 +122,17 @@ try{
    await page.evaluate(()=>{ForgeLoader.mount();ForgeLoader.blocked('Late');ForgeLoader.authRequired('/late');});
    assert.equal(await page.locator('.apx-gate:not(.is-done)').count(),0);
   }
-  const mutations=await page.evaluate(()=>window.skinMutations.flatMap(r=>[r.before,r.after]).filter(Boolean));
-  assert.ok(!(mutations.some(s=>s.includes('ring-visible'))&&mutations.some(s=>s.includes('is-breach'))),`${label}: no skin change between samples`);
-  assert.deepEqual(errors,[],`${label}: no uncaught errors`);
-  assert.equal(threeRequests,0,`${label}: the X entry skin loads no three.js`);
-  await page.close();console.log(`PORTAL_SINGLE_SKIN_CASE=PASS ${label} skin=${expected||'none'}`);
+  assert.deepEqual(errors,[],`${label}: no uncaught errors; ${diagnostics.join('; ')}`);
+  assert.equal(retiredRequests,0,`${label}: the entry loader loads no breach module and no three.js`);
+  await page.close();console.log(`PORTAL_SINGLE_SKIN_CASE=PASS ${label}`);
  }
- for(const route of routes)for(const delay of [1500,200])await run(route,delay);
- for(const route of routes)await run(route,200,{entry:false});
- await run('vault',200,{reduced:true});
- await run('vault',200,{noWebGL:true});
- await run('vault',1500,{earlyDone:true});
- await run('vault',200,{real:true});
+ for(const route of routes)await run(route);
+ for(const route of routes)await run(route,{entry:false});
+ await run('journey',{viewport:{width:2560,height:1440}});
+ await run('journey',{viewport:{width:1920,height:1080}});
+ await run('journey',{viewport:{width:390,height:844}});
+ await run('vault',{reduced:true});
+ await run('vault',{earlyDone:true});
  // Real native navigation holds the outgoing snapshot until a populated
  // destination emits readiness. There is no portal on the destination.
  const transfer=await browser.newPage();
@@ -161,5 +174,5 @@ try{
  assert.ok(Date.now()-started<=10000,`The transfer does not hang (${Date.now()-started}ms on this machine)`);
  await transfer.close();
  console.log('TOOL_ENTRY_NAVIGATION=PASS loader only from Tools, internal recovery without animation, populated snapshot transfer revealed as soon as the destination is ready, held to the 4 second cap when slow');
- console.log('PORTAL_SINGLE_SKIN=PASS five routes, both delays, neutral pending, immutable skin, reduced motion, no WebGL, late completion and recovery');
+ console.log('PORTAL_SINGLE_SKIN=PASS five routes, one entry skin (D2 art, bar driven by set(), stage label, percentage, credit), eased below the next stage, reduced motion, late completion and recovery on the same art');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

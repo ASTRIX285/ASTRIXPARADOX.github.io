@@ -15,6 +15,18 @@ const publicPages=new Map([
   ['pages/join.html','href="../hub/">The Hub</a>']
 ]);
 
+// Forge entry loader (12 Dec 2026): the Destiny 2 landing page opens Journey directly and warms it while
+// the player reads; it never mounts the tool loader itself.
+{
+  const landing=read('tools/destiny-2/index.html');
+  assert.match(landing,/data-dial="arrow" href="\/astrix-app\/pages\/journey\/">Enter The Forge<\/a>/,'Enter The Forge links to Journey');
+  assert.match(landing,/<script type="module" src="\/astrix-app\/shared\/forge-entry-warmup\.mjs\?v=[0-9a-f]{10}"><\/script>/,'The landing page loads the warm-up');
+  assert.doesNotMatch(landing,/astrix-portal-loader|ForgeLoader/,'The landing page loads no tool loader');
+  const warm=read('astrix-app/shared/forge-entry-warmup.mjs');
+  assert.match(warm,/if\(!seenSignIn\(\)\)return 'signed-out'/,'Never signed in here: no Worker request');
+  assert.doesNotMatch(warm,/location\.(?:assign|replace|href\s*=)|authStartUrl/,'The warm-up never redirects to sign-in');
+  assert.match(warm,/requestIdleCallback/,'The warm-up waits for idle time after paint');
+}
 for(const [path,toolsLink] of publicPages){
   const html=read(path);
   assert.ok(html.includes(toolsLink),`${path} must link to The Hub`);
