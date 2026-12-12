@@ -67,3 +67,4 @@ astrix-app/data/journey-index/DestinyRecordDefinition-7.json
 astrix-app/data/journey-index/DestinyRecordDefinition-8.json
 astrix-app/data/journey-index/DestinyRecordDefinition-9.json
 astrix-app/data/journey-index/index.json
+.github/workflows/refresh-bungie-manifest-data.yml
