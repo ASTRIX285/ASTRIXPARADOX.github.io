@@ -185,7 +185,7 @@ function transitionHarness({headerPending=false}={}){
   let blockedCount=0;const realBlocked=window.ForgeLoader.blocked;window.ForgeLoader.blocked=message=>{blockedCount++;return realBlocked(message);};const realUnreachable=window.ForgeLoader.workerUnreachable;window.ForgeLoader.workerUnreachable=detail=>{blockedCount++;return realUnreachable(detail);};
   let finishTransition;
   const transition={finished:new Promise(resolve=>{finishTransition=resolve;})};
-  return {document,classes,loader:window.ForgeLoader,emit:()=>events.get('pagereveal')({viewTransition:transition}),header:()=>{headerPending=false;(documentEvents.get('forge:hero-cards-render-complete')||[]).forEach(fn=>fn());},image:()=>finishImage(),finish:()=>finishTransition(),timeout:()=>[...timers.values()].find(row=>row.ms===4000).fn(),failure:()=>[...timers.values()].find(row=>row.ms===30000)?.fn(),blockedCalls:()=>blockedCount,gate:()=>gate};
+  return {document,classes,loader:window.ForgeLoader,emit:()=>events.get('pagereveal')({viewTransition:transition}),header:()=>{headerPending=false;(documentEvents.get('forge:hero-cards-render-complete')||[]).forEach(fn=>fn());},image:()=>finishImage(),finish:()=>finishTransition(),timeout:()=>[...timers.values()].find(row=>row.ms===1200).fn(),failure:()=>[...timers.values()].find(row=>row.ms===30000)?.fn(),blockedCalls:()=>blockedCount,gate:()=>gate};
 }
 const settleMicrotasks=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
 const reveal=transitionHarness();reveal.emit();
@@ -198,8 +198,8 @@ reveal.image();await settleMicrotasks();
 assert.ok(reveal.classes.has('apx-navigation-ready'));assert.equal(reveal.document.documentElement.dataset.navigationState,'ready');
 reveal.finish();await settleMicrotasks();assert.equal(reveal.classes.has('apx-navigation-waiting'),false);
 const recover=transitionHarness();recover.emit();recover.loader.blocked('Synthetic failure');await settleMicrotasks();assert.equal(recover.document.documentElement.dataset.navigationState,'recovery');
-const stalled=transitionHarness();stalled.emit();stalled.timeout();await settleMicrotasks();assert.equal(stalled.document.documentElement.dataset.navigationState,'loading','A slow but healthy page is revealed at 4 s with its own progress, never an error');
-assert.equal(stalled.blockedCalls(),0,'A slow page must not show the failure screen at 4 s');
+const stalled=transitionHarness();stalled.emit();stalled.timeout();await settleMicrotasks();assert.equal(stalled.document.documentElement.dataset.navigationState,'loading','A slow but healthy page is revealed at 1.2 s with its own progress, never an error');
+assert.equal(stalled.blockedCalls(),0,'A slow page must not show the failure screen at 1.2 s');
 stalled.failure();await settleMicrotasks();assert.equal(stalled.blockedCalls(),1,'A page that never renders is blocked at 30 s');assert.equal(stalled.document.documentElement.dataset.navigationState,'recovery');
 const slowThenReady=transitionHarness();slowThenReady.emit();slowThenReady.timeout();slowThenReady.loader.done();slowThenReady.failure();await settleMicrotasks();assert.equal(slowThenReady.blockedCalls(),0,'A page that renders late is never blocked');
 assert.match(portalCss,/@view-transition\{navigation:auto\}/);
