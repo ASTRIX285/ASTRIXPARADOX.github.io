@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "tool": "patch-watch",
+  "version": "9.7.0.6",
+  "date": "2026-10-20T17:00:00Z",
+  "counts": {
+    "action": 0,
+    "check": 0,
+    "notTracked": 0,
+    "info": 1
+  },
+  "reviewedGameVersion": "9.7.0.3",
+  "behind": true,
+  "updatedAt": "2026-12-12T16:50:49Z",
+  "patches": [
+    {
+      "version": "9.7.0.6",
+      "title": "Destiny 2 Update 9.7.0.6",
+      "date": "2026-10-20T17:00:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_6",
+      "counts": {
+        "action": 0,
+        "check": 0,
+        "notTracked": 0,
+        "info": 1
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0.6",
+        "needed": false,
+        "url": null
+      },
+      "report": "reports/9.7.0.6.json"
+    },
+    {
+      "version": "9.7.0.5",
+      "title": "Destiny 2 Update 9.7.0.5",
+      "date": "2026-10-07T16:00:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_5",
+      "counts": {
+        "action": 0,
+        "check": 0,
+        "notTracked": 0,
+        "info": 4
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0.5",
+        "needed": false,
+        "url": null
+      },
+      "report": "reports/9.7.0.5.json"
+    },
+    {
+      "version": "9.7.0.3",
+      "title": "Destiny 2 Update 9.7.0.3",
+      "date": "2026-07-07T17:00:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_3",
+      "counts": {
+        "action": 0,
+        "check": 5,
+        "notTracked": 2,
+        "info": 22
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0.3",
+        "needed": true,
+        "url": null
+      },
+      "report": "reports/9.7.0.3.json"
+    },
+    {
+      "version": "9.7.0.2",
+      "title": "Destiny 2 Update 9.7.0.2",
+      "date": "2026-06-23T16:30:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0_2",
+      "counts": {
+        "action": 6,
+        "check": 23,
+        "notTracked": 4,
+        "info": 38
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0.2",
+        "needed": true,
+        "url": null
+      },
+      "report": "reports/9.7.0.2.json"
+    },
+    {
+      "version": "9.7.0.1",
+      "title": "Destiny 2 Update 9.7.0.1",
+      "date": "2026-06-16T16:00:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0_1",
+      "counts": {
+        "action": 1,
+        "check": 7,
+        "notTracked": 6,
+        "info": 33
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0.1",
+        "needed": true,
+        "url": null
+      },
+      "report": "reports/9.7.0.1.json"
+    },
+    {
+      "version": "9.7.0",
+      "title": "Destiny 2 Update 9.7.0",
+      "date": "2026-06-09T12:45:00Z",
+      "link": "https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0",
+      "counts": {
+        "action": 240,
+        "check": 179,
+        "notTracked": 246,
+        "info": 782
+      },
+      "needsManualReview": false,
+      "issue": {
+        "title": "Patch Watch: Destiny 2 Update 9.7.0",
+        "needed": true,
+        "url": null
+      },
+      "report": "reports/9.7.0.json"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "tool": "patch-watch",
+  "version": "9.7.0.3",
+  "title": "Destiny 2 Update 9.7.0.3",
+  "articleId": "blt6c9690ef2b72fc25",
+  "link": "https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_3",
+  "publishedAt": "2026-07-07T17:00:00Z",
+  "generatedAt": "2026-12-12T16:50:49Z",
+  "reviewedGameVersion": "9.7.0.3",
+  "needsManualReview": false,
+  "counts": {
+    "action": 0,
+    "check": 5,
+    "notTracked": 2,
+    "info": 22
+  },
+  "items": [
+    {
+      "grade": "CHECK",
+      "section": "Armor",
+      "heading": "Focusing",
+      "line": "Fixed an issue where players could not focus the Trials New Demotic armor set if they hadn't acquired it in past seasons.",
+      "matches": [
+        {
+          "name": "New Demotic",
+          "matchedName": "New Demotic",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[29].effect"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Nightstalker",
+      "line": "Fixed an issue where Phantom Surge would fail to hit or trigger perks on targets that were weakened or tethered while Stylish Executioner was active.",
+      "matches": [
+        {
+          "name": "Stylish Executioner",
+          "matchedName": "Stylish Executioner",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[168].effect"
+        },
+        {
+          "name": "Stylish Executioner",
+          "matchedName": "Stylish Executioner",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[89].officialDescription"
+        },
+        {
+          "name": "Stylish Executioner",
+          "matchedName": "Stylish Executioner",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[90].officialDescription"
+        },
+        {
+          "name": "Stylish Executioner",
+          "matchedName": "Stylish Executioner",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[20].officialDescription"
+        },
+        {
+          "name": "Stylish Executioner",
+          "matchedName": "Stylish Executioner",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[614].officialDescription"
+        },
+        {
+          "name": "Phantom Surge",
+          "matchedName": "Phantom Surge",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[590].officialDescription"
+        },
+        {
+          "name": "Phantom Surge",
+          "matchedName": "Phantom Surge",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[72].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Sentinel",
+      "line": "Fixed an issue where some projectiles and abilities could pass through Ward of Dawn in PvP.",
+      "matches": [
+        {
+          "name": "Ward of Dawn",
+          "matchedName": "Ward of Dawn",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[764].officialDescription"
+        },
+        {
+          "name": "Ward of Dawn",
+          "matchedName": "Ward of Dawn",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[784].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Abilities",
+      "heading": "Sentinel",
+      "line": "Fixed an issue where some projectiles and abilities could pass through Ward of Dawn in PvP. > Welcome back to the thunderdome.",
+      "matches": [
+        {
+          "name": "Ward of Dawn",
+          "matchedName": "Ward of Dawn",
+          "file": "astrix-app/data/game-components.json",
+          "jsonPath": "components[764].officialDescription"
+        },
+        {
+          "name": "Ward of Dawn",
+          "matchedName": "Ward of Dawn",
+          "file": "astrix-app/data/paradox-forge/beta/beta-component-identities.json",
+          "jsonPath": "identities[784].officialDescription"
+        }
+      ]
+    },
+    {
+      "grade": "CHECK",
+      "section": "Artifacts",
+      "heading": "Artifacts",
+      "line": "Fixed an issue where the Pack Tactics artifact perk was causing performance issues during extended play sessions.",
+      "matches": [
+        {
+          "name": "Pack Tactics",
+          "matchedName": "Pack Tactics",
+          "file": "astrix-app/data/armor-3-components.json",
+          "jsonPath": "components[263].effect"
+        }
+      ]
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "Activities",
+      "heading": "General",
+      "line": "Increased reputation gain from Vanguard and Crucible Ops activity completions.",
+      "matches": []
+    },
+    {
+      "grade": "NOT TRACKED",
+      "section": "General",
+      "heading": "General",
+      "line": "The Sunflower Vintage shader from the Monument of Triumph will now be usable after purchase.",
+      "matches": []
+    }
+  ],
+  "issue": {
+    "title": "Patch Watch: Destiny 2 Update 9.7.0.3",
+    "needed": true,
+    "url": null
+  }
+}

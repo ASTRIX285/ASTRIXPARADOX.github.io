@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "tool": "patch-watch",
+  "version": "9.7.0.5",
+  "title": "Destiny 2 Update 9.7.0.5",
+  "articleId": "blt9cf6771940bc9aba",
+  "link": "https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_5",
+  "publishedAt": "2026-10-07T16:00:00Z",
+  "generatedAt": "2026-12-12T16:50:49Z",
+  "reviewedGameVersion": "9.7.0.3",
+  "needsManualReview": false,
+  "counts": {
+    "action": 0,
+    "check": 0,
+    "notTracked": 0,
+    "info": 4
+  },
+  "items": [],
+  "issue": {
+    "title": "Patch Watch: Destiny 2 Update 9.7.0.5",
+    "needed": false,
+    "url": null
+  }
+}
