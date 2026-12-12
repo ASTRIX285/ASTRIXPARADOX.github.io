@@ -155,7 +155,8 @@ export const validators=[
   'validate-live-actions-worker.mjs',
   'validate-guardian-semantics.mjs',
   'validate-weapon-perk-apply.mjs',
-  'validate-weapon-rolls.mjs'
+  'validate-weapon-rolls.mjs',
+  'validate-patch-watch.mjs' // Patch Watch: report schema, never writes curated data, private page noindex and unlinked.
 ];
 
 // Run only when called as the command, so the runner test can import the list.
