@@ -1,0 +1,3 @@
+# design/destiny-landing-fit: Destiny 2 landing page wider, larger text, fits one desktop screen with no scroll.
+tools/destiny-2/index.html
+tools/destiny-2/landing.css
