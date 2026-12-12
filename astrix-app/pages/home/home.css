@@ -99,20 +99,25 @@ body.home-page.forge-paradox-map-background::before{content:"";position:fixed;in
 .home-ready-inner{width:min(620px,100%);display:flex;flex-direction:column;gap:9px;padding:14px 34px calc(14px + env(safe-area-inset-bottom));
   background:rgba(11,11,12,.96);box-shadow:inset 0 1px 0 var(--home-line-strong),0 -10px 30px rgba(0,0,0,.5);
   clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 100%,0 100%);pointer-events:auto}
-.home-ready-text{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.home-ready-text{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 14px}
 .home-ready-title{font:400 11px/1.3 var(--home-brand);letter-spacing:.24em;color:var(--home-steel-light)}
-.home-ready-stage{font-size:14px;color:var(--home-muted)}
-.home-ready-track{position:relative;height:2px;background:#28282c;overflow:hidden}
-.home-ready-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--home-crimson);box-shadow:0 0 8px rgba(230,57,31,.9);
-  transition:width .6s var(--home-ease)}
-.home-ready[data-state="loading"] .home-ready-fill::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:home-ready-sheen 1.4s linear infinite}
-@keyframes home-ready-sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* Same meter as the Forge loader (12 Dec 2026): stage label, percentage, 6px bar with the crimson fill and sheen. */
+.home-ready-stage{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.04em;color:#ededeb}
+.home-ready-pct{font:700 16px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#ededeb}
+.home-ready-track{--home-bar-w:min(552px,calc(100vw - 100px));position:relative;height:6px;overflow:hidden;border-radius:3px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px #2c2c30}
+.home-ready-fill{position:absolute;inset:0 auto 0 0;width:0;overflow:hidden;border-radius:inherit;
+  background:linear-gradient(90deg,#732022 0%,#ba1f12 55%,#e6391f 100%);box-shadow:0 0 14px rgba(230,57,31,.7);
+  transition:width .35s cubic-bezier(.23,1,.32,1)}
+.home-ready[data-state="loading"] .home-ready-fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:140px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,225,220,.55) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-140px);animation:home-ready-sheen 1.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes home-ready-sheen{from{transform:translateX(-140px)}to{transform:translateX(calc(var(--home-bar-w) + 140px))}}
+@media (max-width:520px){.home-ready-text{grid-template-columns:minmax(0,1fr) auto}.home-ready-title{grid-column:1/-1}.home-ready-stage{white-space:normal;font-size:13px;line-height:1.35}.home-ready-pct{font-size:14px}}
 .home-ready[data-state="ready"] .home-ready-title{color:#62d6ad}
-.home-ready[data-state="ready"] .home-ready-fill{background:#62d6ad;box-shadow:0 0 8px rgba(98,214,173,.7)}
+.home-ready[data-state="ready"] .home-ready-fill{background:#62d6ad;box-shadow:0 0 10px rgba(98,214,173,.7)}
 .home-ready[data-state="slow"] .home-ready-title{color:var(--home-crimson)}
 .home-cta[data-ready="true"]{box-shadow:inset 0 1px 0 rgba(255,170,150,.8),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 2px rgba(98,214,173,.55)}
-@media (prefers-reduced-motion:reduce){.home-ready-fill{transition:none}}
+@media (prefers-reduced-motion:reduce){.home-ready-fill{transition:none}.home-ready[data-state="loading"] .home-ready-fill::after{animation:none;display:none}}
 
 /* Fresh facts (3 Oct 2026): three random facts from the player's own numbers on every visit, in the same cards. */
 .home-facts{display:flex;flex-direction:column;gap:14px}

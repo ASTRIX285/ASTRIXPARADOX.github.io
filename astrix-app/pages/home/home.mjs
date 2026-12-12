@@ -133,6 +133,7 @@ function readyStage(state,percent,text){
   bar.hidden=false;bar.dataset.state=state;
   byId('homeReadyFill').style.width=`${percent}%`;
   byId('homeReadyBar').setAttribute('aria-valuenow',String(percent));
+  setText('homeReadyPct',`${percent}%`);
   setText('homeReadyTitle',state==='ready'?'READY':state==='slow'?'STILL LOADING':'DATA LOADING');
   setText('homeReadyStage',text);
 }

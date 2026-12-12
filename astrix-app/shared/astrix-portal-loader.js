@@ -22,10 +22,12 @@
     entryPortal=source.origin===window.location.origin&&/^\/(?:(?:hub|tools|tools\/destiny-2)(?:\/|\/index\.html)?|astrix-app\/pages\/tool-intro\/(?:index\.html)?)$/.test(source.pathname)&&(!navigationType||navigationType==='navigate');
   }catch{}
   // Seamless tool transitions (4 Oct 2026). A move from one tool page to another never shows
-  // the page half-built: the destination stays under a still cover (map art and its real stage
-  // label, no animation) until it reports ready once with forge:portal-ready. With a native view
-  // transition the outgoing page is held on screen over it; a prerendered page is ready before
-  // it is shown, so the cover is already gone. Reloads, history and direct links are untouched.
+  // the page half-built: the destination stays under a cover until it reports ready once with
+  // forge:portal-ready. Since 12 Dec 2026 (Miguel) that cover is the entry loader's screen: the key
+  // art at once, then the gate with its real stage label, bar and percentage if the wait passes
+  // 150 ms. With a native view transition the outgoing page is held on screen over it; a
+  // prerendered page is ready before it is shown, so the cover is already gone. Reloads, history
+  // and direct links are untouched.
   var internalTransfer=false;
   try{
     var from=new URL(document.referrer),kind=window.performance?.getEntriesByType('navigation')[0]?.type;
@@ -33,17 +35,9 @@
   }catch{}
   if(internalTransfer){
     document.documentElement.classList.add('apx-transfer');
-    // The stage label is skipped when the page is ready within 150 ms; once shown it stays 300 ms, so it never flashes.
-    labelTimer=setTimeout(function(){if(document.documentElement.classList.contains('apx-transfer')){document.documentElement.classList.add('apx-transfer-label');labelShownAt=Date.now();}},150);
     setTimeout(function(){if(!pendingDone&&document.documentElement.classList.contains('apx-transfer'))window.ForgeLoader?.blocked?.('This page could not finish loading. Retry to continue.');},30000);
   }
-  var labelTimer=null,labelShownAt=0;
-  function uncover(settled){
-    clearTimeout(labelTimer);
-    var html=document.documentElement,rest=settled&&labelShownAt?300-(Date.now()-labelShownAt):0;
-    var lift=function(){html.classList.remove('apx-transfer','apx-transfer-label');};
-    if(rest>0)setTimeout(lift,rest);else lift();
-  }
+  function uncover(){document.documentElement.classList.remove('apx-transfer');}
   // Prerender the tool pages a player is about to open (hover or touch start). Same-origin tool
   // pages only: never sign-in, sign-out or the Worker's auth routes, which are not in this list.
   var TOOL_PAGES=['/astrix-app/pages/home/','/astrix-app/pages/journey/','/astrix-app/pages/guardian-workspace-v2/','/astrix-app/pages/guardian-workspace-v2/paradox-build-space/','/astrix-app/pages/forge-loader/','/astrix-app/pages/reports/','/astrix-app/pages/vault/','/astrix-app/pages/loadout/'];
@@ -87,16 +81,17 @@
     easeBusy=false;
   }
   function startEasing(){
-    if(easeFrame||!entryPortal||typeof requestAnimationFrame!=='function')return;
+    if(easeFrame||!(entryPortal||internalTransfer)||typeof requestAnimationFrame!=='function')return;
     easeAt=0;easeFrame=requestAnimationFrame(easeStep);
   }
   function stopEasing(){if(easeFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(easeFrame);easeFrame=0;}
   // Keep the outgoing browser snapshot visible until the destination has
   // rendered its data and decoded the images actually inside the viewport.
   var navigationTransition=null,navigationRendered=false,navigationAssets=null,navigationTimer=null,navigationRecovering=false,headerRendered=false;
-  // A slow but healthy page is revealed with its own progress at 4 s. Only a page
-  // that has still not rendered after 30 s is treated as a failure.
-  var NAVIGATION_REVEAL_MS=4000,NAVIGATION_FAILURE_MS=30000,navigationFailureTimer=null;
+  // A slow but healthy page is revealed at 1.2 s (Miguel, 12 Dec 2026; was 4 s, which left a frozen
+  // gap before Builder): the transfer screen then shows its real stage, bar and percentage. Only a
+  // page that has still not rendered after 30 s is treated as a failure.
+  var NAVIGATION_REVEAL_MS=1200,NAVIGATION_FAILURE_MS=30000,navigationFailureTimer=null;
   function navigationImageReady(image){
     if(image.complete)return image.decode?image.decode().catch(function(){}):Promise.resolve();
     return new Promise(function(resolve){
@@ -189,7 +184,7 @@
   var warmStart=0;
   if(entryPortal){try{var warm=JSON.parse(sessionStorage.getItem('astrix:forge-entry-progress:v1')||'null');sessionStorage.removeItem('astrix:forge-entry-progress:v1');if(warm&&Date.now()-Number(warm.at||0)<10*60*1000)warmStart=Math.max(0,Math.min(96,Math.round(Number(warm.percent)||0)));}catch{}}
   // Start the key art download while the head is still parsing, so the gate opens on the art.
-  if(entryPortal&&typeof Image==='function'){try{new Image().src='/img/games/D2_JB.jpg';}catch{}}
+  if((entryPortal||internalTransfer)&&typeof Image==='function'){try{new Image().src='/img/games/D2_JB.jpg';}catch{}}
   var LOGO = (window.APX_LOGO || '/img/logo.png');
   var SLOW_LOAD_NOTICE_MS=2800,ASSET_WAIT_MS=1800;
   var gate, prog, pct, status, notice, authPanel, authButton, failurePanel, failureMessage, retryButton, continueButton, noticeTimer, pendingPct=warmStart, pendingStatus='', pendingDone=false, pendingAuthUrl='', pendingBlockedMessage='', pendingRecoveryKind='';
@@ -204,7 +199,7 @@
     return ''+
     // Every state is one screen: the Destiny 2 key art under a crimson to black shade, the ASTRIX
     // PARADOX lockup, then either the loading bar or the recovery panel, and the Bungie credit.
-    '<div class="apx-gate '+(entryPortal?'is-entry':'is-recovery')+'" role="status" aria-live="polite" aria-label="Loading">'+
+    '<div class="apx-gate '+(entryPortal?'is-entry':internalTransfer?'is-transfer':'is-recovery')+'" role="status" aria-live="polite" aria-label="Loading">'+
       '<div class="apx-art" aria-hidden="true"></div>'+
       '<div class="apx-stage">'+
         '<div class="apx-brand"><img class="apx-logo" src="'+LOGO+'" alt=""><span class="apx-brand-lockup"><span class="apx-brand-kicker">GAMING INTELLIGENCE</span><span class="apx-brand-word"><span class="apx-brand-chrome">ASTRI</span><b>X</b></span><em>PARADOX</em></span></div>'+
@@ -238,10 +233,13 @@
     authPanel=gate.querySelector('.apx-auth-panel');authButton=authPanel&&authPanel.querySelector('.apx-auth-button');
     failurePanel=gate.querySelector('.apx-failure-panel');failureMessage=failurePanel&&failurePanel.querySelector('.apx-recovery-message');retryButton=failurePanel&&failurePanel.querySelector('.apx-retry-button');continueButton=failurePanel&&failurePanel.querySelector('.apx-continue-button');
   }
+  // A transfer that cannot finish becomes the still recovery screen: no bar, no animation.
+  function toRecovery(){if(gate&&gate.classList.contains('is-transfer')){stopEasing();gate.classList.remove('is-transfer');gate.classList.add('is-recovery');}}
   function applyAuth(){
     if(!gate||!authPanel||!authButton)return;
     var required=Boolean(pendingAuthUrl);
     gate.classList.toggle('is-auth-required',required);
+    if(required)toRecovery();
     authPanel.hidden=!required;
     authButton.onclick=required?function(){window.location.href=pendingAuthUrl;}:null;
   }
@@ -249,6 +247,7 @@
     if(!gate||!failurePanel)return;
     var blocked=Boolean(pendingBlockedMessage);
     gate.classList.toggle('is-live-blocked',blocked);
+    if(blocked)toRecovery();
     failurePanel.hidden=!blocked;
     failurePanel.dataset.recovery=blocked?pendingRecoveryKind:'';
     if(failureMessage)failureMessage.textContent=blocked?RECOVERY_MESSAGES[pendingRecoveryKind]:'';
@@ -259,12 +258,12 @@
   function apply(){
     paintProgress();
     if(prog)prog.setAttribute?.('aria-valuenow',String(pendingPct));
-    if(status)status.textContent=pendingStatus;
+    if(status)status.textContent=pendingStatus||'Loading';
     applyAuth();applyBlocked();
     if(pendingDone)finish();
   }
   function mount(){
-    if(warmNavigation||pendingDone||(!entryPortal&&!pendingAuthUrl&&!pendingBlockedMessage))return;
+    if(warmNavigation||pendingDone||(!entryPortal&&!internalTransfer&&!pendingAuthUrl&&!pendingBlockedMessage))return;
     if(gate||document.querySelector('.apx-gate')){
       cache();gate.classList.remove('is-done');document.body.classList.add('apx-loading');apply();document.documentElement.classList.remove('apx-booting');return;
     }
@@ -289,7 +288,6 @@
   }
   function setStatus(t){
     pendingStatus=String(t||'Opening portal');
-    if(internalTransfer&&t)document.documentElement.dataset.transferStatus=pendingStatus;
     if(status)status.textContent=pendingStatus;
   }
   function requireData(){
@@ -370,12 +368,12 @@
     uncover();
     document.documentElement.classList.remove('apx-booting');
     if(!gate)return;
-    gate.classList.remove('is-entry');
+    gate.classList.remove('is-entry','is-transfer');
     if(pendingAuthUrl||pendingBlockedMessage){gate.classList.add('is-recovery');return;}
     gate.remove();gate=null;document.body.classList.remove('apx-loading');
   });
   // The bar fills to 100% while the gate fades: the page is revealed as soon as it is ready, never held.
-  function done(){if(pendingAuthUrl||pendingBlockedMessage||pendingDone)return;pendingDone=true;uncover(true);set(100);if(gate)finish();document.dispatchEvent?.(new CustomEvent('forge:portal-ready'));navigationRenderComplete();}
+  function done(){if(pendingAuthUrl||pendingBlockedMessage||pendingDone)return;pendingDone=true;uncover();set(100);if(gate)finish();document.dispatchEvent?.(new CustomEvent('forge:portal-ready'));navigationRenderComplete();}
   if(document.body)mount();
   else{
     var bodyObserver=new MutationObserver(function(){

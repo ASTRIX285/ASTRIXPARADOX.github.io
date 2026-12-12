@@ -64,7 +64,7 @@ try{
    new MutationObserver(sample).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
    setInterval(sample,100);
   });
-  await page.goto(origin+`/astrix-app/pages/${route}/`,{waitUntil:'domcontentloaded',referer:origin+(entry?'/hub/':'/astrix-app/pages/loadout/')});
+  await page.goto(origin+`/astrix-app/pages/${route}/`,{waitUntil:'domcontentloaded',...(entry?{referer:origin+'/hub/'}:{})});
   if(earlyDone)await page.evaluate(()=>ForgeLoader.done());
   if(!entry||earlyDone)await page.waitForTimeout(1200);
   const label=`${route} reduced=${reduced} earlyDone=${earlyDone} entry=${entry} ${viewport.width}x${viewport.height}`;
@@ -134,7 +134,7 @@ try{
  await run('vault',{reduced:true});
  await run('vault',{earlyDone:true});
  // Real native navigation holds the outgoing snapshot until a populated
- // destination emits readiness. There is no portal on the destination.
+ // destination emits readiness. Only the transfer screen may sit under it, never the entry loader.
  const transfer=await browser.newPage();
  // When the destination reports populated and when it reveals, in the destination's own clock: the rule is reveal
  // immediately when ready, so that gap is what is held tight. Wall time on a loaded machine only guards against a hang.
@@ -154,8 +154,9 @@ try{
  await transfer.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const started=Date.now();
  await Promise.all([transfer.waitForURL('**/*navigationFixture*',{waitUntil:'domcontentloaded'}),transfer.locator('#fixture-link').click()]);
- assert.equal(await transfer.locator('.apx-gate').count(),0,'Internal transfer never mounts a loader');
- // Ready when the destination populated in time; on a machine too slow for that, the 4 second cap reveals it as loading.
+ // Since 12 Dec 2026 (Miguel) a transfer may mount the transfer screen (is-transfer) under the held page, never the entry loader.
+assert.equal(await transfer.locator('.apx-gate:not(.is-transfer)').count(),0,'Internal transfer never mounts the entry loader');
+ // Ready when the destination populated in time; on a machine too slow for that, the 1.2 second cap reveals the transfer screen.
  // Chrome itself skips a cross-page view transition whose destination takes too long: then there is no snapshot to hold
  // and the page simply loads, which is said, not failed.
  await transfer.waitForSelector('#fixture-populated',{state:'attached'});
@@ -169,10 +170,10 @@ try{
   assert.ok(Number.isFinite(done.populated)&&Number.isFinite(done.ready),`All three marks seen (${JSON.stringify(done)})`);
   assert.ok(done.emptyWhileRendering&&done.rendering<=Math.min(done.populated,done.ready),'Native snapshot holds while destination is unpopulated');
   if(done.state==='ready')assert.ok(done.ready-done.populated<=500,`Revealed as soon as populated: ${Math.round(done.ready-done.populated)}ms after, never an artificial delay`);
-  else assert.ok(done.ready-done.rendering>=3900&&done.populated>=done.ready-50,`Slow destination: held to the 4 second cap (${Math.round(done.ready-done.rendering)}ms), then shown loading`);
+  else assert.ok(done.ready-done.rendering>=1100&&done.populated>=done.ready-50,`Slow destination: held to the 1.2 second cap (${Math.round(done.ready-done.rendering)}ms), then the transfer screen shows`);
  }
  assert.ok(Date.now()-started<=10000,`The transfer does not hang (${Date.now()-started}ms on this machine)`);
  await transfer.close();
- console.log('TOOL_ENTRY_NAVIGATION=PASS loader only from Tools, internal recovery without animation, populated snapshot transfer revealed as soon as the destination is ready, held to the 4 second cap when slow');
+ console.log('TOOL_ENTRY_NAVIGATION=PASS loader only from Tools, internal recovery without animation, populated snapshot transfer revealed as soon as the destination is ready, held to the 1.2 second cap when slow, then the transfer screen');
  console.log('PORTAL_SINGLE_SKIN=PASS five routes, one entry skin (D2 art, bar driven by set(), stage label, percentage, credit), eased below the next stage, reduced motion, late completion and recovery on the same art');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
