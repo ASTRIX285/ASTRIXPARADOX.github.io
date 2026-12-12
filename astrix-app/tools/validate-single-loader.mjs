@@ -98,7 +98,6 @@ for(const skip of [false,true]){
 const automaticTool=harness({auto:true});for(let i=0;i<8;i++)await Promise.resolve();assert.equal(automaticTool.loader.completed,true);assert.equal(automaticTool.mounted(),1);
 for(const options of [
  {referrer:''},
- {referrer:'https://astrixparadox.com/astrix-app/pages/vault/'},
  {referrer:'https://other.example/tools/'},
  {navigationType:'reload'},
  {navigationType:'back_forward'}
@@ -107,6 +106,14 @@ for(const options of [
  assert.equal(h.mounted(),0,'Only a fresh Tools entry may mount an animation');
  h.loader.done();h.loader.done();assert.equal(h.ready(),1,'A transfer without a loader still reports readiness once');
 }
+// Tool transfers (Miguel, 12 Dec 2026): a move between tool pages mounts the same gate as the entry
+// loader (is-transfer), once, and still reports readiness once.
+{
+ const h=harness({referrer:'https://astrixparadox.com/astrix-app/pages/vault/'});h.loader.mount();h.loader.requireData();
+ assert.equal(h.mounted(),1,'A tool transfer mounts the transfer screen once');
+ h.loader.done();h.loader.done();assert.equal(h.ready(),1,'A transfer reports readiness once');
+}
+assert.match(read(portal),/entryPortal\?'is-entry':internalTransfer\?'is-transfer':'is-recovery'/,'The transfer screen is the entry gate in its transfer state');
 assert.doesNotMatch(read(portal),/holdForBreach|hasWarmPage/);
 // Forge entry loader (12 Dec 2026, replaces the breach entry skin): D2 key art, a loading bar driven by
 // set(), the stage label, the Bungie credit, and no breach module.
