@@ -3,7 +3,7 @@
   "generatedAt": "2026-07-30",
   "sandbox": {
     "name": "Monument of Triumph",
-    "gameVersion": "9.7.0.3",
+    "gameVersion": "9.7.0.6",
     "verifiedThrough": "2026-07-07",
     "notes": "Static public build seed. Records marked verified false require human confirmation before promotion as current recommendations."
   },
