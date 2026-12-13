@@ -1,0 +1,6 @@
+# design/patch-watch-page-layout: Patch Watch private page uses the full screen width and bigger text, this page only.
+admin/patch-watch/index.html
+admin/patch-watch/patch-watch.css
+astrix-app/tools/test-patch-watch-layout.mjs
+astrix-app/tools/paradox-validator.mjs
+astrix-app/tools/validator-areas.json
