@@ -388,10 +388,12 @@
         "admin/patch-watch/",
         "astrix-app/data/patch-watch/",
         "astrix-app/tools/patch-watch.py",
-        "astrix-app/tools/validate-patch-watch.mjs"
+        "astrix-app/tools/validate-patch-watch.mjs",
+        "astrix-app/tools/test-patch-watch-layout.mjs"
       ],
       "suites": [
-        "validate-patch-watch.mjs"
+        "validate-patch-watch.mjs",
+        "test-patch-watch-layout.mjs"
       ]
     }
   }

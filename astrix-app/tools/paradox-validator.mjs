@@ -156,7 +156,8 @@ export const validators=[
   'validate-guardian-semantics.mjs',
   'validate-weapon-perk-apply.mjs',
   'validate-weapon-rolls.mjs',
-  'validate-patch-watch.mjs' // Patch Watch: report schema, never writes curated data, private page noindex and unlinked.
+  'validate-patch-watch.mjs', // Patch Watch: report schema, never writes curated data, private page noindex and unlinked.
+  browser('test-patch-watch-layout.mjs') // Patch Watch page: full width rail layout and bigger text at 1920, 1600 and 390.
 ];
 
 // Run only when called as the command, so the runner test can import the list.
