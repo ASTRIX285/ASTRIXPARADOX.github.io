@@ -1,6 +1,7 @@
 import {AUTH_ORIGIN,authStartUrl,getBungieSession} from '../guardian-workspace-v2/guardian-bungie-auth.mjs';
-import {abilityCopy,classLine,dailySeed,durationCopy,format,modeCopy,selfCopy,sinceCopy,timeCopy,weaponLine} from './home-copy.mjs';
-import {buildFacts,chooseForVisit,readHistory,writeHistory} from './home-facts.mjs';
+import {classLine,dailySeed,durationCopy,sinceCopy,timeCopy} from './home-copy.mjs';
+import {buildFacts,cardFacts,chooseForVisit,readHistory,writeHistory,HIGHLIGHT_CARDS,CARDS_PER_VISIT} from './home-facts.mjs';
+import {showPatchNotes} from './home-patches.mjs';
 
 const byId=id=>document.getElementById(id);
 const REQUEST_TIMEOUT_MS=15000;
@@ -33,35 +34,11 @@ function render(summary,seed){
     show('homeMain',true);
   }
 
-  if(summary.topExoticWeapon){
-    setText('homeWeaponName',summary.topExoticWeapon.name);
-    setText('homeWeaponKills',`${format(summary.topExoticWeapon.kills)} kills`);
-    setText('homeWeaponLine',weaponLine(summary.topExoticWeapon.kills,seed));
-    const icon=byId('homeWeaponIcon');
-    if(summary.topExoticWeapon.icon){icon.src=summary.topExoticWeapon.icon;icon.hidden=false;}
-    show('homeWeapon',true);
-  }
-  const ability=abilityCopy(summary.abilityKills,seed);
-  if(ability){
-    setText('homeAbilityName',ability.label);setText('homeAbilityKills',`${format(ability.kills)} kills`);
-    setText('homeAbilityLine',`${ability.line}${ability.others?` ${ability.others}.`:''}`);show('homeAbility',true);
-  }
-  const mode=modeCopy(summary.modes,seed);
-  if(mode){
-    setText('homeModeName',mode.label);setText('homeModeCount',`${format(mode.count)} ${mode.unit}`);setText('homeModeLine',mode.line);show('homeMode',true);
-  }
-  const self=selfCopy(summary.selfEliminations,seed);
-  if(self){setText('homeSelfCount',format(self.count));setText('homeSelfLine',self.line);show('homeSelf',true);}
-
   if(summary.lastActivity){
     const parts=[summary.lastActivity.name,sinceCopy(summary.lastActivity.period)];
     const duration=summary.lastActivity.completed?durationCopy(summary.lastActivity.durationSeconds):null;
     setText('homeLastText',parts.filter(Boolean).join('. ')+(duration?`. Finished in ${duration}.`:'.'));
     show('homeLast',true);
-  }
-  if(Number.isFinite(summary.raidClears)){
-    setText('homeRaidText',summary.raidClears>0?`${format(summary.raidClears)} raid clears. The raid bosses have noticed you.`:'No raid clears yet. The raids are waiting.');
-    show('homeRaid',true);
   }
   show('homeStats',true);
 }
@@ -71,6 +48,7 @@ function signedOut(){
   const link=byId('homeConnect');const url=authStartUrl(location.href);
   if(url)link.href=url;
   globalThis.ForgeLoader?.done?.();
+  void showPatchNotes();
 }
 
 async function requestSummary(){
@@ -86,7 +64,9 @@ async function requestSummary(){
   }finally{clearTimeout(timer);}
 }
 
-// Fresh facts: Bungie's account historical stats are one extra read; without them the facts use the summary only.
+// Career stats: Bungie's account historical stats are one extra read, started with the summary. Without them the
+// cards use the summary only. Home waits for them at most HISTORICAL_WAIT_MS after the summary, never longer.
+const HISTORICAL_WAIT_MS=1500;
 async function requestHistorical(){
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
   try{
@@ -94,24 +74,40 @@ async function requestHistorical(){
     return response.ok?await response.json():null;
   }catch{return null;}finally{clearTimeout(timer);}
 }
+const restText=fact=>fact.rest.replace(/^[.,]?\s*/,'');
+// Highlights (13 Dec 2026): the four big cards are random too, in the career card style.
+function renderHighlights(chosen){
+  const list=byId('homeHighlights');if(!list)return;
+  list.replaceChildren(...chosen.map((fact,index)=>{
+    const card=el('article','home-card home-highlight');card.dataset.fact=fact.id;
+    const name=el('strong',`home-name${index===1?' home-accent':''}`,fact.value);
+    let head=name;
+    if(fact.icon){head=el('div','home-weapon');const icon=el('img');icon.src=fact.icon;icon.alt='';icon.width=48;icon.height=48;head.append(icon,name);}
+    card.append(el('span','home-label',fact.label),head,el('p','home-line',restText(fact)));
+    return card;
+  }));
+  show('homeHighlights',chosen.length>0);
+}
 function renderFacts(chosen){
   const list=byId('homeFactsList');if(!list)return;
   list.replaceChildren(...chosen.map(fact=>{
     const card=el('article','home-card home-fact');card.dataset.fact=fact.id;
-    const text=el('p','home-fact-text');text.append(el('strong',null,fact.value),document.createTextNode(fact.rest.replace(/^[.,]?\s*/,'')));
+    const text=el('p','home-fact-text');text.append(el('strong',null,fact.value),document.createTextNode(restText(fact)));
     card.append(el('span','home-label',fact.label),text);
     return card;
   }));
   show('homeFacts',chosen.length>0);
 }
-// Three random facts on every visit, none from the last 5 visits. Nothing to press.
-async function showFacts(summary,account){
-  const facts=buildFacts(summary,await requestHistorical());
-  const chosen=chooseForVisit(facts,readHistory(account));
+// Seven random cards on every visit (four highlights, three fresh facts), kept away from recent visits. Nothing to press.
+async function showFacts(summary,account,historical){
+  const career=await Promise.race([historical,new Promise(done=>setTimeout(()=>done(null),HISTORICAL_WAIT_MS))]);
+  const facts=cardFacts(buildFacts(summary,career));
+  const chosen=chooseForVisit(facts,readHistory(account),CARDS_PER_VISIT);
   // A prerendered Home counts as a visit only once the player opens it.
   const record=()=>writeHistory(account,chosen.map(fact=>fact.id));
   if(document.prerendering)document.addEventListener('prerenderingchange',record,{once:true});else record();
-  renderFacts(chosen);
+  renderHighlights(chosen.slice(0,HIGHLIGHT_CARDS));
+  renderFacts(chosen.slice(HIGHLIGHT_CARDS));
 }
 
 // Warm the next pages' documents once Home is on screen. Never on data saver.
@@ -189,13 +185,15 @@ async function init(){
   if(session?.authenticated===false){signedOut();return;}
   if(session?.authenticated!==true){globalThis.ForgeLoader?.recover?.({code:session?.error||'bungie_unavailable'});return;}
   try{
+    const historical=requestHistorical();
     const result=await requestSummary();
     if(result.signedOut){signedOut();return;}
     const membership=session.activeDestinyMembership||{};
     const account=`${membership.membershipType}:${membership.membershipId}`;
     render(result.summary,dailySeed(account));
-    void showFacts(result.summary,account);
+    void showFacts(result.summary,account,historical);
     globalThis.ForgeLoader?.done?.();
+    void showPatchNotes();
     prepareNextPages();
     prepareJourney(session);
   }catch(error){

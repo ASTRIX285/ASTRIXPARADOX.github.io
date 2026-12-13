@@ -24,6 +24,7 @@
         "notTracked": 0,
         "info": 1
       },
+      "sections": [],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0.6",
@@ -43,6 +44,7 @@
         "notTracked": 0,
         "info": 4
       },
+      "sections": [],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0.5",
@@ -62,6 +64,28 @@
         "notTracked": 2,
         "info": 22
       },
+      "sections": [
+        {
+          "name": "Abilities",
+          "lines": 3
+        },
+        {
+          "name": "Armor",
+          "lines": 1
+        },
+        {
+          "name": "Artifacts",
+          "lines": 1
+        },
+        {
+          "name": "Activities",
+          "lines": 1
+        },
+        {
+          "name": "General",
+          "lines": 1
+        }
+      ],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0.3",
@@ -81,6 +105,32 @@
         "notTracked": 4,
         "info": 38
       },
+      "sections": [
+        {
+          "name": "Armor Set Bonuses",
+          "lines": 12
+        },
+        {
+          "name": "Armor",
+          "lines": 6
+        },
+        {
+          "name": "Weapons",
+          "lines": 5
+        },
+        {
+          "name": "General",
+          "lines": 4
+        },
+        {
+          "name": "Exotic Weapons",
+          "lines": 2
+        },
+        {
+          "name": "Abilities",
+          "lines": 2
+        }
+      ],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0.2",
@@ -100,6 +150,28 @@
         "notTracked": 6,
         "info": 33
       },
+      "sections": [
+        {
+          "name": "General",
+          "lines": 5
+        },
+        {
+          "name": "Activities",
+          "lines": 4
+        },
+        {
+          "name": "Armor",
+          "lines": 2
+        },
+        {
+          "name": "Abilities",
+          "lines": 2
+        },
+        {
+          "name": "Artifacts",
+          "lines": 1
+        }
+      ],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0.1",
@@ -119,6 +191,32 @@
         "notTracked": 246,
         "info": 782
       },
+      "sections": [
+        {
+          "name": "Abilities",
+          "lines": 227
+        },
+        {
+          "name": "Weapons",
+          "lines": 145
+        },
+        {
+          "name": "Exotic Weapons",
+          "lines": 75
+        },
+        {
+          "name": "Activities",
+          "lines": 73
+        },
+        {
+          "name": "Artifacts",
+          "lines": 57
+        },
+        {
+          "name": "General",
+          "lines": 56
+        }
+      ],
       "needsManualReview": false,
       "issue": {
         "title": "Patch Watch: Destiny 2 Update 9.7.0",

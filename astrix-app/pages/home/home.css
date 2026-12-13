@@ -42,9 +42,10 @@ html body.home-page [data-forge-destination-ribbon] a{text-decoration:none}
 .home-label{font:600 13px/1.3 var(--home-display);letter-spacing:.2em;color:var(--home-steel);text-transform:uppercase;margin:0}
 #homeStats:not([hidden]){display:flex;flex-direction:column;gap:22px;padding-top:28px}
 .home-hero{display:grid;gap:24px}
-@media (min-width:900px){.home-hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}}
+/* The hero splits by the width of the middle column, not the screen, so it still fits between the patch notes panels. */
+@container home-main (min-width:760px){.home-hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}}
 .home-hero-copy{display:flex;flex-direction:column;gap:14px}
-.home-hero h1{margin:0;font:700 clamp(44px,5.6vw,84px)/.94 var(--home-display);text-transform:uppercase;text-wrap:balance;letter-spacing:0}
+.home-hero h1{margin:0;font:700 clamp(44px,7.4cqi,84px)/.94 var(--home-display);text-transform:uppercase;text-wrap:balance;letter-spacing:0}
 .home-accent{color:var(--home-crimson)}.home-gold{color:var(--home-ink)}.home-cyan{color:var(--home-ink)}
 .home-detail{margin:4px 0 0;max-width:58ch;font-size:18px;line-height:1.6;color:var(--home-muted)}
 .home-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
@@ -124,3 +125,39 @@ body.home-page.forge-paradox-map-background::before{content:"";position:fixed;in
 .home-facts h2{margin:0}
 .home-fact-text{margin:0;font-size:17px;line-height:1.5;color:var(--home-muted)}
 .home-fact-text strong{display:block;margin-bottom:4px;font:700 30px/1.05 var(--home-display);text-transform:uppercase;color:var(--home-crimson);overflow-wrap:anywhere}
+
+/* Patch notes panels (Miguel, 13 Dec 2026): ours on the left, Bungie's Destiny 2 updates on the right, the
+   Guardian in the middle. Three columns from 1360px; below that both panels sit under the stats, side by side
+   from 900px and stacked on phones. */
+.home-layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "ours" "bungie";align-items:start}
+#homeStats{grid-area:main;container:home-main/inline-size;min-width:0}
+.home-notes-ours{grid-area:ours}
+/* Four highlight cards: one row when the middle is wide, two even rows when it is not, never one card alone. */
+@container home-main (min-width:560px){#homeHighlights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container home-main (min-width:1080px){#homeHighlights{grid-template-columns:repeat(4,minmax(0,1fr))}}.home-notes-bungie{grid-area:bungie}
+@media (min-width:900px){.home-layout{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"main main" "ours bungie"}}
+.home-notes{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px 22px 18px;background:linear-gradient(180deg,var(--home-card-top),var(--home-card));
+  box-shadow:inset 0 0 0 1px var(--home-line),inset 1px 1px 0 rgba(255,255,255,.06),inset -1px -1px 0 rgba(0,0,0,.55),0 12px 28px rgba(0,0,0,.35);clip-path:var(--home-clip)}
+.home-notes::before{content:"";position:absolute;left:0;top:0;width:64px;height:2px;background:linear-gradient(90deg,var(--home-crimson),transparent);box-shadow:0 0 10px rgba(230,57,31,.6)}
+.home-notes-bungie::before{background:linear-gradient(90deg,var(--home-steel-light),transparent);box-shadow:0 0 10px rgba(214,214,213,.35)}
+.home-notes-title{margin:0;font:700 26px/1.05 var(--home-display);text-transform:uppercase;letter-spacing:.02em}
+.home-notes-intro{margin:0 0 6px;font-size:15px;line-height:1.5;color:var(--home-dim)}
+.home-notes-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.home-note{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--home-line)}
+.home-note-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.home-note-title{font:700 18px/1.2 var(--home-display);letter-spacing:.03em;text-transform:uppercase;color:var(--home-ink)}
+.home-note-date{font:600 13px/1.2 var(--home-display);letter-spacing:.08em;color:var(--home-steel);white-space:nowrap}
+.home-note-changes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:var(--home-muted)}
+.home-note-changes li::marker{color:var(--home-crimson)}
+.home-note-line{margin:0;font-size:15px;line-height:1.5;color:var(--home-muted)}
+.home-note-link{align-self:flex-start;font:600 14px/1.3 var(--home-display);letter-spacing:.06em;color:var(--home-steel-light);text-decoration:underline;text-decoration-color:var(--home-line-strong);text-underline-offset:3px}
+.home-note-link:hover{color:var(--home-ink);text-decoration-color:var(--home-crimson)}
+.home-note-link:focus-visible{outline:2px solid var(--home-steel-light);outline-offset:3px}
+.home-notes-empty{padding:14px 0;border-top:1px solid var(--home-line);color:var(--home-dim);font-size:15px}
+/* Wide screens: three columns. Last, so the sticky panels win over the base panel rule. */
+@media (min-width:1360px){
+  .home-shell{max-width:1960px}
+  .home-top{padding:0 max(48px,calc(50vw - 980px))}
+  .home-layout{grid-template-columns:clamp(250px,17vw,330px) minmax(0,1fr) clamp(250px,17vw,330px);grid-template-areas:"ours main bungie";gap:28px}
+  .home-notes{position:sticky;top:140px;margin-top:28px;max-height:calc(100vh - 170px);overflow-y:auto;scrollbar-width:thin}
+}

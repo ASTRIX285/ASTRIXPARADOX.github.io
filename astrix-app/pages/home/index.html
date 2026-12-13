@@ -73,9 +73,11 @@
 
 "/astrix-app/pages/home/home-copy.mjs":"/astrix-app/pages/home/home-copy.mjs?v=f92434ba2f",
 
-"/astrix-app/pages/home/home-facts.mjs":"/astrix-app/pages/home/home-facts.mjs?v=48028fe8b9",
+"/astrix-app/pages/home/home-facts.mjs":"/astrix-app/pages/home/home-facts.mjs?v=64485021ba",
 
-"/astrix-app/pages/home/home.mjs":"/astrix-app/pages/home/home.mjs?v=0f856a933e",
+"/astrix-app/pages/home/home-patches.mjs":"/astrix-app/pages/home/home-patches.mjs?v=5662405d57",
+
+"/astrix-app/pages/home/home.mjs":"/astrix-app/pages/home/home.mjs?v=bcf60d9317",
 
 "/astrix-app/pages/reports/reports-boxes.mjs":"/astrix-app/pages/reports/reports-boxes.mjs?v=312d76c54f",
 
@@ -114,13 +116,15 @@
 
   <link rel="modulepreload" href="/astrix-app/pages/home/home-copy.mjs?v=f92434ba2f" data-head-hint>
 
-  <link rel="modulepreload" href="/astrix-app/pages/home/home-facts.mjs?v=48028fe8b9" data-head-hint>
+  <link rel="modulepreload" href="/astrix-app/pages/home/home-facts.mjs?v=64485021ba" data-head-hint>
 
-  <link rel="modulepreload" href="/astrix-app/pages/home/home.mjs?v=0f856a933e" data-head-hint>
+  <link rel="modulepreload" href="/astrix-app/pages/home/home-patches.mjs?v=5662405d57" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/pages/home/home.mjs?v=bcf60d9317" data-head-hint>
   <script>window.APX_LOGO='/img/ax-logo-640.webp';</script>
   <script src="../../shared/astrix-portal-loader.js?v=20260913-live-gate-1&amp;navigation=20260919-1&amp;ready=20260920-1&amp;breach=20260926-1&amp;gloss=20260926-1&amp;single=20260927-2&amp;skin=20260927-entry-2&amp;shell=20260929-2&amp;hub=20261003-1&amp;seamless=20261004-1&amp;recovery=20261004-1&amp;tagline=20261127-1&amp;entry=20261212-1&amp;transfer=20261212-1"></script>
   <link rel="stylesheet" href="../../shared/astrix-paradox-background.css?v=20260830-global-map-background&amp;neutral=20261016-1">
-  <link rel="stylesheet" href="./home.css?v=20260929-brand-1&amp;facts=20261003-2&amp;neutral=20261016-1&amp;menu=20261025-1&amp;meter=20261212-1">
+  <link rel="stylesheet" href="./home.css?v=20260929-brand-1&amp;facts=20261003-2&amp;neutral=20261016-1&amp;menu=20261025-1&amp;meter=20261212-1&amp;notes=20261213-1">
   <script src="/astrix-app/shared/astrix-destination-ribbon.js?v=20261001-mobile-1&amp;shell=20261001-mobile-1&amp;inv=20261002-1&amp;swr=20261002-1&amp;naming=20261003-1&amp;mark=20261003-1&amp;seamless=20261004-1&amp;warm=20261004-1&amp;prebuild=20261005-1" defer></script>
 </head>
 <body class="home-page forge-paradox-map-background">
@@ -143,6 +147,8 @@
 
     <p class="home-error" id="homeError" role="alert" hidden></p>
 
+    <!-- Patch notes (Miguel, 13 Dec 2026): ours on the left, Bungie's on the right, the Guardian in the middle. -->
+    <div class="home-layout">
     <div id="homeStats" hidden>
       <section class="home-hero" aria-labelledby="homeTimeTitle">
         <div class="home-hero-copy">
@@ -166,32 +172,8 @@
         </article>
       </section>
 
-      <section class="home-grid" aria-label="Career highlights">
-        <article class="home-card" id="homeWeapon" hidden>
-          <span class="home-label">EMOTIONAL SUPPORT EXOTIC</span>
-          <div class="home-weapon"><img id="homeWeaponIcon" alt="" width="48" height="48" hidden><strong class="home-name home-gold" id="homeWeaponName"></strong></div>
-          <span class="home-count" id="homeWeaponKills"></span>
-          <p class="home-line" id="homeWeaponLine"></p>
-        </article>
-        <article class="home-card" id="homeAbility" hidden>
-          <span class="home-label">SIGNATURE MOVE</span>
-          <strong class="home-name home-accent" id="homeAbilityName"></strong>
-          <span class="home-count" id="homeAbilityKills"></span>
-          <p class="home-line" id="homeAbilityLine"></p>
-        </article>
-        <article class="home-card" id="homeMode" hidden>
-          <span class="home-label">WHERE YOU LIVE NOW</span>
-          <strong class="home-name home-cyan" id="homeModeName"></strong>
-          <span class="home-count" id="homeModeCount"></span>
-          <p class="home-line" id="homeModeLine"></p>
-        </article>
-        <article class="home-card" id="homeSelf" hidden>
-          <span class="home-label">GRAVITY INCIDENTS</span>
-          <strong class="home-name" id="homeSelfCount"></strong>
-          <span class="home-count">self eliminations</span>
-          <p class="home-line" id="homeSelfLine"></p>
-        </article>
-      </section>
+      <!-- Every stat card is random on each visit (Miguel, 13 Dec 2026): four highlights here, three fresh facts below. -->
+      <section class="home-grid" id="homeHighlights" aria-label="Career highlights" hidden></section>
 
       <section class="home-facts" id="homeFacts" hidden aria-labelledby="homeFactsTitle">
         <h2 class="home-label" id="homeFactsTitle">FRESH FACTS</h2>
@@ -203,11 +185,21 @@
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
           <div><span class="home-label">LAST SEEN</span><p id="homeLastText"></p></div>
         </article>
-        <article class="home-card home-row" id="homeRaid" hidden>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
-          <div><span class="home-label">RAID CLEARS</span><p id="homeRaidText"></p></div>
-        </article>
       </section>
+    </div>
+
+    <aside class="home-notes home-notes-ours" id="homeOurNotes" aria-labelledby="homeOurNotesTitle" hidden>
+      <p class="home-eyebrow">ASTRIX PARADOX</p>
+      <h2 class="home-notes-title" id="homeOurNotesTitle">Our patch notes</h2>
+      <p class="home-notes-intro">What we changed in The Forge, newest first.</p>
+      <ol class="home-notes-list" id="homeOurNotesList"><li class="home-notes-empty">Loading our patch notes.</li></ol>
+    </aside>
+    <aside class="home-notes home-notes-bungie" id="homeBungieNotes" aria-labelledby="homeBungieNotesTitle" hidden>
+      <p class="home-eyebrow">BUNGIE</p>
+      <h2 class="home-notes-title" id="homeBungieNotesTitle">Destiny 2 updates</h2>
+      <p class="home-notes-intro">Bungie's latest patches, checked against The Forge every day.</p>
+      <ol class="home-notes-list" id="homeBungieNotesList"><li class="home-notes-empty">Loading Bungie's update notes.</li></ol>
+    </aside>
     </div>
 
     <footer class="apx-bungie-attribution home-attribution">Destiny 2 content and materials are trademarks and copyrights of Bungie, Inc. ASTRIX PARADOX is not affiliated with or endorsed by Bungie.</footer>
@@ -218,6 +210,6 @@
       <div class="home-ready-track" role="progressbar" aria-labelledby="homeReadyTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeReadyBar"><span class="home-ready-fill" id="homeReadyFill"></span></div>
     </div>
   </div>
-  <script type="module" src="./home.mjs?v=0f856a933e"></script>
+  <script type="module" src="./home.mjs?v=bcf60d9317"></script>
 </body>
 </html>

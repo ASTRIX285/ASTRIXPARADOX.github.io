@@ -200,6 +200,7 @@
         "test-forge-entry-warmup.mjs",
         "test-seamless-transitions.mjs",
         "test-home-browser.mjs",
+        "test-home-patch-notes.mjs",
         "test-asset-weight.mjs",
         "validate-tools-hub.mjs",
         "validate-sitemap.mjs",
@@ -313,6 +314,7 @@
         "test-portal-single-skin.mjs",
         "test-seamless-transitions.mjs",
         "test-home-browser.mjs",
+        "test-home-patch-notes.mjs",
         "test-asset-weight.mjs",
         "validate-tools-hub.mjs",
         "validate-tool-intro.mjs",
@@ -393,7 +395,8 @@
       ],
       "suites": [
         "validate-patch-watch.mjs",
-        "test-patch-watch-layout.mjs"
+        "test-patch-watch-layout.mjs",
+        "test-home-patch-notes.mjs"
       ]
     }
   }

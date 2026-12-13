@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "tool": "the-forge",
+  "about": "ASTRIX PARADOX patch notes for The Forge, newest first. One entry per change a player can see, drafted with each PR and approved by Miguel when he merges it.",
+  "notes": [
+    {
+      "date": "2026-12-13",
+      "title": "Guardian Home",
+      "changes": [
+        "Every stat card is now random. You get seven different stats from your own career on each visit.",
+        "New patch notes panels: ours on the left, Bungie's latest Destiny 2 updates on the right."
+      ],
+      "pr": 0
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Patch Watch",
+      "changes": [
+        "We now read every Destiny 2 update from Bungie and check it against the data The Forge uses, every day.",
+        "First Ascent now describes Stack 'Em Up as Bungie changed it in Update 9.7.0.2."
+      ],
+      "pr": 614
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Loading screens",
+      "changes": [
+        "Opening The Forge shows the Destiny 2 key art with a real loading bar, and the load starts before you click.",
+        "Moving between Forge pages shows the same screen, with no frozen gap before Builder."
+      ],
+      "pr": 608
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Destiny 2 landing page",
+      "changes": [
+        "Wider layout and bigger text. It fits on one desktop screen."
+      ],
+      "pr": 609
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Phones and speed",
+      "changes": [
+        "Character and Build Forge are easier to use on phones, with clearer section buttons and your Artifact and Super slots.",
+        "Every Forge page starts loading your Guardian as soon as it opens, so pages are ready sooner."
+      ],
+      "pr": 607
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Bungie sign-in",
+      "changes": [
+        "If you are already signed in, connecting Bungie takes you straight back. No second PlayStation, Xbox or Steam login."
+      ],
+      "pr": 603
+    }
+  ]
+}

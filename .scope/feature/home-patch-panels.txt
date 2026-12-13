@@ -1,0 +1,15 @@
+# feature/home-patch-panels: Guardian Home, every stat card random, our patch notes on the left and Bungie's Destiny 2 updates on the right.
+astrix-app/pages/home/index.html
+astrix-app/pages/home/home.css
+astrix-app/pages/home/home.mjs
+astrix-app/pages/home/home-facts.mjs
+astrix-app/pages/home/home-patches.mjs
+astrix-app/module-versions.json
+astrix-app/data/astrix-patch-notes.json
+astrix-app/data/patch-watch/latest.json
+astrix-app/tools/patch-watch.py
+astrix-app/tools/test-home-browser.mjs
+astrix-app/tools/test-home-facts.mjs
+astrix-app/tools/test-home-patch-notes.mjs
+astrix-app/tools/paradox-validator.mjs
+astrix-app/tools/validator-areas.json

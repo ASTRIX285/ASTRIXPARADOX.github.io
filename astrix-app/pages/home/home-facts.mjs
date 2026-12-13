@@ -71,7 +71,7 @@ export const TEMPLATES=Object.freeze([
   {id:'public-events',group:'events',label:'OUT IN THE WORLD',make:d=>positive(d.publicEvents)?{value:plural(d.publicEvents,'public event','public events'),rest:' done. The Cabal keep calling.'}:null},
   {id:'heroic-events',group:'events',label:'OUT IN THE WORLD',make:d=>positive(d.heroicEvents)?{value:plural(d.heroicEvents,'heroic public event','heroic public events'),rest:'. You always pick the hard way.'}:null},
   {id:'weapon-type',group:'weapon',label:'WEAPON OF CHOICE',make:d=>d.weaponType&&positive(d.weaponType.kills)?{value:plural(d.weaponType.kills,`${d.weaponType.label} kill`,`${d.weaponType.label} kills`),rest:'. Your favourite kind of weapon, by a mile.'}:null},
-  {id:'exotic',group:'weapon',label:'WEAPON OF CHOICE',make:d=>d.exotic&&positive(d.exotic.kills)?{value:plural(d.exotic.kills,'kill','kills'),rest:` with ${d.exotic.name}. You two should probably make it official.`}:null},
+  {id:'exotic',group:'weapon',label:'WEAPON OF CHOICE',make:d=>d.exotic&&positive(d.exotic.kills)?{value:plural(d.exotic.kills,'kill','kills'),rest:` with ${d.exotic.name}. You two should probably make it official.`,icon:d.exotic.icon||null}:null},
   {id:'raid-clears',group:'endgame',label:'ENDGAME',make:d=>positive(d.raidClears)?{value:plural(d.raidClears,'raid clear','raid clears'),rest:'. That is a lot of jumping puzzles.'}:null},
   {id:'pve-cleared',group:'endgame',label:'ENDGAME',make:d=>positive(d.pveCleared)?{value:plural(d.pveCleared,'activity','activities'),rest:' completed. Finishing what you start.'}:null},
   {id:'pve-entered',group:'modes',label:'WHERE YOU LIVE NOW',make:d=>positive(d.pve)?{value:plural(d.pve,'PvE activity','PvE activities'),rest:'. The Vanguard would like to thank you personally.'}:null},
@@ -98,7 +98,7 @@ export function factData(summary,historical){
 // Every fact the player has data for.
 export function buildFacts(summary,historical){
   const data=factData(summary,historical);
-  return TEMPLATES.flatMap(template=>{const made=template.make(data);return made?[{id:template.id,group:template.group,label:template.label,value:made.value,rest:made.rest,text:`${made.value}${made.rest}`}]:[];});
+  return TEMPLATES.flatMap(template=>{const made=template.make(data);return made?[{id:template.id,group:template.group,label:template.label,value:made.value,rest:made.rest,text:`${made.value}${made.rest}`,...(made.icon?{icon:made.icon}:{})}]:[];});
 }
 // Up to count facts, none from the excluded ids, at most one per group, in random order.
 export function pickFacts(facts,excluded=new Set(),count=3,random=Math.random,{oneEachGroup=true}={}){
@@ -119,6 +119,13 @@ export function chooseForVisit(facts,visits,count=3,random=Math.random){
   }
   return pickFacts(facts,new Set(),count,random,{oneEachGroup:false});
 }
+// Guardian Home (13 Dec 2026): every stat card is random (Miguel). Seven per visit: four highlight cards and
+// three fresh facts, one per group, all from the same pool. Seven a visit cannot keep a fact away for 5 visits
+// for most players, so chooseForVisit keeps as many past visits out as the player's stats allow.
+export const HIGHLIGHT_CARDS=4,FRESH_FACTS=3,CARDS_PER_VISIT=HIGHLIGHT_CARDS+FRESH_FACTS;
+// Time played and class split already lead the page (the hero and the Main Character panel), so the cards skip them.
+export const SHOWN_IN_HERO=Object.freeze(new Set(['time','class']));
+export const cardFacts=facts=>facts.filter(fact=>!SHOWN_IN_HERO.has(fact.group));
 // The fact ids shown on the last 5 visits, per account, in this browser only.
 export const HISTORY_VISITS=5;
 const historyKey=account=>`astrix_home_facts_v1:${account}`;
