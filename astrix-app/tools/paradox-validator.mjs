@@ -89,6 +89,7 @@ export const validators=[
   browser('test-forge-entry-warmup.mjs'), // feature/forge-entry-loader: landing page warm-up and Journey hand-off.
   browser('test-seamless-transitions.mjs'), // feature/seamless-tool-transitions: no frame before readiness.
   browser('test-home-browser.mjs'),
+  browser('test-home-patch-notes.mjs'), // Guardian Home: our patch notes left, Bungie's right, real data only, 1920 to 390.
   browser('test-asset-weight.mjs'), // perf/asset-weight: no first-load image over 300 KB, no full manifest.
   'validate-tools-hub.mjs',
   'validate-sitemap.mjs', // sitemap.xml and robots.txt match the public pages.

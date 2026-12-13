@@ -55,6 +55,7 @@ DAILY_PAGE_LIMIT = 3
 BACKFILL_PAGE_LIMIT = 60
 MAX_ATTEMPTS = 4
 ISSUE_BODY_LIMIT = 60000
+SUMMARY_SECTIONS = 6  # areas per patch in latest.json, for Guardian Home
 
 GRADES = ("ACTION", "CHECK", "NOT TRACKED", "INFO")
 COUNT_KEYS = {"ACTION": "action", "CHECK": "check", "NOT TRACKED": "notTracked", "INFO": "info"}
@@ -596,6 +597,7 @@ def build_report(article: dict[str, Any], index: NameIndex, reviewed: str | None
     version = version_of(title) or f"unknown-{article.get('UniqueIdentifier')}"
     body = article.get("HtmlContent") or ""
     items: list[dict[str, Any]] = []
+    sections: dict[str, int] = {}
     counts = {COUNT_KEYS[g]: 0 for g in GRADES}
     needs_manual = not str(body).strip()
     if not needs_manual:
@@ -603,6 +605,8 @@ def build_report(article: dict[str, Any], index: NameIndex, reviewed: str | None
         for line in parse_body(str(body)):
             graded = grade_line(line, patterns, index)
             counts[COUNT_KEYS[graded["grade"]]] += 1
+            if graded.get("section"):
+                sections[graded["section"]] = sections.get(graded["section"], 0) + 1
             if graded["grade"] != "INFO":
                 items.append(graded)
         if sum(counts.values()) == 0:
@@ -621,6 +625,7 @@ def build_report(article: dict[str, Any], index: NameIndex, reviewed: str | None
         "reviewedGameVersion": reviewed,
         "needsManualReview": needs_manual,
         "counts": counts,
+        "sections": [{"name": name, "lines": n} for name, n in sections.items()],
         "items": items,
         "issue": {"title": issue_title(version), "needed": bool(counts["action"] or counts["check"]), "url": None},
     }
@@ -694,6 +699,20 @@ def reviewed_version(paths: Paths) -> str | None:
     return sandbox.get("gameVersion") or builds.get("gameVersion")
 
 
+def report_sections(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """The areas a patch covers, most lines first, for Guardian Home. Reports from before 13 Dec 2026 have
+    no sections list, so their areas come from the lines they list (every grade but INFO)."""
+    sections = report.get("sections")
+    if not isinstance(sections, list):
+        counted: dict[str, int] = {}
+        for item in report.get("items") or []:
+            if item.get("section"):
+                counted[item["section"]] = counted.get(item["section"], 0) + 1
+        sections = [{"name": name, "lines": n} for name, n in counted.items()]
+    ordered = sorted(sections, key=lambda section: -section["lines"])
+    return ordered[:SUMMARY_SECTIONS]
+
+
 def summary_entry(report: dict[str, Any]) -> dict[str, Any]:
     return {
         "version": report["version"],
@@ -701,6 +720,7 @@ def summary_entry(report: dict[str, Any]) -> dict[str, Any]:
         "date": report["publishedAt"],
         "link": report["link"],
         "counts": report["counts"],
+        "sections": report_sections(report),
         "needsManualReview": report["needsManualReview"],
         "issue": report["issue"],
         "report": f"reports/{report['version']}.json",

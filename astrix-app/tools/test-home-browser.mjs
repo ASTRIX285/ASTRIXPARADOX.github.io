@@ -67,8 +67,10 @@ try{
   await page.locator('#homeTimeValue').waitFor({state:'visible'});
   assert.equal(await page.locator('#homeTimeValue').textContent(),'187 days');
   assert.match(await page.locator('#homeWelcome').textContent(),/SHADOWFAX#0471/);
-  for(const id of ['homeMain','homeWeapon','homeAbility','homeMode','homeSelf','homeLast','homeRaid'])assert.equal(await page.locator('#'+id).isVisible(),true,`${id} visible at ${width}`);
-  assert.equal(await page.locator('#homeWeaponName').textContent(),'Ace of Spades');
+  for(const id of ['homeMain','homeLast'])assert.equal(await page.locator('#'+id).isVisible(),true,`${id} visible at ${width}`);
+  // Every stat card is random (13 Dec 2026): four highlight cards from the player's own stats.
+  await page.locator('#homeHighlights .home-highlight').first().waitFor();
+  assert.equal(await page.locator('#homeHighlights .home-highlight').count(),4,`four random highlight cards at ${width}`);
   await page.waitForFunction(()=>window.ForgeLoader?.completed===true,null,{timeout:5000});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`no horizontal overflow at ${width}`);
   assert.equal(await page.getByRole('link',{name:/SEE MORE/}).getAttribute('href'),'../journey/');
@@ -87,7 +89,10 @@ try{
  {
   const {page,errors}=await open(1440,{partial:true});
   await page.locator('#homeTimeValue').waitFor({state:'visible'});
-  for(const id of ['homeWeapon','homeSelf','homeLast'])assert.equal(await page.locator('#'+id).isVisible(),false,`${id} hidden when Bungie gave no data`);
+  assert.equal(await page.locator('#homeLast').isVisible(),false,'homeLast hidden when Bungie gave no data');
+  await page.locator('#homeHighlights .home-highlight').first().waitFor();
+  const cards=await page.locator('#homeHighlights .home-highlight, #homeFactsList .home-fact').evaluateAll(nodes=>nodes.map(n=>n.dataset.fact));
+  for(const id of ['exotic','self-elims'])assert.ok(!cards.includes(id),`${id} never shown when Bungie gave no data`);
   assert.deepEqual(errors,[]);await page.close();console.log('HOME_MISSING_DATA_HIDES_CARDS=PASS');
  }
  {

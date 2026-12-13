@@ -360,9 +360,11 @@
 
   "/astrix-app/pages/home/home-copy.mjs": "f92434ba2f",
 
-  "/astrix-app/pages/home/home-facts.mjs": "48028fe8b9",
+  "/astrix-app/pages/home/home-facts.mjs": "64485021ba",
 
-  "/astrix-app/pages/home/home.mjs": "0f856a933e",
+  "/astrix-app/pages/home/home-patches.mjs": "5662405d57",
+
+  "/astrix-app/pages/home/home.mjs": "bcf60d9317",
 
   "/astrix-app/pages/journey/assets/map-data/cosmodrome.mjs": "daaf664caf",
 
