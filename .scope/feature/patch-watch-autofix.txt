@@ -1,0 +1,5 @@
+# feature/patch-watch-autofix: hand new Patch Watch ACTION issues to Claude, which drafts the Forge data fix as a PR for review.
+.github/workflows/patch-watch-fix.yml
+.github/workflows/patch-watch.yml
+astrix-app/tools/validate-patch-watch.mjs
+astrix-app/tools/validator-areas.json

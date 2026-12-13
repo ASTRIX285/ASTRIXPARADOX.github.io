@@ -3,7 +3,9 @@
 //   - patch-watch.py never writes a curated file: one guarded write function in the source,
 //     and a real offline run in a temp copy changes nothing outside astrix-app/data/patch-watch/;
 //   - a failed run (no API key) writes nothing; a run with nothing new writes nothing;
-//   - the private page /admin/patch-watch/ is noindex, nofollow and no public page links to it.
+//   - the private page /admin/patch-watch/ is noindex, nofollow and no public page links to it;
+//   - Patch Watch fix (feature/patch-watch-autofix, 13 Dec 2026): Claude edits curated data only, never commits,
+//     pushes or opens the PR itself; the workflow pushes a fix/ branch, never main, and never merges.
 import assert from 'node:assert/strict';
 import {spawnSync, execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -228,7 +230,32 @@ function checkPage() {
   check(linking.length === 0, `no public page links to /admin/patch-watch/ (found in ${linking.join(', ')})`);
 }
 
+// ---------------------------------------------------------------- Patch Watch fix workflow
+function checkFixWorkflow() {
+  const fix = readFileSync(join(root, '.github/workflows/patch-watch-fix.yml'), 'utf8');
+  const watch = readFileSync(join(root, '.github/workflows/patch-watch.yml'), 'utf8');
+  check(/uses: anthropics\/claude-code-action@v1\b/.test(fix), 'fix workflow uses the Claude Code action v1');
+  const disallowed = fix.match(/--disallowedTools "([^"]+)"/)?.[1] || '';
+  for (const tool of ['Bash(git push:*)', 'Bash(git commit:*)', 'Bash(gh:*)', 'WebFetch'])
+    check(disallowed.split(',').includes(tool), `Claude may not use ${tool}`);
+  const allowedTools = fix.match(/--allowedTools "([^"]+)"/)?.[1] || '';
+  check(!/Bash\((\*|git:\*|git push|gh)/.test(allowedTools), 'Claude gets no broad shell, git push or gh access');
+  check(/--permission-mode default/.test(fix), 'Claude runs with a strict allow list');
+  const allowed = fix.match(/allowed='([^']+)'/)?.[1] || '';
+  check(/armor-3-components/.test(allowed) && !/patch-watch|paradox-forge|game-components\\\.json/.test(allowed), 'only curated data files may change');
+  check(!/HEAD:main|push origin main|refs\/heads\/main/.test(fix), 'the fix workflow never pushes to main');
+  check(/git push origin "HEAD:refs\/heads\/\$\{BRANCH\}"/.test(fix) && /branch="fix\/patch-watch-\$\{version\}"/.test(fix), 'the fix goes to its own fix/patch-watch-<version> branch');
+  check(!/gh pr merge|--auto\b|enable-auto-merge/.test(fix + watch), 'nothing merges or turns on auto-merge');
+  check(/gh pr create --base main/.test(fix), 'the fix opens a PR to main for review');
+  check(/Co-Authored-By\|Generated with/.test(fix) && /no mention of AI or Claude, no attribution lines/.test(fix), 'no AI attribution in the PR');
+  check(!/echo[^\n]*\$\{\{\s*secrets\./.test(fix + watch), 'no secret is printed');
+  check(/git ls-remote --exit-code --heads origin "\$branch"/.test(fix), 'one fix PR per patch');
+  check(/\.counts\.action/.test(watch) && /gh workflow run patch-watch-fix\.yml/.test(watch), 'Patch Watch hands only new ACTION issues to the fix workflow');
+  check(/actions: write/.test(watch), 'Patch Watch may start the fix workflow');
+}
+
 checkCommitted();
+checkFixWorkflow();
 checkSource();
 checkRuntime();
 checkPage();

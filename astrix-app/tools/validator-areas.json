@@ -384,6 +384,7 @@
       "label": "Patch Watch",
       "paths": [
         ".github/workflows/patch-watch.yml",
+        ".github/workflows/patch-watch-fix.yml",
         "admin/patch-watch/",
         "astrix-app/data/patch-watch/",
         "astrix-app/tools/patch-watch.py",

@@ -24,6 +24,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: forge-patch-watch-main
@@ -74,6 +75,10 @@ jobs:
             else
               url=$(gh issue create --title "$title" --label patch-watch --body-file "${RUNNER_TEMP}/issue-body.md")
               echo "Opened ${url}"
+              # New issue with ACTION items: queue a Patch Watch fix run once the report is on main.
+              if [ "$(jq '.counts.action' "astrix-app/data/patch-watch/reports/${version}.json")" != "0" ]; then
+                echo "${version} ${url##*/}" >> "${RUNNER_TEMP}/patch-watch-fix-queue.txt"
+              fi
             fi
             python3 astrix-app/tools/patch-watch.py --record-issue "$version" "$url"
           done
@@ -98,6 +103,20 @@ jobs:
           fi
           git commit -m "$message"
           git push origin HEAD:main
+
+      - name: Hand ACTION patches to Patch Watch fix
+        if: steps.watch.outputs.new_reports != '' && steps.watch.outputs.new_reports != '0' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          queue="${RUNNER_TEMP}/patch-watch-fix-queue.txt"
+          if [ ! -s "$queue" ]; then
+            echo "No new ACTION issue, so no fix run."; exit 0
+          fi
+          while read -r version issue; do
+            gh workflow run patch-watch-fix.yml --ref main -f version="$version" -f issue="$issue"
+            echo "Started Patch Watch fix for ${version} (issue #${issue})."
+          done < "$queue"
 
       - name: Write workflow summary
         if: always()
