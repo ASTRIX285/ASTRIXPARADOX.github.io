@@ -144,8 +144,8 @@
             2006149364,
             4038464106,
             2626834038,
-            426976067,
-            3810297122
+            3196075844,
+            3809788899
           ],
           "modifiers": [
             {
@@ -227,16 +227,16 @@
               "icon": "/common/destiny2_content/icons/b1db6bd79264f6ed90647eec71146a63.png"
             },
             {
-              "hash": 426976067,
-              "name": "Solar Surge",
-              "description": "{var:2189146210}% bonus to outgoing Solar damage.",
-              "icon": "/common/destiny2_content/icons/1f27bdc178bf645944119d6481f33656.png"
+              "hash": 3196075844,
+              "name": "Void Surge",
+              "description": "{var:2189146210}% bonus to outgoing Void damage.",
+              "icon": "/common/destiny2_content/icons/382ae8c952160e4272ffb0b852f55142.png"
             },
             {
-              "hash": 3810297122,
-              "name": "Strand Surge",
-              "description": "{var:2189146210}% bonus to outgoing Strand damage.",
-              "icon": "/common/destiny2_content/icons/e8ab8ba72b54125d2750e943ba6c824d.png"
+              "hash": 3809788899,
+              "name": "Stasis Surge",
+              "description": "{var:2189146210}% bonus to outgoing Stasis damage.",
+              "icon": "/common/destiny2_content/icons/d542fb1a1171b0270cd83b5aa79f3e0d.png"
             }
           ]
         },
@@ -370,8 +370,8 @@
               2006149364,
               4038464106,
               2626834038,
-              426976067,
-              3810297122
+              3196075844,
+              3809788899
             ],
             "phaseHashes": [
               2761002327,
@@ -534,8 +534,8 @@
             1990363418,
             197794292,
             95459596,
-            426976067,
-            3810297122
+            3196075844,
+            3809788899
           ],
           "modifiers": [
             {
@@ -617,16 +617,16 @@
               "icon": "/common/destiny2_content/icons/dd28546b6d1b7824bcba8ab563f128b6.png"
             },
             {
-              "hash": 426976067,
-              "name": "Solar Surge",
-              "description": "{var:2189146210}% bonus to outgoing Solar damage.",
-              "icon": "/common/destiny2_content/icons/1f27bdc178bf645944119d6481f33656.png"
+              "hash": 3196075844,
+              "name": "Void Surge",
+              "description": "{var:2189146210}% bonus to outgoing Void damage.",
+              "icon": "/common/destiny2_content/icons/382ae8c952160e4272ffb0b852f55142.png"
             },
             {
-              "hash": 3810297122,
-              "name": "Strand Surge",
-              "description": "{var:2189146210}% bonus to outgoing Strand damage.",
-              "icon": "/common/destiny2_content/icons/e8ab8ba72b54125d2750e943ba6c824d.png"
+              "hash": 3809788899,
+              "name": "Stasis Surge",
+              "description": "{var:2189146210}% bonus to outgoing Stasis damage.",
+              "icon": "/common/destiny2_content/icons/d542fb1a1171b0270cd83b5aa79f3e0d.png"
             }
           ]
         },
@@ -744,8 +744,8 @@
               1990363418,
               197794292,
               95459596,
-              426976067,
-              3810297122
+              3196075844,
+              3809788899
             ],
             "phaseHashes": [
               1327839050,
@@ -1008,8 +1008,8 @@
             3307318061,
             40182179,
             2626834038,
-            426976067,
-            3810297122
+            3196075844,
+            3809788899
           ],
           "modifiers": [
             {
@@ -1085,16 +1085,16 @@
               "icon": "/common/destiny2_content/icons/b1db6bd79264f6ed90647eec71146a63.png"
             },
             {
-              "hash": 426976067,
-              "name": "Solar Surge",
-              "description": "{var:2189146210}% bonus to outgoing Solar damage.",
-              "icon": "/common/destiny2_content/icons/1f27bdc178bf645944119d6481f33656.png"
+              "hash": 3196075844,
+              "name": "Void Surge",
+              "description": "{var:2189146210}% bonus to outgoing Void damage.",
+              "icon": "/common/destiny2_content/icons/382ae8c952160e4272ffb0b852f55142.png"
             },
             {
-              "hash": 3810297122,
-              "name": "Strand Surge",
-              "description": "{var:2189146210}% bonus to outgoing Strand damage.",
-              "icon": "/common/destiny2_content/icons/e8ab8ba72b54125d2750e943ba6c824d.png"
+              "hash": 3809788899,
+              "name": "Stasis Surge",
+              "description": "{var:2189146210}% bonus to outgoing Stasis damage.",
+              "icon": "/common/destiny2_content/icons/d542fb1a1171b0270cd83b5aa79f3e0d.png"
             }
           ]
         },
@@ -1198,8 +1198,8 @@
               3307318061,
               40182179,
               2626834038,
-              426976067,
-              3810297122
+              3196075844,
+              3809788899
             ],
             "phaseHashes": [
               580855089,
@@ -1516,5 +1516,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-09T02:45:38Z"
+  "generatedAt": "2026-12-15T13:20:57Z"
 }
