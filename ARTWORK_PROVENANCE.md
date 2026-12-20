@@ -74,3 +74,12 @@ each faction's colour is laid back behind the crest. This is presentation only. 
 `astrix-app/pages/aetherium/images/page-backgrounds/daeva-card-light.jpg` and `daeva-card-dark.jpg` are the two Daevas from
 NCSOFT's AION 2 key art (Elyos on the left, Asmodian on the right), cropped from a screenshot Miguel supplied on 25 October 2026
 and enlarged for the Daeva Card's side margins. The AION 2 logo between them is left out. This is presentation only. The art is NCSOFT's.
+
+## Home page Tools and The Hub, 20 December 2026
+
+- `img/home/aetherium-daeva.webp` is Miguel's own in-game capture of AION 2. The game art is NCSOFT's. It is the Pets and wings
+  page hero (`astrix-app/pages/aetherium/images/page-heroes/pets-wings.webp`), cropped.
+- `img/home/forge-guardians.webp` is Bungie's Destiny 2 key art, cropped from `img/games/destiny2.jpg` so the logo is left out.
+- `img/games/the-division-workbench.webp` is Ubisoft's The Division art, cropped from `img/games/BG_the_divition.jpg` so the logo is left out.
+- `img/home/wayfinder.webp` is original ASTRIX PARADOX artwork: a star chart with one lit route. It uses no Grinding Gear Games art
+  and is not a copy of the Path of Exile 2 passive tree.

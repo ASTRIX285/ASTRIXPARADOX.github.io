@@ -22,7 +22,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css?v=20261005-stream-fit-1">
-  <link rel="stylesheet" href="css/home-xhero.css?v=20261220-live-tag-1&amp;neutral=20261016-1">
+  <link rel="stylesheet" href="css/home-xhero.css?v=20261220-tools-1&amp;neutral=20261016-1">
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
@@ -153,25 +153,40 @@
 
 <!-- 2. THE TOOLS: the lead game's tool first, straight after the welcome ── -->
 <section class="ax-tools" id="axTools" aria-labelledby="axToolsTitle">
-  <h2 class="ax-home-h2" id="axToolsTitle">The tools</h2>
+  <div class="ax-tools-head">
+    <h2 class="ax-home-h2" id="axToolsTitle">The tools</h2>
+    <a class="ax-tools-all" href="hub/">See them all in The Hub</a>
+  </div>
   <div class="ax-tools-split" id="axToolsSplit">
     <a class="ax-tool" data-game="aion2" href="/hub/aetherium/">
-      <img class="ax-tool-art" src="img/home/aion2.webp" alt="" loading="lazy" decoding="async">
+      <img class="ax-tool-art" src="img/home/aetherium-daeva.webp" alt="" loading="lazy" decoding="async">
       <span class="ax-tool-body">
+        <span class="ax-tool-game">AION 2</span>
         <span class="ax-tool-name">THE AETHERIUM</span>
-        <span class="ax-tool-line">Search any AION 2 character in five regions. See their gear, skills and Daevanion boards, and what to do next. No login needed.</span>
+        <span class="ax-tool-line">Type a character name and get a plan: what to level, what to enchant and what goes on your skill bar. There is a full guide and a map too. No login needed.</span>
         <span class="ax-tool-btn btn-primary">Enter The Aetherium</span>
       </span>
     </a>
     <a class="ax-tool" data-game="destiny2" href="/tools/destiny-2/">
-      <img class="ax-tool-art" src="img/home/destiny2.webp" alt="" loading="lazy" decoding="async">
+      <img class="ax-tool-art" src="img/home/forge-guardians.webp" alt="" loading="lazy" decoding="async">
       <span class="ax-tool-body">
+        <span class="ax-tool-game">Destiny 2</span>
         <span class="ax-tool-name">THE FORGE</span>
-        <span class="ax-tool-line">Destiny 2 build tools that explain why a loadout works. Import a DIM link and see every piece.</span>
+        <span class="ax-tool-line">Destiny 2 build tools that tell you why a loadout works. Connect your Guardian or bring a DIM link.</span>
         <span class="ax-tool-btn btn-secondary">Open The Forge</span>
       </span>
     </a>
-    <svg class="ax-tools-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="58.5" y1="0" x2="42.5" y2="100" vector-effect="non-scaling-stroke"/></svg>
+    <!-- Not built yet: no link and no button until /hub/wayfinder/ is live. -->
+    <div class="ax-tool-next">
+      <img class="ax-tool-art" src="img/home/wayfinder.webp" alt="" loading="lazy" decoding="async">
+      <div class="ax-tool-body">
+        <span class="ax-tool-game">Path of Exile 2</span>
+        <span class="ax-tool-name">THE WAYFINDER</span>
+        <span class="ax-tool-line">Our next tool. Bring your passive tree, find out what to run and why, then take the plan into the game.</span>
+        <span class="ax-tool-soon">Coming next</span>
+      </div>
+    </div>
+    <svg class="ax-tools-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="47.3" y1="0" x2="39.3" y2="100" vector-effect="non-scaling-stroke"/><line x1="77" y1="0" x2="69" y2="100" vector-effect="non-scaling-stroke"/></svg>
   </div>
 </section>
 
@@ -380,6 +395,7 @@
   <div class="gold-line" style="margin-bottom:20px;"></div>
   <div class="footer-copy">© 2025 ASTRIX PARADOX. Built for the community, powered by gaming passion and history.</div>
   <div class="footer-disclaimer">All images featured on this site are official wallpapers sourced from the respective publishers and developers' websites. They remain the property of their rightful owners and are used here for fan and review purposes only.</div>
+  <div class="footer-disclaimer">Path of Exile 2: This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</div>
 </footer>
 
 <!-- Lead game and lead tool from js/game-presets.js (window.ACTIVE_GAME). Moves the existing
