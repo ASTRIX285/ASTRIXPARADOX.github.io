@@ -1,0 +1,10 @@
+# fix/universes-poe2-art: Path of Exile 2 shows its real key art, and the lead game updates straight away.
+astrix-app/tools/test-home-xhero.mjs
+astrix-app/tools/test-reviews-readable.mjs
+astrix-app/tools/test-universes-b.mjs
+img/home/pathofexile2.webp
+index.html
+js/game-presets.js
+js/reviews-data.js
+pages/games.html
+pages/reviews.html
