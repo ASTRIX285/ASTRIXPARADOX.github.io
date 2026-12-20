@@ -1234,8 +1234,8 @@ await check('home page and The Hub lead to The Aetherium, with the new words',as
   await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:204,body:''}));
   const page=await context.newPage();
   await page.goto(`${base}/`);
-  // Home page concept B (design/home-hero-identity): AION 2 leads The Universes and The Aetherium leads The Tools.
-  assert.equal(await page.$eval('#axUniRow .ax-slice',el=>el.dataset.game),'aion2','AION 2 leads The Universes');
+  // GTA 6 leads The Universes, AION 2 sits third (Miguel, 20 Dec 2026); The Aetherium still leads The Tools.
+  assert.deepEqual(await page.$$eval('#axUniRow .ax-slice',els=>els.slice(0,3).map(el=>el.dataset.game)),['gta6','pathofexile2','aion2'],'AION 2 sits third in The Universes');
   assert.equal(await page.$eval('#axUniRow .ax-slice a[href="/hub/aetherium/"]',el=>el.textContent.trim()),'Enter The Aetherium','The AION 2 slice leads in');
   assert.equal(await page.$eval('#axToolsSplit .ax-tool',el=>el.getAttribute('href')),'/hub/aetherium/','The Aetherium leads The Tools');
   assert.match(await page.$eval('#axToolsSplit .ax-tool .ax-tool-name',el=>el.textContent),/THE AETHERIUM/);

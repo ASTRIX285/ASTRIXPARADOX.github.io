@@ -56,7 +56,7 @@ try{
   assert.ok(r.text.every(v=>v>=min.text),`${label}: review text ${r.text}`);
   assert.ok(r.title.every(v=>v>=min.title),`${label}: titles ${r.title}`);
   assert.ok(r.labels.every(v=>v>=13),`${label}: labels at least 13px (${r.labels})`);
-  assert.deepEqual(r.playing,[],`${label}: AION 2 has no review yet, so no review says Playing now`);
+  assert.deepEqual(r.playing,['Playing now'],`${label}: only the lead game's review (GTA 6) says Playing now`);
   assert.equal(r.scrollX,0,`${label}: no horizontal page scroll`);
   await context.close();
  }

@@ -110,7 +110,7 @@ body.ax-brand.ax-map>section#axUniverses{padding:120px clamp(16px,3vw,40px) 0!im
 #axUniverses .ax-slice.is-open .ax-slice-body{display:flex;animation:ax-home-rise .35s cubic-bezier(.23,1,.32,1) .18s both}
 #axUniverses p.ax-slice-status{margin:0!important;font:400 13px/1 var(--ax-home-label)!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--ax-muted)!important}
 #axUniverses p.ax-slice-status:empty{display:none}
-#axUniverses p.ax-slice-status.is-live{color:var(--ax-ember-hi)!important}
+#axUniverses p.ax-slice-status.is-live{color:#ffffff!important;background:var(--ax-ember);padding:7px 10px 7px 12px}
 #axUniverses h3.ax-slice-title{margin:0!important;font-family:var(--ax-home-display)!important;font-weight:700!important;font-size:clamp(44px,4.6vw,72px)!important;
   line-height:.95!important;letter-spacing:.005em!important;text-transform:uppercase!important;color:#ffffff!important}
 #axUniverses p.ax-slice-line{margin:0!important;max-width:46ch;font:400 18px/1.5 var(--ax-font-body)!important;color:#c9c9c8!important}

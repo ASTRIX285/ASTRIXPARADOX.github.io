@@ -1,11 +1,95 @@
 const REVIEWS_DATA = [
   {
+    "title": "Grand Theft Auto VI",
+    "rating": "9.0",
+    "author": "ASTRIX PARADOX",
+    "publishDate": "2026-12-20",
+    "currentlyPlaying": true,
+    "featured": true,
+    "tags": [
+      "Open World",
+      "Rockstar Games",
+      "Single Player",
+      "2026"
+    ],
+    "scoreStyle": "gold",
+    "intro": "Thirteen years after GTA V, Rockstar is back in Vice City and it was worth the wait. Leonida is the most alive open world I have seen in a game. You can ignore the story for a whole evening, drive about, and still come away with something to talk about.",
+    "highs": [
+      {
+        "title": "Leonida Feels Lived In",
+        "desc": "People react to you, the streets are busy, and there is always something going on round the next corner. Hardly a loading screen in sight either."
+      },
+      {
+        "title": "Guns and Cars With Some Weight",
+        "desc": "Every gun handles differently and you have to aim properly. The driving is better too, and the tighter streets keep you honest."
+      }
+    ],
+    "lows": [
+      {
+        "title": "The Police Let Nothing Slide",
+        "desc": "At the low Wanted levels you can pick up heat for next to nothing. It gets old when you are only trying to get across town."
+      },
+      {
+        "title": "Missions Still Run on Rails",
+        "desc": "There is more freedom than before, but plenty of missions still want it done their way. In a world this open, you notice."
+      }
+    ],
+    "finalThoughts": "9 out of 10. Jason and Lucia carry the story and the world does the rest. It is slower than GTA V and there is no online mode yet, so if that is all you want, hold off. If you own a PS5 or a Series X, get it.",
+    "trailerId": "rz1B4B2yBZY",
+    "studioLink": "https://www.rockstargames.com/VI",
+    "description": "Rockstar returns to Vice City with Jason and Lucia in the biggest, busiest open world the studio has built.",
+    "image": "../img/home/gta6.webp",
+    "slug": "gta-6"
+  },
+  {
+    "title": "Path of Exile 2",
+    "rating": "8.0",
+    "author": "ASTRIX PARADOX",
+    "publishDate": "2026-12-20",
+    "currentlyPlaying": false,
+    "featured": false,
+    "tags": [
+      "ARPG",
+      "Free to Play",
+      "Grinding Gear",
+      "2026"
+    ],
+    "scoreStyle": "crimson",
+    "intro": "I gave the first Path of Exile a 6.5. All that depth was in there, but you had to fight the game to get at it. Path of Exile 2 sorts a lot of that out. It left early access on 11 December with the full six act campaign, it is free, and it is the better game.",
+    "highs": [
+      {
+        "title": "Bosses You Have to Learn",
+        "desc": "Roll, read the swing, wait for your opening. You cannot stand there and trade hits, so when one finally drops it feels like you did it."
+      },
+      {
+        "title": "Builds for Days",
+        "desc": "Ten classes, a huge passive tree, and support gems that change what a skill does. The Shadow and the Duelist are new in 1.0 and they play nothing like the rest."
+      }
+    ],
+    "lows": [
+      {
+        "title": "Act 5 Goes On a Bit",
+        "desc": "It is long and it drags, and you run the whole campaign again with every new character."
+      },
+      {
+        "title": "A Rough Start",
+        "desc": "Launch week had lag and disconnects, and early on the normal packs hit harder than they should. Give it a few hours before you judge it."
+      }
+    ],
+    "finalThoughts": "8 out of 10. If you bounced off the first one, try this. It costs you nothing but the drive space, and the combat alone is worth the download. Sort out Act 5 and the servers and that score goes up.",
+    "trailerId": "NVLdP41VBfk",
+    "studioLink": "https://pathofexile2.com",
+    "description": "Grinding Gear Games' free to play ARPG leaves early access with six acts, ten classes and boss fights you have to learn.",
+    "image": "../img/home/pathofexile2.webp",
+    "slug": "path-of-exile-2"
+  },
+  {
     "title": "Crimson Desert",
     "rating": "9.0",
     "author": "ASTRIX PARADOX",
     "publishDate": "2025-10-29",
-    "currentlyPlaying": true,
-    "featured": true,
+    "currentlyPlaying": false,
+    "featured": false,
     "tags": ["Open World", "Action RPG", "Pearl Abyss", "2025"],
     "scoreStyle": "gold",
     "intro": "Pearl Abyss promised a brutal, beautiful open world, and Crimson Desert delivers on almost every front. This is not just another action RPG: it is a statement from a studio that knows exactly what it is building.",

@@ -18,6 +18,44 @@
 
 window.GAME_PRESETS = {
 
+  gta6: {
+    heroName: "Grand Theft Auto VI",
+    eyebrow: "Active Universe",
+    nameWhite: "GTA",
+    nameAccent: "6",
+    paragraphs: [
+      "Thirteen years after GTA V, Rockstar is back in Vice City and it was worth the wait.",
+      "Jason and Lucia carry the story, and Leonida does the rest."
+    ],
+    reviewLink: "pages/reviews.html",
+    reviewLabel: "Read the Review",
+    watchLink: "https://twitch.tv/astrix285x",
+    watchLabel: "Watch Live",
+    image: "img/home/gta6.webp",
+    imageAlt: "Grand Theft Auto VI",
+    badgeTitle: "GTA 6",
+    studio: "ROCKSTAR GAMES"
+  },
+
+  pathofexile2: {
+    heroName: "Path of Exile 2",
+    eyebrow: "Active Universe",
+    nameWhite: "Path of",
+    nameAccent: "Exile 2",
+    paragraphs: [
+      "Path of Exile 2 is out of early access, free to play, and a better game than the first.",
+      "Six acts, proper boss fights and builds for days."
+    ],
+    reviewLink: "pages/reviews.html",
+    reviewLabel: "Read the Review",
+    watchLink: "https://twitch.tv/astrix285x",
+    watchLabel: "Watch Live",
+    image: "img/home/pathofexile2.webp",
+    imageAlt: "Path of Exile 2",
+    badgeTitle: "PATH OF EXILE 2",
+    studio: "GRINDING GEAR GAMES"
+  },
+
   aion2: {
     heroName: "AION 2",
     eyebrow: "Active Universe",
@@ -221,7 +259,9 @@ window.GAME_PRESETS = {
 // whichever one is left "un-commented" wins.
 // ============================================================
 
-window.ACTIVE_GAME = "aion2";
+window.ACTIVE_GAME = "gta6";
+// window.ACTIVE_GAME = "pathofexile2";
+// window.ACTIVE_GAME = "aion2";
 // window.ACTIVE_GAME = "division2";
 // window.ACTIVE_GAME = "crimsondesert";
 // window.ACTIVE_GAME = "destiny2";
