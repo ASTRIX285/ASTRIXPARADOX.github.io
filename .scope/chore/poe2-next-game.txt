@@ -1,0 +1,2 @@
+# chore/poe2-next-game: CLAUDE.md records Path of Exile 2 as the next game tool, with its own identity, and the Path of Building and GGG API rules.
+CLAUDE.md
