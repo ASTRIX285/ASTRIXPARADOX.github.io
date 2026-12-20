@@ -80,7 +80,7 @@ const REVIEWS_DATA = [
     "trailerId": "NVLdP41VBfk",
     "studioLink": "https://pathofexile2.com",
     "description": "Grinding Gear Games' free to play ARPG leaves early access with six acts, ten classes and boss fights you have to learn.",
-    "image": "../img/home/pathofexile2.webp",
+    "image": "../img/home/pathofexile2.webp?v=20261220-poe2-key-1",
     "slug": "path-of-exile-2"
   },
   {

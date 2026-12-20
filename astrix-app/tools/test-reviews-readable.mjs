@@ -32,7 +32,7 @@ const browser=await chromium.launch();
 async function open(width,active){
  const context=await browser.newContext({viewport:{width,height:900}});
  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:204,body:''}));
- if(active)await context.route(`${base}/js/game-presets.js`,route=>route.fulfill({contentType:'text/javascript',
+ if(active)await context.route(`${base}/js/game-presets.js*`,route=>route.fulfill({contentType:'text/javascript',
   body:presets.replace(/^window\.ACTIVE_GAME = "[a-z0-9]+";$/m,`window.ACTIVE_GAME = "${active}";`)}));
  const page=await context.newPage();
  await page.goto(`${base}/pages/reviews.html`);

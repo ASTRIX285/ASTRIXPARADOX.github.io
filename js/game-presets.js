@@ -50,7 +50,7 @@ window.GAME_PRESETS = {
     reviewLabel: "Read the Review",
     watchLink: "https://twitch.tv/astrix285x",
     watchLabel: "Watch Live",
-    image: "img/home/pathofexile2.webp",
+    image: "img/home/pathofexile2.webp?v=20261220-poe2-key-1",
     imageAlt: "Path of Exile 2",
     badgeTitle: "PATH OF EXILE 2",
     studio: "GRINDING GEAR GAMES"

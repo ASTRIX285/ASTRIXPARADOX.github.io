@@ -48,7 +48,7 @@ async function openHome({width,height,reducedMotion='no-preference',active}){
  const context=await browser.newContext({viewport:{width,height},reducedMotion});
  // Nothing leaves the local server (fonts, streams and scripts on other hosts answer empty).
  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:204,body:''}));
- if(active)await context.route(`${base}/js/game-presets.js`,route=>route.fulfill({contentType:'text/javascript',
+ if(active)await context.route(`${base}/js/game-presets.js*`,route=>route.fulfill({contentType:'text/javascript',
   body:presets.replace(/^window\.ACTIVE_GAME = "gta6";$/m,`window.ACTIVE_GAME = "${active}";`)}));
  const page=await context.newPage();
  await page.goto(`${base}/`);
