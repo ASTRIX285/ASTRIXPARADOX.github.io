@@ -1,0 +1,13 @@
+# feature/universes-gta6-poe2: GTA 6 and Path of Exile 2 above AION 2 in The Universes (home and Universes page), with their reviews.
+astrix-app/tools/test-aetherium-pages.mjs
+astrix-app/tools/test-home-xhero.mjs
+astrix-app/tools/test-reviews-readable.mjs
+astrix-app/tools/test-universes-b.mjs
+css/home-xhero.css
+img/home/gta6.webp
+img/home/pathofexile2.webp
+index.html
+js/game-presets.js
+js/reviews-data.js
+pages/games.html
+sitemap.xml

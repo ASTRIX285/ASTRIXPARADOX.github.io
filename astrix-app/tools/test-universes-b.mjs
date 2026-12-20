@@ -71,9 +71,10 @@ try{
    assert.equal(r.edges.length,4,`${label}: four slab edges`);
    assert.match(r.titleFont,/acumin-pro-extra-condensed/,`${label}: header in Acumin Extra Condensed`);
    assert.ok(r.heroBox.height>=400&&r.heroBox.height<=600,`${label}: header ${r.heroBox.height}px`);
-   assert.equal(r.chapters.length,10,`${label}: ten universes`);
+   assert.equal(r.chapters.length,12,`${label}: twelve universes`);
    assert.equal(r.chapters.find(c=>c.game==='division2')?.status,'In rotation',`${label}: The Division 2 is in`);
-   assert.equal(r.chapters[0].game,'aion2',`${label}: AION 2 leads`);
+   assert.deepEqual(r.chapters.slice(0,3).map(c=>c.game),['gta6','pathofexile2','aion2'],`${label}: GTA 6, Path of Exile 2, then AION 2 (Miguel, 20 Dec 2026)`);
+   assert.equal(r.chapters[1].status,'Reviewed 8.0/10',`${label}: Path of Exile 2 shows its score`);
    assert.ok(r.chapters[0].lead,`${label}: lead chapter marked`);
    assert.equal(r.chapters[0].status,'Playing now');
    assert.ok(r.chapters.slice(1).every(c=>!c.lead&&c.status!=='Playing now'),`${label}: only the lead game says Playing now`);
@@ -123,7 +124,8 @@ try{
   const {context,page}=await open({width:1600,height:900,active:'destiny2'});
   const r=await page.evaluate(()=>[...document.querySelectorAll('#axUniList .ax-ch')].map(c=>[c.dataset.game,c.classList.contains('is-lead'),c.querySelector('.ax-ch-status').textContent.trim()]));
   assert.deepEqual(r[0],['destiny2',true,'Playing now'],'Destiny 2 leads when active');
-  assert.deepEqual(r.find(c=>c[0]==='aion2'),['aion2',false,''],'AION 2 drops its label');
+  assert.deepEqual(r.find(c=>c[0]==='gta6'),['gta6',false,'Reviewed 9.0/10'],'GTA 6 goes back to its score');
+  assert.deepEqual(r.find(c=>c[0]==='aion2'),['aion2',false,''],'AION 2 shows no label');
   await context.close();
  }
  console.log('UNIVERSES_B=PASS 1600/820/390, motion and reduced motion, lead game switch, trailer modal, strobes');
