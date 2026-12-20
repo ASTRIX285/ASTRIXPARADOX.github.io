@@ -10,7 +10,10 @@ These rules apply to every game, tool and page. Where DESIGN.md or an older brie
 - AION 2 (The Aetherium) is the flagship and the main priority. Destiny 2 (The Forge) was the starting point and remains a separate tool, but it is no longer the flagship.
 - The aim is a repeatable, shared foundation so each new game tool launches faster than the last. The Aetherium and The Caster are one unified development on shared foundations, not two separate projects. Reuse shared modules wherever practical. Never describe shared code as existing until you have checked that it does.
 - Each game keeps its own tool names and its own player-facing identity. The technology underneath can be shared. Shared infrastructure gets neutral names where that is feasible without breaking live paths or services.
-- The next game is not decided. Division (WorkBench) is a candidate only. Do not reserve a Hub slot for any game until Miguel picks one.
+- Path of Exile 2 is the next game tool (Miguel, 20 Dec 2026). It gets its own name and its own player-facing identity, distinct from every earlier tool, and builds on what The Forge and The Aetherium taught us to do it better. Its name is not chosen yet: do not add a Hub slot or a visible label for it until Miguel approves the name and identity. AION 2 stays the flagship until Miguel says otherwise.
+- Path of Building (PoE2) is a reference for patterns only (source-tagged modifiers, a what-if calculator, breakdowns, explicit assumptions, build codes). Never copy its code, data files, UI, layout or art.
+- PoE2 character import needs a Grinding Gear Games OAuth client, which GGG grants by email at its discretion. Miguel requests and holds it himself. Until it is granted, nothing may suggest character sign-in works; pasted build codes are the only way in.
+- Division (WorkBench) is a candidate only. Do not reserve a Hub slot for any other game until Miguel picks one.
 - Traffic matters because it grows the community and the YouTube and Twitch audience. Visitor numbers are the success measure.
 
 ## Team and roles
@@ -101,6 +104,7 @@ These rules apply to every game, tool and page. Where DESIGN.md or an older brie
 - The Forge = the Destiny 2 tool. Builder = its build page. "Forge" belongs to Destiny 2 only and is never used on its own for anything else a player can see.
 - The Caster = the World of Warcraft Forever tool (parked).
 - WorkBench = the Division tool (candidate, not built).
+- The Path of Exile 2 tool: name not chosen yet (next to be built).
 - Tool names never repeat across games.
 - Labels only: file and folder names, URLs, CSS classes, JS identifiers, design tokens (e.g. "Forge Black"), Worker names, storage keys and the sandbox track name "FORGE AI INT DEV" keep their names.
 
