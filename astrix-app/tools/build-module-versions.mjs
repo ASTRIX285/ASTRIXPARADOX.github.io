@@ -40,7 +40,7 @@ export const AUTH_HOST='https://auth.astrixparadox.com';
 export const BUNGIE_IMAGE_HOST='https://www.bungie.net';
 // Page folders outside astrix-app/ that also get head hints (The Aetherium, 5 Oct 2026: its module chain
 // otherwise loads one file per round trip before the character call can start).
-export const HINT_PAGE_DIRS=Object.freeze(['hub/aetherium']);
+export const HINT_PAGE_DIRS=Object.freeze(['hub/aetherium','hub/wayfinder']);
 // Modules a page imports with import() at startup, unconditionally, before its first screen.
 export const FIRST_RENDER_DYNAMIC=Object.freeze({
   '/astrix-app/pages/journey/index.html':['/astrix-app/pages/journey/journey.mjs','/astrix-app/shared/astrix-hero-cards.mjs']
