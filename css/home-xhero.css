@@ -130,9 +130,9 @@ body.ax-brand.ax-map>section#axTools{padding:120px clamp(16px,3vw,40px) 120px!im
 #axTools a.ax-tool:nth-child(2){left:39.6%;width:37%;clip-path:polygon(21.6% 0,100% 0,78.4% 100%,0 100%)}
 #axTools .ax-tool-next{left:69.4%;width:30.6%;clip-path:polygon(26.1% 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 #axTools .ax-tool-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1)}
-#axTools .ax-tool[data-game="aion2"] .ax-tool-art{object-position:44% 50%}
+#axTools .ax-tool[data-game="aion2"] .ax-tool-art{object-position:50% 30%}
 #axTools .ax-tool[data-game="destiny2"] .ax-tool-art{object-position:46% 50%}
-#axTools .ax-tool-next .ax-tool-art{object-position:66% 50%}
+#axTools .ax-tool-next .ax-tool-art{object-position:50% 20%}
 #axTools :is(.ax-tool,.ax-tool-next)::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(0deg,rgba(11,11,12,.97) 0%,rgba(11,11,12,.88) 32%,rgba(11,11,12,.3) 58%,rgba(11,11,12,0) 78%)}
 #axTools .ax-tool-body{position:absolute;bottom:40px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
