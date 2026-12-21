@@ -1,0 +1,756 @@
+{
+  "name": "Acolyte of Chayula level 100",
+  "ascendancy": "Monk3",
+  "passives": [
+    {
+      "id": "AscendancyMonk3Start"
+    },
+    {
+      "id": "elemental27"
+    },
+    {
+      "id": "bow8"
+    },
+    {
+      "id": "AscendancyMonk3Small5"
+    },
+    {
+      "id": "dexterity51"
+    },
+    {
+      "id": "evasion26"
+    },
+    {
+      "id": "movement_speed4"
+    },
+    {
+      "id": "movement_speed5"
+    },
+    {
+      "id": "attack_damage1"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo3"
+    },
+    {
+      "id": "cold_penetration24"
+    },
+    {
+      "id": "QuestFlagRewardPassiveNavaliCorpseActivated"
+    },
+    {
+      "id": "attack_speed25"
+    },
+    {
+      "id": "evasion_and_energy_shield23"
+    },
+    {
+      "id": "attributes28"
+    },
+    {
+      "id": "AscendancyMonk3Small6"
+    },
+    {
+      "id": "dexterity12_"
+    },
+    {
+      "id": "projectiles13"
+    },
+    {
+      "id": "evasion_and_energy_shield9_"
+    },
+    {
+      "id": "elemental32"
+    },
+    {
+      "id": "evasion_and_energy_shield10"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught2Used"
+    },
+    {
+      "id": "evasion27"
+    },
+    {
+      "id": "attack_speed46"
+    },
+    {
+      "id": "jewel_slot2005"
+    },
+    {
+      "id": "azmerianimals38"
+    },
+    {
+      "id": "evasion_and_energy_shield27"
+    },
+    {
+      "id": "attributes41"
+    },
+    {
+      "id": "intelligence7"
+    },
+    {
+      "id": "evasion_and_energy_shield2"
+    },
+    {
+      "id": "evasion_and_energy_shield16"
+    },
+    {
+      "id": "QuestFlagRewardPassiveManorGargoyleUsed"
+    },
+    {
+      "id": "AscendancyMonk3Small1"
+    },
+    {
+      "id": "evasion_and_energy_shield36"
+    },
+    {
+      "id": "AscendancyMonk3Notable1"
+    },
+    {
+      "id": "bow5"
+    },
+    {
+      "id": "evasion_and_energy_shield26"
+    },
+    {
+      "id": "dexterity11"
+    },
+    {
+      "id": "azmerianimals42"
+    },
+    {
+      "id": "QuestFlagRewardPassiveMedallion"
+    },
+    {
+      "id": "azmerianimals39"
+    },
+    {
+      "id": "dexterity82_"
+    },
+    {
+      "id": "AscendancyMonk3Small4_"
+    },
+    {
+      "id": "dexterity5"
+    },
+    {
+      "id": "dexterity44"
+    },
+    {
+      "id": "attack_speed30"
+    },
+    {
+      "id": "evasion_and_energy_shield5"
+    },
+    {
+      "id": "ranged30_"
+    },
+    {
+      "id": "evasion_and_energy_shield34"
+    },
+    {
+      "id": "dexterity40"
+    },
+    {
+      "id": "attributes36"
+    },
+    {
+      "id": "attributes10"
+    },
+    {
+      "id": "dexterity20"
+    },
+    {
+      "id": "cold_penetration6"
+    },
+    {
+      "id": "evasion_and_energy_shield4"
+    },
+    {
+      "id": "mana_regeneration11"
+    },
+    {
+      "id": "dexterity38"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo1_"
+    },
+    {
+      "id": "jewel_slot1963"
+    },
+    {
+      "id": "mana_regeneration8"
+    },
+    {
+      "id": "jewel_slot2003"
+    },
+    {
+      "id": "cold39__"
+    },
+    {
+      "id": "dexterity39"
+    },
+    {
+      "id": "evasion_and_energy_shield24"
+    },
+    {
+      "id": "attributes75"
+    },
+    {
+      "id": "projectiles9_"
+    },
+    {
+      "id": "attack_damage3"
+    },
+    {
+      "id": "dexterity55"
+    },
+    {
+      "id": "attack_speed37"
+    },
+    {
+      "id": "mana_regeneration17"
+    },
+    {
+      "id": "evasion_and_energy_shield11"
+    },
+    {
+      "id": "QuestFlagRewardPassiveCroneDropUsed"
+    },
+    {
+      "id": "dexterity34"
+    },
+    {
+      "id": "jewel_slot1957"
+    },
+    {
+      "id": "evasion22"
+    },
+    {
+      "id": "cold28"
+    },
+    {
+      "id": "dexterity43"
+    },
+    {
+      "id": "evasion_and_energy_shield37"
+    },
+    {
+      "id": "attack22"
+    },
+    {
+      "id": "evasion_and_energy_shield8"
+    },
+    {
+      "id": "attack_speed27"
+    },
+    {
+      "id": "movement_speed9"
+    },
+    {
+      "id": "dexterity10"
+    },
+    {
+      "id": "evasion24_"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught1Used"
+    },
+    {
+      "id": "dexterity52"
+    },
+    {
+      "id": "shadow_monk_notable2"
+    },
+    {
+      "id": "dexterity50"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSoulCoreConsumableUsed"
+    },
+    {
+      "id": "shadow_monk_notable1"
+    },
+    {
+      "id": "QuestFlagRewardPassiveKinarhaShrineActivated"
+    },
+    {
+      "id": "evasion_and_energy_shield31"
+    },
+    {
+      "id": "AscendancyMonk3Notable5"
+    },
+    {
+      "id": "attack_speed5"
+    },
+    {
+      "id": "evasion32"
+    },
+    {
+      "id": "intelligence25"
+    },
+    {
+      "id": "AscendancyMonk3Notable6_Choice"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSnakeLadyPotion_"
+    },
+    {
+      "id": "cold29"
+    },
+    {
+      "id": "evasion_and_energy_shield15"
+    },
+    {
+      "id": "cold_penetration7"
+    },
+    {
+      "id": "dexterity54"
+    },
+    {
+      "id": "evasion_and_energy_shield25"
+    },
+    {
+      "id": "QuestFlagRewardPassiveGemcrustSkullUsed"
+    },
+    {
+      "id": "dexterity6"
+    },
+    {
+      "id": "evasion_and_energy_shield22"
+    },
+    {
+      "id": "cold_penetration1"
+    },
+    {
+      "id": "projectiles11"
+    },
+    {
+      "id": "dexterity9"
+    },
+    {
+      "id": "elemental39"
+    },
+    {
+      "id": "evasion_and_energy_shield30"
+    },
+    {
+      "id": "evasion_and_energy_shield28"
+    },
+    {
+      "id": "evasion33"
+    },
+    {
+      "id": "AscendancyMonk3Notable4"
+    },
+    {
+      "id": "evasion_and_energy_shield32"
+    },
+    {
+      "id": "dexterity19"
+    },
+    {
+      "id": "bow13"
+    },
+    {
+      "id": "elemental26"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo2"
+    },
+    {
+      "id": "QuestFlagRewardPassiveAct4Totem"
+    },
+    {
+      "id": "evasion_and_energy_shield17"
+    },
+    {
+      "id": "evasion_and_energy_shield35_"
+    },
+    {
+      "id": "attributes29"
+    },
+    {
+      "id": "elemental16"
+    },
+    {
+      "id": "QuestFlagRewardPassiveJusticeScaleActive"
+    },
+    {
+      "id": "dexterity36"
+    },
+    {
+      "id": "evasion16"
+    },
+    {
+      "id": "cold44",
+      "weapon_set": 1
+    },
+    {
+      "id": "cold48",
+      "weapon_set": 1
+    },
+    {
+      "id": "evasion31",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack2",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack35",
+      "weapon_set": 1
+    },
+    {
+      "id": "heralds16_",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental54",
+      "weapon_set": 1
+    },
+    {
+      "id": "heralds10",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental_attacks8",
+      "weapon_set": 1
+    },
+    {
+      "id": "cold45",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental55",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack6",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack36",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack24",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack5",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental_attacks6",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental56",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack27",
+      "weapon_set": 1
+    },
+    {
+      "id": "heralds12_",
+      "weapon_set": 1
+    },
+    {
+      "id": "evasion17_",
+      "weapon_set": 1
+    },
+    {
+      "id": "shock19",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks15",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock20",
+      "weapon_set": 2
+    },
+    {
+      "id": "dexterity81",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock12",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks5_",
+      "weapon_set": 2
+    },
+    {
+      "id": "attributes9",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock6",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks8",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock21",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks17",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks13",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock3",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks14",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock15",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock4",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock8",
+      "weapon_set": 2
+    },
+    {
+      "id": "shock7",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks16",
+      "weapon_set": 2
+    },
+    {
+      "id": "marks12",
+      "weapon_set": 2
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gem/SkillGemBlazingVortex",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemIngenuityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDurabilityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDecelerationTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemGhostDance",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemIngenuityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemAtzirisCommunion"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDireStrikeTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemVitalityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemWarmBlooded"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemSnipe",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemExecuteThree"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalFocus"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemHeraldOfIce",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemExecuteThree"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemLongshotTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemEmbitter"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalFocus"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemIceShot",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemExecuteThree"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemEmbitter"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemPietysMercy"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemDissipateTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemInterlude"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemAdditionalRemnantTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemKhatalsRejuvenation"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemFreezingMark",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemChargedMark"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemEternalMark"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemWindDancer",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMaim"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBlind"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeepFreeze"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemChayulaClone",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLoyalty"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalArmy"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireMastery"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemClarity"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBarrage",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPerpetualCharge"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemIngenuityTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemTornadoShot",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundanceTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDurabilityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemEmbitter"
+        }
+      ]
+    }
+  ]
+}

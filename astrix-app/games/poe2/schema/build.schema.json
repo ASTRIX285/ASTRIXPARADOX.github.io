@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrixparadox.com/astrix-app/games/poe2/schema/build.schema.json",
+  "title": "The Wayfinder build",
+  "description": "The one build shape an official tree link or a .build file turns into (engine/build-shape.mjs). Ids are GGG's own, from the pinned tree export.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "game", "treeVersion", "source", "name", "classIndex", "ascendancyId", "linkAscendancy", "passives", "skills", "inventorySlots", "notes"],
+  "properties": {
+    "format": { "const": "astrix-poe2-build" },
+    "formatVersion": { "const": 1 },
+    "game": { "const": "poe2" },
+    "treeVersion": { "type": "string", "minLength": 1, "description": "The tree export tag the build was read against." },
+    "source": { "enum": ["tree-link", "build-file"] },
+    "name": { "type": "string" },
+    "classIndex": { "type": ["integer", "null"], "minimum": 0, "description": "Position in the export's class list, counting from 0 (Monk is 10)." },
+    "ascendancyId": { "type": ["string", "null"], "description": "GGG's ascendancy id, for example Monk3." },
+    "linkAscendancy": { "type": ["integer", "null"], "description": "The ascendancy number in a tree link, kept as written. GGG's docs do not map it to a name." },
+    "passives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "hash", "weaponSet", "override", "text"],
+        "properties": {
+          "id": { "type": ["string", "null"] },
+          "hash": { "type": ["integer", "null"], "description": "The node's skill hash, null when the id is not in the tree data." },
+          "weaponSet": { "type": "integer", "minimum": 0, "maximum": 255, "description": "0 for the main tree, 1 or 2 for a weapon set." },
+          "override": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["hash", "id", "name"],
+            "properties": {
+              "hash": { "type": "integer" },
+              "id": { "type": ["string", "null"] },
+              "name": { "type": ["string", "null"] },
+              "classIndex": { "type": "integer", "description": "Set when the override is a class's own version of a start node." }
+            }
+          },
+          "text": { "type": ["string", "null"], "description": "Hover text from a .build file." }
+        }
+      }
+    },
+    "skills": { "type": "array", "description": "The player's own skills from a .build file, passed through unchanged." },
+    "inventorySlots": { "type": "array", "description": "The player's own inventory slots from a .build file, passed through unchanged." },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrixparadox.com/astrix-app/games/poe2/schema/tree.schema.json",
+  "title": "Passive tree data",
+  "description": "GGG's passive tree export at one tag, trimmed for phones by tools/build-poe2-tree.mjs. Stat lines are GGG's own words.",
+  "type": "object",
+  "required": ["id", "treeVersion", "provenance", "source", "classes", "nodes", "skillOverrides"],
+  "properties": {
+    "id": { "type": "string" },
+    "tree": { "type": ["string", "null"] },
+    "treeVersion": { "type": "string" },
+    "provenance": { "$ref": "../../../platform/contracts/provenance.schema.json" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "commit", "file", "retrievedOn", "rawBytes", "rawSha256"],
+      "properties": {
+        "repository": { "const": "https://github.com/grindinggear/poe2-skilltree-export" },
+        "tag": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "file": { "const": "data.json" },
+        "retrievedOn": { "type": "string", "format": "date" },
+        "rawBytes": { "type": "integer" },
+        "rawSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "bounds": { "type": "object" },
+    "rootOut": { "type": "array", "items": { "type": "integer" } },
+    "groups": { "type": "object", "description": "Group centres by group id." },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "name", "ascendancies"],
+        "properties": {
+          "index": { "type": "integer" },
+          "name": { "type": "string" },
+          "baseStrength": { "type": "integer" },
+          "baseDexterity": { "type": "integer" },
+          "baseIntelligence": { "type": "integer" },
+          "overridePairs": { "type": "object" },
+          "ascendancies": { "type": "array" }
+        }
+      }
+    },
+    "jewelSlots": { "type": "array", "items": { "type": "integer" } },
+    "nodes": { "type": "object", "description": "Nodes by skill hash." },
+    "skillOverrides": { "type": "object", "description": "Choices a node can take, by skill hash." }
+  }
+}

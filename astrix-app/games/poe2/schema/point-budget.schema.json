@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrixparadox.com/astrix-app/games/poe2/schema/point-budget.schema.json",
+  "title": "Point budget",
+  "description": "The full point counts for one tree version, with their source.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "treeVersion", "passive", "perWeaponSet", "weaponSets", "ascendancy", "note", "provenance"],
+  "properties": {
+    "id": { "type": "string" },
+    "treeVersion": { "type": "string" },
+    "passive": { "type": "integer", "minimum": 1 },
+    "perWeaponSet": { "type": "integer", "minimum": 1 },
+    "weaponSets": { "type": "integer", "minimum": 1 },
+    "ascendancy": { "type": "integer", "minimum": 1 },
+    "note": { "type": "string" },
+    "provenance": { "$ref": "../../../platform/contracts/provenance.schema.json" }
+  }
+}

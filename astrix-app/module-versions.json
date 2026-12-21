@@ -112,6 +112,18 @@
 
   "/astrix-app/games/division/index.mjs": "99701f2708",
 
+  "/astrix-app/games/poe2/engine/build-file.mjs": "3fe17b2f06",
+
+  "/astrix-app/games/poe2/engine/build-shape.mjs": "aa8d33c8ee",
+
+  "/astrix-app/games/poe2/engine/checks.mjs": "abc5a1de22",
+
+  "/astrix-app/games/poe2/engine/tree-index.mjs": "7ddf784da2",
+
+  "/astrix-app/games/poe2/engine/tree-link.mjs": "3f8f8e0f9b",
+
+  "/astrix-app/games/poe2/index.mjs": "2c769cf8f8",
+
   "/astrix-app/games/wow-forever/engine/build-rules.mjs": "a3a39cb2d7",
 
   "/astrix-app/games/wow-forever/index.mjs": "bdf8bf2b9e",
