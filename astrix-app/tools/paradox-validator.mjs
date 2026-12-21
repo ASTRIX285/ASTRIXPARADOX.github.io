@@ -19,6 +19,9 @@ export const validators=[
   'validate-division.mjs',
   'test-division-build-format.mjs',
   'test-division-ubisoft-adapter.mjs',
+  'test-poe2-tree-data.mjs', // The Wayfinder tree data: pinned GGG export, provenance, phone size budget.
+  'test-poe2-readers.mjs', // The Wayfinder ways in: GGG tree link version 7, .build files, one build shape, round trips.
+  'test-poe2-checks.mjs', // The Wayfinder's four checks on five sample builds.
   browser('test-aetherium-pwa.mjs'), // The Aetherium installed app: manifest, service worker scope, offline, Update ready, install, safe area, image weight.
   browser('test-aetherium-pages.mjs'), // The Aetherium Daeva Card and Gear page: demo, live, roster, faction, Worker down, layout.
   {name:'test-aetherium-character.mjs',browser:true,serial:true}, // The Aetherium character menu, Gear, Skills and Daevanion pages: cards, tabs, hover card, board totals, layout. Serial: its Gear tile look check failed under load (18 Oct 2026).

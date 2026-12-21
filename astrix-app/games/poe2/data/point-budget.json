@@ -1,0 +1,15 @@
+{
+  "id": "poe2-point-budget-1.0.0",
+  "treeVersion": "1.0.0",
+  "passive": 123,
+  "perWeaponSet": 25,
+  "weaponSets": 2,
+  "ascendancy": 8,
+  "note": "The full point counts GGG's official passive tree viewer shows for tree 1.0.0. Points that ascendancy nodes grant or convert are read from each node in the tree data, never added here.",
+  "provenance": {
+    "kind": "official-post",
+    "url": "https://pathofexile2.com/game/passive-skill-tree",
+    "gameVersion": "1.0.0",
+    "retrievedOn": "2026-12-20"
+  }
+}
