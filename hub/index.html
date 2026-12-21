@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/tnp6kbq.css">
   <link rel="stylesheet" href="/css/astrix-site-typography.css?v=20260903-bahnschrift-1">
   <link rel="stylesheet" href="../css/style.css?v=20261005-stream-fit-1">
-  <link rel="stylesheet" href="tools.css?v=20260830-mission-popup&amp;hub=20261005-1">
+  <link rel="stylesheet" href="tools.css?v=20260830-mission-popup&amp;hub=20261220-tools-1">
   <link rel="stylesheet" href="../css/page-xheader.css?v=20261015-xheader-1&amp;neutral=20261016-1">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32x32.png">
@@ -112,13 +112,16 @@
       // The Hub cards: one card per tool, in this order (The Aetherium first, top left). Edit this list only; the markup below is built from it.
       (function(){
         var HUB_TOOLS=[
-          {kind:'live',game:'AION 2',name:'The Aetherium',art:'/img/games/aion2-the-aetherium.jpg',artPos:'50% 45%',
-            copy:'Search any AION 2 character in five regions. See their gear, skills and Daevanion boards, and what to do next for their level. No login needed.',
+          {kind:'live',lead:true,game:'AION 2',name:'The Aetherium',art:'/img/home/aetherium-daeva.webp',artPos:'40% 30%',
+            copy:'Type any AION 2 character name, in five regions, and get a plan for their level: what to level, what to enchant and what goes on the skill bar. Compare two characters, read the guide or open the map. No login needed.',
             action:{label:'Enter The Aetherium',href:'/hub/aetherium/'}},
-          {kind:'live',game:'Destiny 2',name:'The Forge',art:'/img/games/D2_JB.jpg',
-            copy:'Connect your Bungie account to review your Guardian, equipped gear, saved loadouts and build analysis in one connected workspace.',
+          {kind:'live',game:'Destiny 2',name:'The Forge',art:'/img/home/forge-guardians.webp',artPos:'50% 24%',
+            copy:'Connect your Bungie account and see your Guardian, gear, vault and loadouts in one place, with the reasons a build works.',
             action:{label:'Enter The Forge',href:'../astrix-app/pages/home/'},more:{label:'About the Destiny 2 tools',href:'/tools/destiny-2/'}},
-          {kind:'coming',game:'The Division',name:'WorkBench',art:'/img/games/BG_the_divition.jpg',artPos:'6% 20%',status:'Coming soon',
+          {kind:'coming',game:'Path of Exile 2',name:'The Wayfinder',art:'/img/home/wayfinder.webp',artPos:'50% 30%',status:'Coming next',
+            copy:'Our next tool. Bring your passive tree, find out what to run and why, then take the plan into the game.',
+            action:{label:'Enter The Wayfinder'}},
+          {kind:'coming',game:'The Division',name:'WorkBench',art:'/img/games/the-division-workbench.webp',artPos:'8% 20%',status:'Coming soon',
             copy:'A companion workspace for your agent, gear and builds, built around The Division\'s own systems.',
             action:{label:'Enter WorkBench'}},
           {kind:'future'}
@@ -129,7 +132,7 @@
           var id='hub-tool-'+index,live=tool.kind==='live';
           var action=live?'<a class="btn-primary forge-entry-link" href="'+esc(tool.action.href)+'">'+esc(tool.action.label)+'</a>'
             :'<button class="btn-primary forge-entry-link" type="button" disabled aria-describedby="'+id+'-status">'+esc(tool.action.label)+'</button>';
-          return '<article class="platform-card platform-card-active'+(live?'':' platform-card-soon')+' reveal'+(index?' reveal-delay-'+index:'')+'" aria-labelledby="'+id+'">'
+          return '<article class="platform-card platform-card-active'+(live?'':' platform-card-soon')+(tool.lead?' platform-card-lead':'')+' reveal'+(index?' reveal-delay-'+index:'')+'" aria-labelledby="'+id+'">'
             +'<div class="platform-art" aria-hidden="true" style="--platform-art:url(\''+esc(tool.art)+'\')'+(tool.artPos?';--platform-art-pos:'+esc(tool.artPos):'')+'"></div>'
             +'<div class="platform-copy"><div class="platform-meta"><span>'+esc(tool.game)+'</span>'+(tool.status?'<span class="platform-status" id="'+id+'-status">'+esc(tool.status)+'</span>':'')+'</div>'
             +'<h2 id="'+id+'">'+esc(tool.name)+'</h2><p>'+esc(tool.copy)+'</p>'+action
@@ -138,7 +141,7 @@
         document.getElementById('hubCards').innerHTML=HUB_TOOLS.map(card).join('');
       })();
       </script>
-      <noscript><p class="platform-noscript"><a href="../astrix-app/pages/home/">Enter The Forge</a> (Destiny 2). <a href="/hub/aetherium/">Enter The Aetherium</a> (AION 2). WorkBench (The Division) is coming soon.</p></noscript>
+      <noscript><p class="platform-noscript"><a href="../astrix-app/pages/home/">Enter The Forge</a> (Destiny 2). <a href="/hub/aetherium/">Enter The Aetherium</a> (AION 2). The Wayfinder (Path of Exile 2) is coming next. WorkBench (The Division) is coming soon.</p></noscript>
       </div>
     </div>
   </section>
@@ -182,6 +185,7 @@
   </div>
   <div class="gold-line tools-footer-line"></div>
   <div class="footer-copy">© 2026 ASTRIX PARADOX. Built for the community and shaped around the games players understand best.</div>
+  <div class="footer-copy">Path of Exile 2: This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</div>
 </footer>
 
 <script src="../js/main.js?v=20261005-source-quality-1"></script>

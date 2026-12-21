@@ -1245,7 +1245,7 @@ await check('home page and The Hub lead to The Aetherium, with the new words',as
   await page.goto(`${base}/hub/`);
   const card=await page.$eval('#hubCards .platform-card',el=>({name:el.querySelector('h2').textContent,copy:el.querySelector('p').textContent,button:el.querySelector('.btn-primary').textContent.trim(),href:el.querySelector('.btn-primary').getAttribute('href')}));
   assert.equal(card.name,'The Aetherium');
-  assert.equal(card.copy,'Search any AION 2 character in five regions. See their gear, skills and Daevanion boards, and what to do next for their level. No login needed.');
+  assert.equal(card.copy,'Type any AION 2 character name, in five regions, and get a plan for their level: what to level, what to enchant and what goes on the skill bar. Compare two characters, read the guide or open the map. No login needed.');
   assert.equal(card.button,'Enter The Aetherium');
   assert.equal(card.href,'/hub/aetherium/');
   assert.doesNotMatch(await page.evaluate(()=>document.body.innerText),/EU servers|Look up a Daeva/);

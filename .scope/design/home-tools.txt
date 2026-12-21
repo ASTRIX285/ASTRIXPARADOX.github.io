@@ -1,0 +1,12 @@
+# design/home-tools: new look for The Tools on the home page and The Hub, with The Wayfinder announced
+ARTWORK_PROVENANCE.md
+astrix-app/tools/test-aetherium-pages.mjs
+astrix-app/tools/validate-tools-hub.mjs
+css/home-xhero.css
+hub/index.html
+hub/tools.css
+img/games/the-division-workbench.webp
+img/home/aetherium-daeva.webp
+img/home/forge-guardians.webp
+img/home/wayfinder.webp
+index.html

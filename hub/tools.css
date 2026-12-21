@@ -220,6 +220,22 @@
   pointer-events: none;
 }
 
+/* The flagship takes the whole first row (Miguel, 20 Dec 2026); the other cards sit two by two under it. */
+.platform-card-lead {
+  grid-column: 1 / -1;
+  min-height: 440px;
+}
+
+@media (min-width: 1101px) {
+  .platform-card-lead .platform-copy {
+    max-width: 46%;
+  }
+
+  .platform-card-lead .platform-copy h2 {
+    font-size: clamp(38px, 3.4vw, 56px) !important;
+  }
+}
+
 .platform-card-coming {
   display: grid;
   place-items: center;
