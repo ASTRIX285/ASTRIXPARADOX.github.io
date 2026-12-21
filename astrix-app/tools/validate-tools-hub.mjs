@@ -101,14 +101,14 @@ assert.equal((tools.match(/\.\.\/astrix-app\/pages\/home\//g)??[]).length,3,'The
 assert.ok(tools.includes('class="btn-primary forge-entry-link"'),'Tools page must use a clear Enter Forge button');
 assert.doesNotMatch(tools,/guardian-alpha|ENTER (?:DESTINY )?ALPHA|Alpha · Invitation Only/,'Tools page must not expose retired Alpha state');
 assert.ok(list.indexOf("name:'The Aetherium'")<list.indexOf("name:'The Forge'"),'The Aetherium card sits first, top left');
-assert.ok(read('ARTWORK_PROVENANCE.md').includes("`img/home/aetherium-daeva.webp` is Miguel's own in-game capture of AION 2. The game art is NCSOFT's."),'The Aetherium card art is recorded');
+assert.ok(read('ARTWORK_PROVENANCE.md').includes("`img/games/aion2-the-aetherium.jpg` is NCSOFT's artwork, not ours."),'The Aetherium card art is recorded as NCSOFT artwork');
 assert.equal((list.match(/\{kind:'/g)??[]).length,5,'One card per tool: The Aetherium, The Forge, The Wayfinder, WorkBench and the future slot');
 // The Wayfinder (Path of Exile 2, Miguel, 20 Dec 2026): announced, not built, so no link anywhere.
 assert.match(list,/game:'Path of Exile 2',name:'The Wayfinder'[\s\S]*?status:'Coming next'[\s\S]*?action:\{label:'Enter The Wayfinder'\}/,'The Wayfinder card is coming next with no link');
 assert.doesNotMatch(tools,/href="[^"]*wayfinder/i,'Nothing links to The Wayfinder before it is built');
 // The Aetherium (AION 2, 5 Oct 2026): live card into the Daeva Card. Art is NCSOFT's own share image, stored with Miguel's
 // approval and recorded in ARTWORK_PROVENANCE.md.
-assert.match(list,/game:'AION 2',name:'The Aetherium',art:'\/img\/home\/aetherium-daeva\.webp'[\s\S]*?action:\{label:'Enter The Aetherium',href:'\/hub\/aetherium\/'\}/,'The Aetherium card enters the Daeva Card');
+assert.match(list,/game:'AION 2',name:'The Aetherium',art:'\/img\/games\/aion2-the-aetherium\.jpg'[\s\S]*?action:\{label:'Enter The Aetherium',href:'\/hub\/aetherium\/'\}/,'The Aetherium card enters the Daeva Card');
 assert.ok(tools.includes('class="platform-card platform-card-active'),'Tools use the active platform card');
 assert.ok(tools.includes('class="platform-card platform-card-coming'),'Future slot must use the reusable platform card');
 assert.ok(tools.includes('src="../img/logo.png"'),'Future tool card must use the official ASTRIX PARADOX logo');

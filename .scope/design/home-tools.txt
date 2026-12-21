@@ -5,8 +5,4 @@ astrix-app/tools/validate-tools-hub.mjs
 css/home-xhero.css
 hub/index.html
 hub/tools.css
-img/games/the-division-workbench.webp
-img/home/aetherium-daeva.webp
-img/home/forge-guardians.webp
-img/home/wayfinder.webp
 index.html
