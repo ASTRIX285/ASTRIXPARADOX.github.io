@@ -1,0 +1,8 @@
+# feature/wayfinder-tree-tools: The Wayfinder tree tools. Weapon set colours with a legend, point counters over the tree, passive search, full screen, keystone tiles and fold-open explanation sections. Tree export data only, no download, no sign in.
+hub/wayfinder/index.html
+astrix-app/pages/wayfinder/wayfinder.css
+astrix-app/pages/wayfinder/wayfinder.mjs
+astrix-app/pages/wayfinder/wayfinder-tree.mjs
+astrix-app/pages/wayfinder/wayfinder-explain.mjs
+astrix-app/module-versions.json
+astrix-app/tools/test-poe2-page.mjs
