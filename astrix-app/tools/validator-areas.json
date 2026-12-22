@@ -134,6 +134,8 @@
       "label": "Path of Exile 2 and The Wayfinder",
       "paths": [
         "astrix-app/games/poe2/",
+        "astrix-app/pages/wayfinder/",
+        "hub/wayfinder/",
         "astrix-app/tools/fixtures/poe2/",
         "astrix-app/tools/test-poe2-*",
         "astrix-app/tools/build-poe2-tree.mjs"
@@ -141,7 +143,8 @@
       "suites": [
         "test-poe2-tree-data.mjs",
         "test-poe2-readers.mjs",
-        "test-poe2-checks.mjs"
+        "test-poe2-checks.mjs",
+        "test-poe2-page.mjs"
       ]
     },
     "hub": {

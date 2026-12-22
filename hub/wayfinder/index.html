@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <link rel="stylesheet" href="/css/astrix-brand.css?v=20261005-live-immersion-1&amp;neutral=20261016-1&amp;capsule=20261016-1&amp;stream-capsule=20261016-1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="The Wayfinder by ASTRIX PARADOX: bring a passive tree build in, check every passive against the official tree data, and read what the build takes in plain words.">
+  <meta name="robots" content="noindex">
+  <title>The Wayfinder | ASTRIX PARADOX</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+  <link rel="icon" href="/img/favicon/favicon.ico">
+  <link rel="stylesheet" href="https://use.typekit.net/tnp6kbq.css">
+  <link rel="stylesheet" href="/css/astrix-site-typography.css?v=20260903-bahnschrift-1">
+  <link rel="stylesheet" href="/astrix-app/shared/astrix-paradox-background.css?v=20260830-global-map-background&amp;neutral=20261016-1">
+  <link rel="stylesheet" href="/astrix-app/pages/wayfinder/wayfinder.css?v=20261221-page-1">
+  <script type="importmap" data-module-versions>
+{"imports":{
+"/astrix-app/games/poe2/engine/build-file.mjs":"/astrix-app/games/poe2/engine/build-file.mjs?v=3fe17b2f06",
+
+"/astrix-app/games/poe2/engine/build-shape.mjs":"/astrix-app/games/poe2/engine/build-shape.mjs?v=aa8d33c8ee",
+
+"/astrix-app/games/poe2/engine/checks.mjs":"/astrix-app/games/poe2/engine/checks.mjs?v=abc5a1de22",
+
+"/astrix-app/games/poe2/engine/tree-index.mjs":"/astrix-app/games/poe2/engine/tree-index.mjs?v=7ddf784da2",
+
+"/astrix-app/games/poe2/engine/tree-link.mjs":"/astrix-app/games/poe2/engine/tree-link.mjs?v=3f8f8e0f9b",
+
+"/astrix-app/pages/wayfinder/wayfinder-explain.mjs":"/astrix-app/pages/wayfinder/wayfinder-explain.mjs?v=3d6a8d5530",
+
+"/astrix-app/pages/wayfinder/wayfinder-tree.mjs":"/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=58f3a1da38",
+
+"/astrix-app/pages/wayfinder/wayfinder.mjs":"/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f"
+}}
+  </script>
+  <link rel="modulepreload" href="/astrix-app/games/poe2/engine/build-file.mjs?v=3fe17b2f06" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/games/poe2/engine/build-shape.mjs?v=aa8d33c8ee" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/games/poe2/engine/checks.mjs?v=abc5a1de22" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/games/poe2/engine/tree-index.mjs?v=7ddf784da2" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/games/poe2/engine/tree-link.mjs?v=3f8f8e0f9b" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder-explain.mjs?v=3d6a8d5530" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=58f3a1da38" data-head-hint>
+
+  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f" data-head-hint>
+  <script type="module" src="/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f"></script>
+</head>
+<body class="ax-brand ax-map ax-stroke wf-page">
+  <a class="wf-skip" href="#wfMain">Skip to The Wayfinder</a>
+  <header class="wf-header">
+    <a class="wf-brand" href="/" aria-label="ASTRIX PARADOX home"><img src="/img/ax-logo-160.webp" alt="" width="49" height="40"><span class="ax-wordmark"><span class="ax-wordmark-top">ASTRI<b>X</b></span><span class="ax-wordmark-sub">PARADOX</span></span></a>
+    <div class="wf-header-tool"><strong>THE WAYFINDER</strong><small>PATH OF EXILE 2</small></div>
+    <nav class="wf-header-nav" aria-label="Site">
+      <a class="wf-tab" href="/hub/">The Hub</a>
+      <a class="wf-tab" href="/hub/wayfinder/" aria-current="page">The Wayfinder</a>
+    </nav>
+  </header>
+
+  <main class="wf-main" id="wfMain" tabindex="-1">
+    <div class="wf-hero">
+      <div class="wf-intro">
+        <h1 class="wf-title">The <span class="wf-title-hi">Wayfinder</span></h1>
+        <p class="wf-lede">Bring your Path of Exile 2 build in. The Wayfinder checks every passive against GGG's official passive tree, then tells you in plain words what the build takes and whether it holds together.</p>
+        <form class="wf-tile wf-import" id="wfImport" novalidate>
+          <label class="wf-label" for="wfLink">Paste a passive tree link</label>
+          <textarea class="wf-input" id="wfLink" name="link" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="https://pathofexile2.com/game/passive-skill-tree/..."></textarea>
+          <p class="wf-hint">Copy the link from the <a href="https://pathofexile2.com/game/passive-skill-tree" target="_blank" rel="noopener noreferrer">official passive tree on pathofexile2.com</a>, or paste just its code.</p>
+          <div class="wf-actions">
+            <button class="btn-primary ax-btn-dial wf-go" id="wfCheck" type="submit" data-dial="arrow">Check this build</button>
+            <span class="wf-or">or</span>
+            <label class="btn-secondary wf-file-btn" for="wfFile">Choose a .build file</label>
+            <input class="wf-file-input" id="wfFile" type="file" accept=".build,application/json,text/plain">
+          </div>
+          <p class="wf-hint">A .build file is read on this device and never uploaded. No sign in, nothing to install.</p>
+          <p class="wf-error" id="wfError" role="alert" hidden></p>
+        </form>
+        <p class="wf-scope">The Wayfinder reads the passive tree only. GGG publishes no item, unique or skill gem data, so those stay out, and it never works out damage numbers.</p>
+      </div>
+
+      <figure class="wf-tile wf-tree" aria-labelledby="wfTreeCaption">
+        <div class="wf-tree-stage">
+          <canvas class="wf-canvas" id="wfTree" role="img" aria-label="The passive tree, drawn from the official tree data. Lit passives are the ones the build takes."></canvas>
+          <p class="wf-tree-status" id="wfTreeStatus" role="status">The tree draws once its data has loaded.</p>
+          <div class="wf-asc" id="wfAsc" hidden>
+            <p class="wf-asc-name" id="wfAscName"></p>
+            <canvas class="wf-asc-canvas" id="wfAscTree" role="img" aria-label="The ascendancy passives, with the ones the build takes lit."></canvas>
+          </div>
+        </div>
+        <div class="wf-tree-tools">
+          <button class="wf-tool" id="wfFitBuild" type="button" disabled>Your build</button>
+          <button class="wf-tool" id="wfFitTree" type="button" disabled>Whole tree</button>
+          <button class="wf-tool wf-tool-icon" id="wfZoomOut" type="button" aria-label="Zoom out" disabled>&minus;</button>
+          <button class="wf-tool wf-tool-icon" id="wfZoomIn" type="button" aria-label="Zoom in" disabled>+</button>
+          <span class="wf-lit" id="wfLitCount"></span>
+        </div>
+        <div class="wf-node" id="wfNode" aria-live="polite"></div>
+        <figcaption class="wf-tree-caption"><span id="wfTreeCaption">Drawn from GGG's passive tree data, tree 1.0.0.</span> <span class="wf-tree-help">Drag to move. Ctrl and scroll, or pinch, to zoom.</span></figcaption>
+      </figure>
+    </div>
+
+    <section class="wf-results" id="wfResults" aria-labelledby="wfVerdictTitle" hidden>
+      <div class="wf-verdict wf-tile" id="wfVerdict"></div>
+      <div class="wf-checks" id="wfChecks"></div>
+      <section class="wf-explain" id="wfExplain" aria-labelledby="wfExplainTitle"></section>
+    </section>
+    <noscript><p class="wf-scope">The Wayfinder needs JavaScript to read and check a build.</p></noscript>
+  </main>
+
+  <footer class="wf-footer">
+    <p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
+    <p>The Wayfinder is a free fan-made tool by ASTRIX PARADOX. Passive tree data comes from GGG's official tree export, tag 1.0.0.</p>
+  </footer>
+</body>
+</html>

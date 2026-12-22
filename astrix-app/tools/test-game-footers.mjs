@@ -37,4 +37,15 @@ bad('hub/workbench/td2/index.html',page(UBISOFT[0]),'division footer line missin
 bad('hub/workbench/td2/index.html',page(UBISOFT[0].replace('sponsored','supported'),UBISOFT[1]),'division footer line missing','Division page with altered wording fails');
 bad('hub/workbench/td3/index.html',page(BUNGIE),'division footer line missing','Any future WorkBench page is a Division page');
 
-console.log('GAME_FOOTERS_SELFTEST=PASS Destiny keeps Bungie, Division carries the Ubisoft text and never Bungie');
+// Path of Exile 2: GGG's line on The Wayfinder, and shared, so pages that credit several games may carry it.
+const poe2=rules.find(rule=>rule.game==='poe2');
+const GGG_LINE="This product isn't affiliated with or endorsed by Grinding Gear Games in any way.";
+assert.deepEqual(poe2?.lines,[GGG_LINE],'PoE2 supplies GGG\'s line, word for word');
+assert.equal(poe2.sharedLines,true,'GGG\'s line may sit on multi-game pages');
+assert.equal(footerRuleFor('hub/wayfinder/index.html',rules).game,'poe2');
+ok('hub/wayfinder/index.html',page(GGG_LINE),'The Wayfinder with GGG\'s line passes');
+bad('hub/wayfinder/index.html',page('Something else'),'poe2 footer line missing','The Wayfinder without GGG\'s line fails');
+bad('hub/wayfinder/index.html',page(GGG_LINE,BUNGIE),'carries the destiny-2 footer line','The Wayfinder never carries the Bungie line');
+ok('hub/index.html',page(BUNGIE,`Path of Exile 2: ${GGG_LINE}`),'The Hub may credit GGG beside Bungie');
+
+console.log('GAME_FOOTERS_SELFTEST=PASS Destiny keeps Bungie, Division carries the Ubisoft text and never Bungie, The Wayfinder carries the GGG line');

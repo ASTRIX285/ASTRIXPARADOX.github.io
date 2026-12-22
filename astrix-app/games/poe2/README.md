@@ -13,10 +13,13 @@ astrix-app/games/poe2/
   schema/                    build shape, tree data and point budget schemas
   data/tree-1.0.0.json       GGG's tree export at tag 1.0.0, trimmed for phones
   data/point-budget.json     123 passive, 25 per weapon set, 8 ascendancy, from GGG's tree viewer
+  footer.json                the footer line every PoE2 page carries, word for word
   docs/SCOPE.md              project scope
 ```
 
 Fixtures live in `astrix-app/tools/fixtures/poe2/`.
+
+The page is `/hub/wayfinder/` (`hub/wayfinder/index.html`), with its code in `astrix-app/pages/wayfinder/`: `wayfinder.mjs` (ways in, checks, results), `wayfinder-tree.mjs` (the tree drawn on a canvas from each node's x, y and links, no GGG art) and `wayfinder-explain.mjs` (the plain words explanation from the tree data). The tree data loads after the page has painted.
 
 ## Rules
 
@@ -33,6 +36,7 @@ Fixtures live in `astrix-app/tools/fixtures/poe2/`.
 node astrix-app/tools/test-poe2-tree-data.mjs
 node astrix-app/tools/test-poe2-readers.mjs
 node astrix-app/tools/test-poe2-checks.mjs
+node astrix-app/tools/test-poe2-page.mjs
 node astrix-app/tools/validate-game-folders.mjs
 node astrix-app/tools/test-game-folders.mjs
 ```

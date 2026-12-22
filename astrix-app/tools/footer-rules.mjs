@@ -2,7 +2,10 @@
 // astrix-app/games/<game>/footer.json:
 //   { "default": true, "lines": [...] }          claims every page no other game claims (Destiny)
 //   { "pagePrefixes": ["hub/workbench/"], ... }  claims pages by repo path (Division)
-// A page carries every line of its own game's footer, word for word, and no line of another game's.
+//   { "sharedLines": true, ... }                 its lines may also sit on pages that credit several games
+//                                                (Path of Exile 2: GGG's line is on The Hub and the home page too)
+// A page carries every line of its own game's footer, word for word, and no line of another game's
+// unless that game marks its lines as shared.
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -29,7 +32,7 @@ export function footerErrors(path,html,rules){
   const errors=[];
   for(const line of rule.lines)if(!text.includes(line))errors.push(`${path}: ${rule.game} footer line missing: "${line.slice(0,60)}..."`);
   for(const other of rules){
-    if(other===rule)continue;
+    if(other===rule||other.sharedLines)continue;
     for(const line of other.lines)if(text.includes(line))errors.push(`${path}: carries the ${other.game} footer line on a ${rule.game} page`);
   }
   return errors;

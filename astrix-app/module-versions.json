@@ -458,6 +458,12 @@
 
   "/astrix-app/pages/vault/vault.mjs": "6e3a3387ce",
 
+  "/astrix-app/pages/wayfinder/wayfinder-explain.mjs": "3d6a8d5530",
+
+  "/astrix-app/pages/wayfinder/wayfinder-tree.mjs": "58f3a1da38",
+
+  "/astrix-app/pages/wayfinder/wayfinder.mjs": "96d96ec91f",
+
   "/astrix-app/pages/workbench/workbench-inspect.mjs": "03e4590475",
 
   "/astrix-app/pages/workbench/workbench-state.mjs": "26126202cd",
