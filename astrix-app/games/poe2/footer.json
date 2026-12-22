@@ -1,5 +1,6 @@
 {
-  "$comment": "Footer line every Path of Exile 2 (The Wayfinder) page carries, word for word, as GGG asks of fan tools. PoE2 pages must not carry another game's footer line. Checked by astrix-app/tools/validate-bungie-footer.mjs.",
+  "$comment": "Footer line every Path of Exile 2 (The Wayfinder) page carries, word for word, as GGG asks of fan tools. PoE2 pages must not carry another game's footer line. The line is shared: pages that credit several games (The Hub, the home page) may carry it too. Checked by astrix-app/tools/validate-bungie-footer.mjs.",
+  "sharedLines": true,
   "pagePrefixes": [
     "hub/wayfinder/"
   ],

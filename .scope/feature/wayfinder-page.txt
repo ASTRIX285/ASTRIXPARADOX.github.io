@@ -12,3 +12,5 @@ astrix-app/tools/build-module-versions.mjs
 astrix-app/tools/paradox-validator.mjs
 astrix-app/tools/validator-areas.json
 astrix-app/tools/test-poe2-page.mjs
+astrix-app/tools/footer-rules.mjs
+astrix-app/tools/test-game-footers.mjs
