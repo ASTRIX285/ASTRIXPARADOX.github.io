@@ -70,6 +70,7 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
   let reach = new Float32Array(count);   // 0..1, when a lit node lights during the draw-in
   let problem = new Uint8Array(count);
   let weaponSet = new Uint8Array(count);
+  let found = new Uint8Array(count);     // passives matching the search box
   let ownStart = -1;
   let selected = -1;
   let progress = 1;
@@ -84,6 +85,9 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
       fill: css(canvas, '--wf-tree-fill', '#1d1d20'),
       lit: css(canvas, '--wf-ice', '#8ec4ec'),
       litInk: css(canvas, '--wf-ice-ink', '#d2e8fa'),
+      // Weapon set 1 and 2 each draw in their own colour, so the three paths read apart at a glance.
+      set: [null, css(canvas, '--wf-set1', '#e3c98a'), css(canvas, '--wf-set2', '#62d6ad')],
+      find: css(canvas, '--wf-find', '#ffffff'),
       start: css(canvas, '--wf-ember', '#ba1f12'),
       problem: css(canvas, '--wf-ember-hi', '#e6391f'),
       select: css(canvas, '--wf-select', '#ffffff')
@@ -147,8 +151,14 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
     };
 
     strokeEdges((a, b) => !(shown(a) && shown(b)), Math.max(0.6, px(9)), colours.edge);
-    strokeEdges((a, b) => shown(a) && shown(b), Math.max(4, px(34)), colours.lit, 0.22);
-    strokeEdges((a, b) => shown(a) && shown(b), Math.max(1.6, px(12)), colours.lit);
+    // A lit link takes the weapon set of whichever end belongs to a set; links inside the main tree stay ice.
+    const linkSet = (a, b) => weaponSet[a] || weaponSet[b];
+    for (const set of [0, 1, 2]) {
+      const tone = set ? colours.set[set] : colours.lit;
+      const test = (a, b) => shown(a) && shown(b) && linkSet(a, b) === set;
+      strokeEdges(test, Math.max(4, px(34)), tone, 0.22);
+      strokeEdges(test, Math.max(1.6, px(12)), tone);
+    }
 
     for (let i = 0; i < count; i += 1) {
       if (!onScreen(i)) continue;
@@ -159,9 +169,10 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       if (on) {
-        ctx.fillStyle = colours.litInk;
+        const tone = weaponSet[i] ? colours.set[weaponSet[i]] : colours.lit;
+        ctx.fillStyle = weaponSet[i] ? tone : colours.litInk;
         ctx.fill();
-        if (kind !== KIND.small) { ctx.lineWidth = Math.max(1, px(8)); ctx.strokeStyle = colours.lit; ctx.stroke(); }
+        if (kind !== KIND.small) { ctx.lineWidth = Math.max(1, px(8)); ctx.strokeStyle = tone; ctx.stroke(); }
       } else if (kind === KIND.small) {
         ctx.fillStyle = colours.node;
         ctx.fill();
@@ -172,13 +183,13 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
         ctx.strokeStyle = kind === KIND.start || kind === KIND.ascStart ? colours.edge : colours.notable;
         ctx.stroke();
       }
-      if (on && weaponSet[i]) {
-        // Weapon set passives carry a small outer ring, so both sets read apart from the main tree.
+      if (found[i]) {
+        // Search matches: a dashed white ring, so they show on lit and unlit passives alike.
         ctx.beginPath();
-        ctx.arc(x, y, r + Math.max(2, px(14)), 0, Math.PI * 2);
-        ctx.setLineDash(weaponSet[i] === 1 ? [] : [2, 2]);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = colours.lit;
+        ctx.arc(x, y, r + Math.max(4, px(26)), 0, Math.PI * 2);
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = colours.find;
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -261,6 +272,15 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
     selected = -1;
     if (animate) animateIn(); else { progress = 1; draw(); }
     return litCount;
+  }
+
+  /** Mark search matches (hashes); returns how many of them this view draws. */
+  function setFound(list = []) {
+    found = new Uint8Array(count);
+    let shownCount = 0;
+    for (const hash of list) { const i = position.get(hash); if (i != null && !found[i]) { found[i] = 1; shownCount += 1; } }
+    draw();
+    return shownCount;
   }
 
   function litBounds() {
@@ -364,6 +384,8 @@ export function createTreeView(canvas, { index, include, onSelect = () => {}, mi
     count,
     hashes: () => hashes.slice(),
     setBuild,
+    setFound,
+    has: hash => position.has(hash),
     select,
     fitTree: () => fitTo(all),
     fitBuild: () => fitTo(litBounds() ?? all, 0.12),

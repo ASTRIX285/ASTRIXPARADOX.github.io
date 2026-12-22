@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/tnp6kbq.css">
   <link rel="stylesheet" href="/css/astrix-site-typography.css?v=20260903-bahnschrift-1">
   <link rel="stylesheet" href="/astrix-app/shared/astrix-paradox-background.css?v=20260830-global-map-background&amp;neutral=20261016-1">
-  <link rel="stylesheet" href="/astrix-app/pages/wayfinder/wayfinder.css?v=20261221-page-1">
+  <link rel="stylesheet" href="/astrix-app/pages/wayfinder/wayfinder.css?v=20261222-tools-1">
   <script type="importmap" data-module-versions>
 {"imports":{
 "/astrix-app/games/poe2/engine/build-file.mjs":"/astrix-app/games/poe2/engine/build-file.mjs?v=3fe17b2f06",
@@ -29,9 +29,9 @@
 
 "/astrix-app/pages/wayfinder/wayfinder-explain.mjs":"/astrix-app/pages/wayfinder/wayfinder-explain.mjs?v=3d6a8d5530",
 
-"/astrix-app/pages/wayfinder/wayfinder-tree.mjs":"/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=58f3a1da38",
+"/astrix-app/pages/wayfinder/wayfinder-tree.mjs":"/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=914134fed8",
 
-"/astrix-app/pages/wayfinder/wayfinder.mjs":"/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f"
+"/astrix-app/pages/wayfinder/wayfinder.mjs":"/astrix-app/pages/wayfinder/wayfinder.mjs?v=31be319b69"
 }}
   </script>
   <link rel="modulepreload" href="/astrix-app/games/poe2/engine/build-file.mjs?v=3fe17b2f06" data-head-hint>
@@ -46,10 +46,10 @@
 
   <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder-explain.mjs?v=3d6a8d5530" data-head-hint>
 
-  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=58f3a1da38" data-head-hint>
+  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder-tree.mjs?v=914134fed8" data-head-hint>
 
-  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f" data-head-hint>
-  <script type="module" src="/astrix-app/pages/wayfinder/wayfinder.mjs?v=96d96ec91f"></script>
+  <link rel="modulepreload" href="/astrix-app/pages/wayfinder/wayfinder.mjs?v=31be319b69" data-head-hint>
+  <script type="module" src="/astrix-app/pages/wayfinder/wayfinder.mjs?v=31be319b69"></script>
 </head>
 <body class="ax-brand ax-map ax-stroke wf-page">
   <a class="wf-skip" href="#wfMain">Skip to The Wayfinder</a>
@@ -83,7 +83,8 @@
         <p class="wf-scope">The Wayfinder reads the passive tree only. GGG publishes no item, unique or skill gem data, so those stay out, and it never works out damage numbers.</p>
       </div>
 
-      <figure class="wf-tile wf-tree" aria-labelledby="wfTreeCaption">
+      <figure class="wf-tile wf-tree" id="wfTreeBox" aria-labelledby="wfTreeCaption">
+        <ul class="wf-counters" id="wfCounters" aria-label="Points this build spends" hidden></ul>
         <div class="wf-tree-stage">
           <canvas class="wf-canvas" id="wfTree" role="img" aria-label="The passive tree, drawn from the official tree data. Lit passives are the ones the build takes."></canvas>
           <p class="wf-tree-status" id="wfTreeStatus" role="status">The tree draws once its data has loaded.</p>
@@ -91,13 +92,30 @@
             <p class="wf-asc-name" id="wfAscName"></p>
             <canvas class="wf-asc-canvas" id="wfAscTree" role="img" aria-label="The ascendancy passives, with the ones the build takes lit."></canvas>
           </div>
+          <details class="wf-legend" id="wfLegend" hidden>
+            <summary>Legend</summary>
+            <ul>
+              <li><i class="wf-key is-main" aria-hidden="true"></i>Main tree</li>
+              <li><i class="wf-key is-set1" aria-hidden="true"></i>Weapon set 1</li>
+              <li><i class="wf-key is-set2" aria-hidden="true"></i>Weapon set 2</li>
+              <li><i class="wf-key is-start" aria-hidden="true"></i>Class start</li>
+              <li id="wfLegendFix"><i class="wf-key is-fix" aria-hidden="true"></i>Needs a fix</li>
+              <li id="wfLegendFind" hidden><i class="wf-key is-find" aria-hidden="true"></i>Search match</li>
+            </ul>
+          </details>
         </div>
         <div class="wf-tree-tools">
           <button class="wf-tool" id="wfFitBuild" type="button" disabled>Your build</button>
           <button class="wf-tool" id="wfFitTree" type="button" disabled>Whole tree</button>
           <button class="wf-tool wf-tool-icon" id="wfZoomOut" type="button" aria-label="Zoom out" disabled>&minus;</button>
           <button class="wf-tool wf-tool-icon" id="wfZoomIn" type="button" aria-label="Zoom in" disabled>+</button>
+          <button class="wf-tool" id="wfFull" type="button" aria-pressed="false" disabled>Full screen</button>
           <span class="wf-lit" id="wfLitCount"></span>
+          <form class="wf-find" id="wfFind" role="search">
+            <label class="wf-sr" for="wfSearch">Find a passive by name or stat</label>
+            <input class="wf-find-input" id="wfSearch" type="search" placeholder="Find a passive" autocomplete="off" spellcheck="false" disabled>
+            <span class="wf-find-count" id="wfFindCount" aria-live="polite"></span>
+          </form>
         </div>
         <div class="wf-node" id="wfNode" aria-live="polite"></div>
         <figcaption class="wf-tree-caption"><span id="wfTreeCaption">Drawn from GGG's passive tree data, tree 1.0.0.</span> <span class="wf-tree-help">Drag to move. Ctrl and scroll, or pinch, to zoom.</span></figcaption>

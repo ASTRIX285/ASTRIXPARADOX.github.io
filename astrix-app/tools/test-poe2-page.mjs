@@ -231,7 +231,83 @@ for(const [label,viewport] of [['1600',{width:1600,height:1000}],['390',{width:3
       const text=await page.textContent(`.wf-check[data-check="${Object.keys(expected)[0]}"] .wf-check-text`);
       assert.ok(text&&text.length>30,`${name}: says why in words`);
       assert.equal(new URL(page.url()).searchParams.get('tree'),null,`${name}: a file never goes in the address bar`);
+      if(name==='over-budget')assert.ok(await page.locator('.wf-counter.is-over').count()>=1,'over-budget: the counter over the tree turns red');
     }
+    assert.deepEqual(errors,[],'No page errors');
+    await context.close();
+  });
+
+  await check(`${label}: tree tools: set colours, legend, counters, search, full screen and folds`,async()=>{
+    const {context,page,errors}=await open(viewport);
+    await page.fill('#wfLink',acolyteLink);
+    await page.click('#wfCheck');
+    await checked(page);
+    await page.waitForTimeout(1300);
+    const tools=await page.evaluate(()=>{
+      const box=el=>el.getBoundingClientRect().toJSON();
+      const tree=box(document.querySelector('#wfTreeBox'));
+      const stage=box(document.querySelector('.wf-tree-stage'));
+      const canvas=document.querySelector('#wfTree');
+      const data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      const count=([r,g,b])=>{let n=0;for(let i=0;i<data.length;i+=4)if(Math.abs(data[i]-r)<16&&Math.abs(data[i+1]-g)<16&&Math.abs(data[i+2]-b)<16&&data[i+3]>200)n++;return n;};
+      const keyColour=key=>getComputedStyle(document.querySelector(`.wf-counter .wf-key.is-${key}`)).backgroundColor;
+      return {
+        tree,stage,
+        counters:[...document.querySelectorAll('.wf-counter')].map(chip=>({key:chip.dataset.counter,text:chip.textContent.replace(/\s+/g,' ').trim(),box:box(chip)})),
+        set1:keyColour('set1'),set2:keyColour('set2'),main:keyColour('main'),
+        gold:count([227,201,138]),mint:count([98,214,173]),
+        legend:{shown:!document.querySelector('#wfLegend').hidden,open:document.querySelector('#wfLegend').open,box:box(document.querySelector('#wfLegend'))},
+        find:box(document.querySelector('#wfFind'))
+      };
+    });
+    assert.deepEqual(tools.counters.map(chip=>chip.key),['main','set1','set2','asc'],'Four point counters: main, set 1, set 2, ascendancy');
+    assert.match(tools.counters[0].text,/^Main\s*\d+\s*\/\s*123$/,'Main counter reads used / 123');
+    for(const chip of tools.counters)assert.ok(chip.box.left>=tools.tree.left&&chip.box.right<=tools.tree.right+0.5&&chip.box.bottom<=tools.stage.top+0.5,`${chip.key} counter sits over the tree, inside its tile`);
+    assert.equal(tools.set1,'rgb(227, 201, 138)','Set 1 key is gold');
+    assert.equal(tools.set2,'rgb(98, 214, 173)','Set 2 key is mint');
+    assert.equal(tools.main,'rgb(142, 196, 236)','Main key is ice');
+    assert.ok(tools.gold>40,`Set 1 paints gold on the tree (${tools.gold} pixels)`);
+    assert.ok(tools.mint>40,`Set 2 paints mint on the tree (${tools.mint} pixels)`);
+    assert.equal(tools.legend.shown,true,'The legend shows once a build is lit');
+    assert.equal(tools.legend.open,viewport.width>=768,'The legend starts open on wide screens and folded on a phone');
+    assert.ok(tools.legend.box.left>=tools.stage.left&&tools.legend.box.bottom<=tools.stage.bottom+0.5&&tools.legend.box.right<=tools.stage.right,'The legend stays inside the tree');
+    assert.ok(tools.find.right<=tools.tree.right+0.5&&tools.find.left>=tools.tree.left,'The search box stays inside the tree tile');
+
+    // Search: a notable this build takes is found, and Enter centres and reads it.
+    const name=(await page.textContent('#wfNotables ~ * .wf-passive-link, [data-group="wfNotables"] .wf-passive-link')).trim();
+    await page.fill('#wfSearch',name);
+    await page.waitForFunction(()=>/found/.test(document.querySelector('#wfFindCount').textContent));
+    await page.press('#wfSearch','Enter');
+    assert.match(await page.textContent('#wfFindCount'),/^1 of \d+$/,'Enter steps to the first match');
+    assert.equal((await page.textContent('#wfNode h3')).trim(),name,'The match is selected and read out');
+    assert.equal(await page.$eval('#wfLegendFind',item=>item.hidden),false,'The legend explains the search mark');
+    assert.equal(await page.$eval('#wfLegend',legend=>legend.open),viewport.width>=768,'Search opens the legend on wide screens only');
+    await page.fill('#wfSearch','zzqqxx');
+    await page.waitForFunction(()=>document.querySelector('#wfFindCount').textContent==='None found');
+
+    // Full screen fills the window and Escape brings it back.
+    await page.click('#wfFull');
+    const full=await page.evaluate(()=>({box:document.querySelector('#wfTreeBox').getBoundingClientRect().toJSON(),pressed:document.querySelector('#wfFull').getAttribute('aria-pressed'),overflow:getComputedStyle(document.body).overflow,stage:document.querySelector('.wf-tree-stage').getBoundingClientRect().height}));
+    assert.ok(Math.abs(full.box.left)<1&&Math.abs(full.box.top)<1&&Math.abs(full.box.width-viewport.width)<1&&Math.abs(full.box.height-viewport.height)<1,'Full screen fills the window');
+    assert.equal(full.pressed,'true');
+    assert.equal(full.overflow,'hidden','The page behind does not scroll');
+    assert.ok(full.stage>viewport.height*0.4,'The tree takes most of the window');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.getAttribute('#wfFull','aria-pressed'),'false','Escape closes full screen');
+    assert.ok((await page.evaluate(()=>document.querySelector('#wfTreeBox').getBoundingClientRect().width))<viewport.width,'The tree goes back into the page');
+
+    // Folds: the notable list starts folded, Open all opens every group, Fold all folds them.
+    const folds=()=>page.$$eval('.wf-fold',groups=>groups.map(group=>[group.dataset.group,group.open]));
+    const before=Object.fromEntries(await folds());
+    assert.equal(before.wfNotables,false,'Notables start folded');
+    assert.equal(before.wfAscNotables,true,'Ascendancy notables start open');
+    await page.click('.wf-fold-all');
+    assert.ok((await folds()).every(([,open])=>open),'Open all opens every group');
+    assert.equal((await page.textContent('.wf-fold-all')).trim(),'Fold all');
+    await page.click('.wf-fold-all');
+    assert.ok((await folds()).every(([,open])=>!open),'Fold all folds every group');
+    const hint=await page.evaluate(()=>getComputedStyle(document.querySelector('.wf-fold-hint'),'::before').content);
+    assert.equal(hint,'"Open"','A folded group says Open');
     assert.deepEqual(errors,[],'No page errors');
     await context.close();
   });
@@ -254,7 +330,7 @@ for(const [label,viewport] of [['1600',{width:1600,height:1000}],['390',{width:3
     // The worst case for long words: a build file whose quest reward ids are listed in the first check.
     await page.setInputFiles('#wfFile',resolve(root,`${FIXTURES}wrong-ascendancy.build`));
     await checked(page);
-    await page.click('.wf-notables summary');
+    await page.$$eval('.wf-fold',groups=>groups.forEach(group=>{group.open=true;}));
     const layout=await page.evaluate(()=>{
       const width=document.documentElement.clientWidth;
       const spill=[...document.querySelectorAll('body *')].filter(el=>{
@@ -262,9 +338,9 @@ for(const [label,viewport] of [['1600',{width:1600,height:1000}],['390',{width:3
         const box=el.getBoundingClientRect();
         return box.width>0&&(box.right>width+0.5||box.left<-0.5);
       }).map(el=>`${el.tagName.toLowerCase()}.${el.className}`);
-      const samples=['.wf-lede','.wf-hint','.wf-scope','.wf-label','.wf-check-text','.wf-check h3','.wf-status','.wf-explain-summary','.wf-passive-stats li','.wf-passive-tag','.wf-eyebrow','.wf-footer p','.wf-tree-caption','.wf-node-hint','.wf-point-rows dt','.wf-attribute dt','.wf-tab','.wf-lit']
+      const samples=['.wf-counter-label','.wf-counter-of','.wf-find-count','.wf-fold-hint','.wf-lede','.wf-hint','.wf-scope','.wf-label','.wf-check-text','.wf-check h3','.wf-status','.wf-explain-summary','.wf-passive-stats li','.wf-passive-tag','.wf-eyebrow','.wf-footer p','.wf-tree-caption','.wf-node-hint','.wf-point-rows dt','.wf-attribute dt','.wf-tab','.wf-lit']
         .map(selector=>{const el=document.querySelector(selector);return el?{selector,color:getComputedStyle(el).color}:null;}).filter(Boolean);
-      const clipped=[...document.querySelectorAll('.wf-tile,.wf-tile *')].filter(el=>!el.matches('input,textarea,canvas')&&el.scrollWidth>el.clientWidth+1&&getComputedStyle(el).overflowX!=='auto').map(el=>`${el.tagName.toLowerCase()}.${el.className}`);
+      const clipped=[...document.querySelectorAll('.wf-tile,.wf-tile *')].filter(el=>!el.matches('input,textarea,canvas,.wf-sr')&&el.scrollWidth>el.clientWidth+1&&getComputedStyle(el).overflowX!=='auto').map(el=>`${el.tagName.toLowerCase()}.${el.className}`);
       return {scroll:document.scrollingElement.scrollWidth,width,spill,samples,clipped};
     });
     assert.ok(layout.scroll<=layout.width,`No sideways scroll (${layout.scroll} > ${layout.width})`);
@@ -311,4 +387,4 @@ await check('1600: two columns, four checks in a row',async()=>{
 await browser.close();
 server.close();
 if(failures){console.error(`POE2_PAGE=FAIL ${failures} failing`);process.exit(1);}
-console.log('POE2_PAGE=PASS The Wayfinder page: brand look, lazy tree data, four checks on five sample builds, plain errors, no sideways scroll at 390, 4.5:1 text');
+console.log('POE2_PAGE=PASS The Wayfinder page: brand look, lazy tree data, four checks on five sample builds, set colours, counters, search, full screen and folds, plain errors, no sideways scroll at 390, 4.5:1 text');

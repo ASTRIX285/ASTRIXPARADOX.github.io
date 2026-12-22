@@ -28,6 +28,10 @@
   --wf-tree-notable:#76767e;
   --wf-tree-fill:#1d1d20;
   --wf-select:#ffffff;
+  /* Weapon set paths on the tree: set 1 gold, set 2 mint, both against the ice main path. */
+  --wf-set1:var(--wf-gold);
+  --wf-set2:#62d6ad;
+  --wf-find:#ffffff;
   --wf-font-title:"acumin-pro-extra-condensed","Barlow Semi Condensed",sans-serif;
   --wf-font-head:var(--ax-font-head,"Barlow Semi Condensed",sans-serif);
   --wf-font-body:var(--ax-font-body,"Barlow",sans-serif);
@@ -144,6 +148,49 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 .wf-tree-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 16px 12px;border-top:1px solid var(--wf-line);color:var(--wf-steel);font-size:13px;line-height:1.45}
 .wf-tree-caption #wfTreeCaption{color:var(--wf-muted)}
 
+/* ---------- Point counters, legend, search and full screen ---------- */
+.wf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wf-counters{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:10px 12px;list-style:none;border-bottom:1px solid var(--wf-line)}
+.wf-counters[hidden]{display:none}
+.wf-counter{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:7px 12px;border:1px solid var(--wf-line-strong);border-radius:999px;
+  background:rgba(11,11,12,.7);font:700 14px/1 var(--wf-font-head);font-variant-numeric:tabular-nums;color:var(--wf-ink)}
+.wf-counter .wf-key{align-self:center}
+.wf-counter-label{color:var(--wf-muted);letter-spacing:.04em}
+.wf-counter strong{font-size:16px;color:#fff}
+.wf-counter-of{color:var(--wf-steel)}
+.wf-counter.is-over{border-color:var(--wf-ember-hi);box-shadow:inset 0 0 0 1px rgba(230,57,31,.35)}
+.wf-counter.is-over strong{color:var(--wf-fail-ink)}
+.wf-key{display:inline-block;flex:none;width:18px;height:4px;border-radius:2px;background:var(--wf-ice)}
+.wf-key.is-set1{background:var(--wf-set1)}
+.wf-key.is-set2{background:var(--wf-set2)}
+.wf-key.is-asc{background:var(--wf-ice-ink)}
+.wf-key.is-start{width:12px;height:12px;border-radius:50%;background:none;border:2px solid var(--wf-ember)}
+.wf-key.is-fix{width:12px;height:12px;border-radius:50%;background:none;border:2px solid var(--wf-ember-hi)}
+.wf-key.is-find{width:12px;height:12px;border-radius:50%;background:none;border:1.5px dashed var(--wf-find)}
+.wf-legend{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:0;border:1px solid var(--wf-line);background:rgba(11,11,12,.86);color:var(--wf-ink)}
+.wf-legend[hidden]{display:none}
+.wf-legend summary{display:flex;align-items:center;min-height:36px;padding:0 12px;cursor:pointer;font:700 12px/1 var(--wf-font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--wf-ice-ink)}
+.wf-legend summary:focus-visible{outline:2px solid var(--wf-ice);outline-offset:-2px}
+.wf-legend ul{display:grid;gap:7px;margin:0;padding:2px 14px 12px;list-style:none;font-size:14px;line-height:1.2;color:var(--wf-muted)}
+.wf-legend:not([open]) ul{display:none}
+.wf-legend li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.wf-legend li[hidden]{display:none}
+.wf-legend li .wf-key{width:22px}
+.wf-legend li .wf-key.is-start,.wf-legend li .wf-key.is-fix,.wf-legend li .wf-key.is-find{width:12px;margin:0 5px}
+.wf-find{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+.wf-find-input{flex:1 1 160px;min-width:0;min-height:44px;padding:0 16px;border:1px solid var(--wf-line-strong);border-radius:999px;background:var(--wf-black);color:var(--wf-ink);font:15px/1 var(--wf-font-body)}
+.wf-find-input::placeholder{color:#8f8f8e}
+.wf-find-input:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
+.wf-find-input:disabled{opacity:.5}
+.wf-find-count{flex:none;color:var(--wf-muted);font-size:14px;font-variant-numeric:tabular-nums}
+.wf-find-count:empty{display:none}
+/* Full screen: the tree box fills the window. The hero's drop shadow filter would trap a fixed box, so it lifts while open. */
+body.wf-full{overflow:hidden}
+body.wf-full .wf-hero{filter:none}
+.wf-tree.is-full{position:fixed;inset:0;z-index:60;clip-path:none;background:var(--wf-black)}
+.wf-tree.is-full .wf-tree-stage{flex:1 1 auto;height:auto;min-height:0}
+.wf-tree.is-full .wf-asc{width:clamp(180px,22vw,300px)}
+
 /* ---------- Results ---------- */
 .wf-results{margin-top:clamp(28px,4vw,44px);display:grid;gap:18px}
 .wf-results[hidden]{display:none}
@@ -182,7 +229,23 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 .wf-attribute{display:flex;flex-direction:column-reverse;gap:6px}
 .wf-attribute dt{margin:0;font:700 12px/1 var(--wf-font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--wf-steel)}
 .wf-attribute dd{margin:0;font:700 30px/1 var(--forge-font-condensed,"Barlow Semi Condensed",sans-serif);font-variant-numeric:tabular-nums;color:var(--wf-ice-ink)}
-.wf-group h3{margin:0 0 4px;font:700 22px/1.2 var(--wf-font-head);color:var(--wf-ink)}
+.wf-group h3{margin:0;font:700 22px/1.2 var(--wf-font-head);color:var(--wf-ink)}
+.wf-fold-bar{display:flex;justify-content:flex-end;margin-bottom:-8px}
+.wf-fold{border-top:1px solid var(--wf-line);padding-top:6px}
+.wf-fold>summary{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer;list-style:none}
+.wf-fold>summary::-webkit-details-marker{display:none}
+.wf-fold>summary:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
+.wf-fold-hint{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--wf-ice-ink);font:700 13px/1 var(--wf-font-head);letter-spacing:.12em;text-transform:uppercase}
+.wf-fold-hint::before{content:"Open"}
+.wf-fold[open] .wf-fold-hint::before{content:"Fold"}
+.wf-fold-hint::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.wf-fold[open] .wf-fold-hint::after{transform:translateY(2px) rotate(-135deg)}
+.wf-fold .wf-group-note{margin-top:2px}
+/* Keystones lead the explanation: larger names and a gold edge, drawn in ASTRIX style with no game art. */
+.wf-keystone-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.wf-keystone{padding:16px 18px 18px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.09),inset -1px -1px 0 rgba(0,0,0,.65),inset 3px 0 0 var(--wf-gold)}
+.wf-keystone .wf-passive-tag{color:var(--wf-gold)}
+.wf-keystone h4{font-size:22px}
 .wf-group-note{margin:0 0 12px;color:var(--wf-muted);font-size:14px;line-height:1.5}
 .wf-passive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
 .wf-passive{padding:14px 16px 16px}
@@ -192,8 +255,6 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
   text-decoration:underline;text-decoration-color:rgba(142,196,236,.55);text-underline-offset:4px}
 .wf-passive-link:hover{color:#fff;text-decoration-color:var(--wf-ice)}
 .wf-passive-link:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
-.wf-notables summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--wf-ice-ink);font:700 15px/1.2 var(--wf-font-head)}
-.wf-notables summary:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
 .wf-notes{overflow-wrap:anywhere;margin:0;padding:14px 18px 14px 34px;border:1px solid var(--wf-line);background:rgba(11,11,12,.6);color:var(--wf-muted);font-size:14px;line-height:1.5;display:grid;gap:4px}
 
 /* ---------- Footer ---------- */
@@ -216,7 +277,12 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
   .wf-asc{width:132px;top:8px;right:8px}
   .wf-passive-grid{grid-template-columns:minmax(0,1fr)}
   .wf-attributes{column-gap:18px}
-  .wf-lit{margin-left:0;width:100%}
+  .wf-lit{margin-left:0}
+  .wf-find{flex-basis:100%}
+  .wf-keystone-grid{grid-template-columns:minmax(0,1fr)}
+  .wf-counters{gap:6px;padding:8px 10px}
+  .wf-counter{padding:6px 10px;font-size:13px}
+  .wf-tree.is-full .wf-asc{width:120px}
 }
 @media (max-width:420px){
   .wf-brand img{width:40px;height:33px}
@@ -225,4 +291,5 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 @media (prefers-reduced-motion:reduce){
   .wf-tab[aria-current="page"]::after,.wf-tool::after{animation:none}
   .wf-tool{transition:none}
+  .wf-fold-hint::after{transition:none}
 }
