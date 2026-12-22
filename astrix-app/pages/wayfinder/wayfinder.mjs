@@ -245,8 +245,8 @@ function renderResults(build, result) {
     el('p', { class: 'wf-group-note', text: 'Keystones change how the game works for your character. Each line is GGG\'s own wording.' }),
     el('div', { class: 'wf-passive-grid' }, explanation.keystones.map(entry => passiveTile(entry, 'Keystone')))));
   if (explanation.ascendancy.length) blocks.push(el('section', { class: 'wf-group', 'aria-labelledby': 'wfAscNotables' },
-    el('h3', { id: 'wfAscNotables', text: `${explanation.ascendancyName ?? 'Ascendancy'} notables (${explanation.ascendancy.length})` }),
-    el('div', { class: 'wf-passive-grid' }, explanation.ascendancy.map(entry => passiveTile(entry, 'Ascendancy')))));
+    el('h3', { id: 'wfAscNotables', text: `${explanation.ascendancyGroup ?? 'Ascendancy'} notables (${explanation.ascendancy.length})` }),
+    el('div', { class: 'wf-passive-grid' }, explanation.ascendancy.map(entry => passiveTile(entry, entry.ascendancy ?? 'Ascendancy')))));
   if (explanation.notables.length) blocks.push(el('section', { class: 'wf-group', 'aria-labelledby': 'wfNotables' },
     el('h3', { id: 'wfNotables', text: `Notables (${explanation.notables.length})` }),
     el('details', { class: 'wf-notables' },

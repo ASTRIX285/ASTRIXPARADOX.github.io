@@ -108,7 +108,7 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 .wf-page .wf-file-btn{cursor:pointer;font-size:13px!important}
 .wf-file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .wf-file-input:focus-visible+.wf-file-btn,.wf-file-btn:has(+ .wf-file-input:focus-visible){outline:2px solid var(--wf-ice);outline-offset:6px}
-.wf-error{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--wf-ember-hi);background:rgba(115,32,34,.28);color:#ffd6cf;font-size:15px;line-height:1.45}
+.wf-error{overflow-wrap:anywhere;margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--wf-ember-hi);background:rgba(115,32,34,.28);color:#ffd6cf;font-size:15px;line-height:1.45}
 .wf-scope{margin:16px 0 0;color:var(--wf-muted);font-size:14px;line-height:1.5;max-width:40em}
 
 /* ---------- Tree ---------- */
@@ -167,7 +167,7 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 .wf-figure small{font-size:20px;color:var(--wf-steel)}
 .wf-figure-word{font-size:34px;text-transform:uppercase}
 .wf-check.is-fail .wf-figure{color:var(--wf-fail-ink)}
-.wf-check-text{margin:0;color:var(--wf-muted);font-size:15px;line-height:1.5}
+.wf-check-text{margin:0;color:var(--wf-muted);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .wf-bar{display:block;height:6px;margin:2px 0 10px;border-radius:3px;background:var(--wf-line);overflow:hidden}
 .wf-bar i{display:block;height:100%;background:var(--wf-ice)}
 .wf-bar.is-over i{background:var(--wf-ember-hi)}
@@ -194,7 +194,7 @@ body.wf-page{overflow-x:clip;min-height:100vh;margin:0}
 .wf-passive-link:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
 .wf-notables summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--wf-ice-ink);font:700 15px/1.2 var(--wf-font-head)}
 .wf-notables summary:focus-visible{outline:2px solid var(--wf-ice);outline-offset:2px}
-.wf-notes{margin:0;padding:14px 18px 14px 34px;border:1px solid var(--wf-line);background:rgba(11,11,12,.6);color:var(--wf-muted);font-size:14px;line-height:1.5;display:grid;gap:4px}
+.wf-notes{overflow-wrap:anywhere;margin:0;padding:14px 18px 14px 34px;border:1px solid var(--wf-line);background:rgba(11,11,12,.6);color:var(--wf-muted);font-size:14px;line-height:1.5;display:grid;gap:4px}
 
 /* ---------- Footer ---------- */
 .wf-footer{max-width:1320px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--wf-line);color:var(--wf-muted);font-size:14px;line-height:1.5}

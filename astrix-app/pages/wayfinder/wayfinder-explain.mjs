@@ -58,11 +58,18 @@ export function explainBuild(build, index) {
   summary.push(`${plural(mainTree.filter(passive => !passive.weaponSet).length, 'passive')} on the main tree.`);
   const sets = [1, 2].map(set => setCount(set));
   if (sets.some(Boolean)) summary.push(`${sets[0]} on weapon set 1 and ${sets[1]} on weapon set 2.`);
-  if (ascendancyTaken.length) summary.push(`${plural(ascendancyTaken.length, 'ascendancy passive')}${ascendancyName ? ` from ${ascendancyName}` : ''}.`);
-  else if (ascendancyName) summary.push(`No ${ascendancyName} passives taken yet.`);
+  // Ascendancy passives are named by the ascendancy they belong to in the tree data, not by the
+  // ascendancy the build says, so a mislabelled build reads true.
+  const takenFrom = [...new Set(ascendancyTaken.map(passive => nodeOf(passive).ascendancyId))];
+  for (const id of takenFrom) {
+    const name = index.ascendancyName(id) ?? id;
+    summary.push(`${plural(ascendancyTaken.filter(passive => nodeOf(passive).ascendancyId === id).length, 'ascendancy passive')} from ${name}.`);
+  }
+  if (ascendancyName && !takenFrom.includes(build.ascendancyId)) summary.push(`No ${ascendancyName} passives taken yet.`);
 
   const keystones = taken.filter(passive => nodeOf(passive).isKeystone).map(passive => describe(index, passive));
-  const ascendancy = ascendancyTaken.filter(passive => nodeOf(passive).isNotable).map(passive => describe(index, passive));
+  const ascendancy = ascendancyTaken.filter(passive => nodeOf(passive).isNotable).map(passive => ({ ...describe(index, passive), ascendancy: index.ascendancyName(nodeOf(passive).ascendancyId) ?? nodeOf(passive).ascendancyId }));
+  const ascendancyGroup = takenFrom.length === 1 ? (index.ascendancyName(takenFrom[0]) ?? takenFrom[0]) : null;
   const notables = mainTree.filter(passive => nodeOf(passive).isNotable && !nodeOf(passive).isKeystone).map(passive => describe(index, passive))
     .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
 
@@ -80,7 +87,7 @@ export function explainBuild(build, index) {
   const notes = [...(build.notes ?? [])];
   if (jewelSockets) notes.push(`${plural(jewelSockets, 'jewel socket')} taken. The Wayfinder reads the tree only, so what sits in ${jewelSockets === 1 ? 'it' : 'them'} is not shown.`);
   if (attributes.unpicked) notes.push(`${plural(attributes.unpicked, 'Attribute passive')} ${attributes.unpicked === 1 ? 'has' : 'have'} no Strength, Dexterity or Intelligence pick saved, so ${attributes.unpicked === 1 ? 'it is' : 'they are'} left out of the attribute totals.`);
-  return { heading, className: shownClass, ascendancyName, summary, keystones, ascendancy, notables, attributes, jewelSockets, notes };
+  return { heading, className: shownClass, ascendancyName, ascendancyGroup, summary, keystones, ascendancy, notables, attributes, jewelSockets, notes };
 }
 
 /** One sentence for the top of the results: what the four checks say together. */

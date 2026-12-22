@@ -44,6 +44,9 @@ assert.ok(explained.ascendancy.every(entry=>entry.stats.length&&entry.name),'Eac
 assert.ok(explained.notables.length>0&&explained.notables.every(entry=>!index.node(entry.hash).ascendancyId),'Notables are main tree notables');
 assert.ok(explained.summary.join(' ').includes('8 ascendancy passives from Acolyte of Chayula'),'Summary counts the ascendancy passives');
 assert.deepEqual(verdict(acolyteResult).tone,'pass','The valid build reads as a pass');
+const mislabelled=explainBuild(fixtureBuild('wrong-ascendancy'),index);
+assert.equal(mislabelled.ascendancyGroup,'Acolyte of Chayula','Ascendancy notables are named by the ascendancy they belong to, not the one a file claims');
+assert.ok(mislabelled.summary.some(line=>line.includes('from Acolyte of Chayula'))&&mislabelled.summary.some(line=>line.includes('No Disciple of Varashta passives')),'A mislabelled build reads true');
 assert.equal(verdict(runChecks(fixtureBuild('over-budget'),index,budget)).tone,'fail','Over budget reads as a fail');
 assert.equal(verdict(runChecks(fixtureBuild('unknown-id'),index,budget)).tone,'pending','An unknown id reads as pending');
 
@@ -246,7 +249,10 @@ for(const [label,viewport] of [['1600',{width:1600,height:1000}],['390',{width:3
   });
 
   await check(`${label}: nothing spills sideways, text keeps 4.5:1`,async()=>{
-    const {context,page}=await open(viewport,`?tree=${acolyteLink.split('/').at(-1)}`);
+    const {context,page}=await open(viewport);
+    await ready(page);
+    // The worst case for long words: a build file whose quest reward ids are listed in the first check.
+    await page.setInputFiles('#wfFile',resolve(root,`${FIXTURES}wrong-ascendancy.build`));
     await checked(page);
     await page.click('.wf-notables summary');
     const layout=await page.evaluate(()=>{
@@ -258,10 +264,12 @@ for(const [label,viewport] of [['1600',{width:1600,height:1000}],['390',{width:3
       }).map(el=>`${el.tagName.toLowerCase()}.${el.className}`);
       const samples=['.wf-lede','.wf-hint','.wf-scope','.wf-label','.wf-check-text','.wf-check h3','.wf-status','.wf-explain-summary','.wf-passive-stats li','.wf-passive-tag','.wf-eyebrow','.wf-footer p','.wf-tree-caption','.wf-node-hint','.wf-point-rows dt','.wf-attribute dt','.wf-tab','.wf-lit']
         .map(selector=>{const el=document.querySelector(selector);return el?{selector,color:getComputedStyle(el).color}:null;}).filter(Boolean);
-      return {scroll:document.scrollingElement.scrollWidth,width,spill,samples};
+      const clipped=[...document.querySelectorAll('.wf-tile,.wf-tile *')].filter(el=>!el.matches('input,textarea,canvas')&&el.scrollWidth>el.clientWidth+1&&getComputedStyle(el).overflowX!=='auto').map(el=>`${el.tagName.toLowerCase()}.${el.className}`);
+      return {scroll:document.scrollingElement.scrollWidth,width,spill,samples,clipped};
     });
     assert.ok(layout.scroll<=layout.width,`No sideways scroll (${layout.scroll} > ${layout.width})`);
     assert.deepEqual(layout.spill,[],'Nothing outside the viewport');
+    assert.deepEqual(layout.clipped,[],'Nothing spills out of its tile');
     // Worst case ground under text: the lightest panel colour the tiles use.
     for(const {selector,color} of layout.samples){
       const ratio=contrast(rgb(color),[29,29,32]);
