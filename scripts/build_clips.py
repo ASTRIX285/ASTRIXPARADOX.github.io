@@ -18,6 +18,7 @@ PLAYLISTS = [
     {'game': 'black-myth-wukong', 'label': 'Black Myth: Wukong', 'id': 'PLYwP61l5jB7RlDQMOa7ibloAxJMT4gbkV'},
     {'game': 'god-of-war',        'label': 'God of War',        'id': 'PLYwP61l5jB7RCG1LA_4ZZWqCMdtHhgP7l'},
     {'game': 'destiny',           'label': 'Destiny',           'id': 'PLYwP61l5jB7S2nt10JFHXRKblkEQ_kEy3'},
+    {'game': 'path-of-exile-2',   'label': 'Path of Exile 2',   'id': 'PLULWnyQb6oHQ'},
     # Add more as content grows:
     # {'game': 'warframe',        'label': 'Warframe',        'id': 'PLxxxxxxx'},
     # {'game': 'borderlands',     'label': 'Borderlands',     'id': 'PLxxxxxxx'},
@@ -33,6 +34,7 @@ FALLBACK_IMAGES = {
     'black-myth-wukong': '../img/games/black-myth-wukong.png',
     'god-of-war':        '../img/games/god-of-war.jpg',
     'destiny':           '../img/games/destiny2.jpg',
+    'path-of-exile-2':   '../img/home/pathofexile2.webp',
     'warframe':          '../img/games/warframe.jpg',
 }
 NEUTRAL_FALLBACK = '../img/share/astrix-paradox-share-1200x630.jpg'
