@@ -30,7 +30,7 @@ assert.doesNotMatch(home+css,/[–—]/,'No dashes in the page or its styles');
 console.log('STREAM_LOCK=PASS');
 
 const presets=readFileSync(resolve(root,'js/game-presets.js'),'utf8');
-assert.match(presets,/^window\.ACTIVE_GAME = "gta6";$/m,'GTA 6 is the lead game (Miguel, 20 Dec 2026)');
+assert.match(presets,/^window\.ACTIVE_GAME = "pathofexile2";$/m,'Path of Exile 2 is the lead game (Miguel, 27 Dec 2026)');
 
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml'};
 const server=createServer(async(req,res)=>{
@@ -49,7 +49,7 @@ async function openHome({width,height,reducedMotion='no-preference',active}){
  // Nothing leaves the local server (fonts, streams and scripts on other hosts answer empty).
  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:204,body:''}));
  if(active)await context.route(`${base}/js/game-presets.js*`,route=>route.fulfill({contentType:'text/javascript',
-  body:presets.replace(/^window\.ACTIVE_GAME = "gta6";$/m,`window.ACTIVE_GAME = "${active}";`)}));
+  body:presets.replace(/^window\.ACTIVE_GAME = "pathofexile2";$/m,`window.ACTIVE_GAME = "${active}";`)}));
  const page=await context.newPage();
  await page.goto(`${base}/`);
  await page.evaluate(()=>document.fonts.ready);
@@ -107,8 +107,8 @@ try{
    assert.equal(r.primaryText,'Watch Live');
    assert.equal(r.primaryHref,'https://twitch.tv/astrix285x','Watch Live keeps the channel URL so the on-site stream jump still works');
    assert.match(r.h2Font,/acumin-pro-extra-condensed/,`${label}: headings ready for Acumin Pro`);
-   // Lead game: GTA 6 first, open, marked Playing now; Path of Exile 2 and AION 2 follow (Miguel, 20 Dec 2026).
-   assert.deepEqual(r.slices.slice(0,3).map(s=>s.game),['gta6','pathofexile2','aion2'],`${label}: GTA 6, Path of Exile 2, then AION 2`);
+   // Lead game: Path of Exile 2 first, open, marked Playing now; GTA 6 and AION 2 follow (Miguel, 27 Dec 2026).
+   assert.deepEqual(r.slices.slice(0,3).map(s=>s.game),['pathofexile2','gta6','aion2'],`${label}: Path of Exile 2, GTA 6, then AION 2`);
    assert.ok(r.slices[0].open&&r.slices[0].bodyShown,`${label}: lead slice open`);
    assert.equal(r.slices[0].status,'Playing now');
    assert.equal(r.slices[0].expanded,'true');

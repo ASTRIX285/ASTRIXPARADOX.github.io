@@ -259,8 +259,8 @@ window.GAME_PRESETS = {
 // whichever one is left "un-commented" wins.
 // ============================================================
 
-window.ACTIVE_GAME = "gta6";
-// window.ACTIVE_GAME = "pathofexile2";
+// window.ACTIVE_GAME = "gta6";
+window.ACTIVE_GAME = "pathofexile2";
 // window.ACTIVE_GAME = "aion2";
 // window.ACTIVE_GAME = "division2";
 // window.ACTIVE_GAME = "crimsondesert";
