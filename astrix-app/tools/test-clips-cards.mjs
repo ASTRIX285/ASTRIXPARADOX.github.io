@@ -60,10 +60,10 @@ try{
    await page.waitForTimeout(150);
    const r=await page.evaluate(()=>{
     const cs=e=>getComputedStyle(e);const size=e=>parseFloat(cs(e).fontSize);
-    const cards=[...document.querySelectorAll('.clip-card')];const c=cards[1];const thumb=c.querySelector('.clip-thumb');
+    const cards=[...document.querySelectorAll('.clip-card')];const shorts=document.querySelectorAll('.short-card').length;const c=cards[1];const thumb=c.querySelector('.clip-thumb');
     const tb=thumb.getBoundingClientRect();
     const overThumb=[...c.querySelectorAll('*')].filter(e=>!thumb.contains(e)).filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&b.top<tb.bottom-1&&b.bottom>tb.top+1&&b.left<tb.right-1&&b.right>tb.left+1;}).map(e=>e.className);
-    return {count:cards.length,shown:Number(document.getElementById('clipCount').textContent),
+    return {count:cards.length+shorts,shown:Number(document.getElementById('clipCount').textContent),
      opacity:cards.slice(0,6).map(e=>cs(e).opacity),transform:cards.slice(0,6).map(e=>cs(e).transform),
      tag:thumb.tagName,onThumb:[...thumb.children].map(e=>e.className||e.tagName),overThumb,
      title:size(c.querySelector('.clip-title')),date:size(c.querySelector('.clip-date')),type:size(c.querySelector('.clip-type')),
@@ -91,7 +91,7 @@ try{
  // Player: opens from the picture, takes focus, closes on Escape and the close button, returns focus.
  {
   const {context,page}=await open({width:1600,height:900});
-  const thumb=page.locator('.clip-thumb').first();
+  const thumb=page.locator('.clip-card .clip-thumb').first();
   const id=await thumb.getAttribute('data-clip');
   await thumb.click();
   let s=await page.evaluate(()=>({open:document.getElementById('clipModal').classList.contains('open'),src:document.getElementById('clipFrame').getAttribute('src'),
@@ -117,7 +117,7 @@ try{
  {
   const {context,page}=await open({width:1600,height:900});
   await page.click('.game-btn[data-game="destiny"]');
-  let s=await page.evaluate(()=>({shown:[...document.querySelectorAll('.clip-card:not(.hidden)')].map(c=>c.dataset.game),count:Number(document.getElementById('clipCount').textContent),
+  let s=await page.evaluate(()=>({shown:[...document.querySelectorAll('.clip-card:not(.hidden),.short-card:not(.hidden)')].map(c=>c.dataset.game),count:Number(document.getElementById('clipCount').textContent),
    sections:[...document.querySelectorAll('.game-section:not(.hidden)')].map(e=>e.dataset.section),pressed:[...document.querySelectorAll('.game-btn')].map(b=>b.getAttribute('aria-pressed'))}));
   assert.ok(s.shown.length>0&&s.shown.every(g=>g==='destiny'),'Game filter shows only that game');
   assert.equal(s.count,s.shown.length,'Count follows the filter');
@@ -127,7 +127,7 @@ try{
   s=await page.evaluate(()=>[...document.querySelectorAll('.clip-card:not(.hidden)')].map(c=>c.dataset.game+'/'+c.dataset.type));
   assert.ok(s.every(v=>v==='destiny/guide'),'Game and type combine');
   await page.click('.game-btn[data-game="all"]');await page.click('.type-btn[data-type="all"]');
-  s=await page.evaluate(()=>({hidden:document.querySelectorAll('.clip-card.hidden').length,count:Number(document.getElementById('clipCount').textContent),total:document.querySelectorAll('.clip-card').length}));
+  s=await page.evaluate(()=>({hidden:document.querySelectorAll('.clip-card.hidden,.short-card.hidden').length,count:Number(document.getElementById('clipCount').textContent),total:document.querySelectorAll('.clip-card,.short-card').length}));
   assert.ok(s.hidden===0&&s.count===s.total,'All and All show every clip');
   await context.close();
  }
@@ -137,9 +137,53 @@ try{
  for(const [youtube,expect] of [['ok',/\/maxresdefault\.jpg$/],['tiny',/\/hqdefault\.jpg$/],['missing',/\/img\/games\/[^/]+$/]]){
   const {context,page}=await open({width:1600,height:900,youtube});
   await page.waitForTimeout(600);
-  const src=await page.evaluate(()=>[...document.querySelectorAll('.clip-thumb img')].slice(0,3).map(i=>({src:i.currentSrc||i.src,w:i.naturalWidth})));
+  const src=await page.evaluate(()=>[...document.querySelectorAll('.clip-card .clip-thumb img')].slice(0,3).map(i=>({src:i.currentSrc||i.src,w:i.naturalWidth})));
   assert.ok(src.every(i=>expect.test(i.src)&&i.w>120),`Thumbnails with YouTube ${youtube}: ${JSON.stringify(src)}`);
   await context.close();
  }
- console.log('CLIPS_CARDS=PASS 1600 and 390, motion and reduced motion: visible at rest, clean picture, readable sizes, player focus, filters, thumbnail fallbacks');
+ // Shorts (Miguel, 28 Dec 2026): their own block, apart from the full guides. On a wide screen the
+ // guides and Shorts sit side by side and fill the page; below that Shorts are one row that swipes
+ // inside its own box. A Short opens upright, follows the filters and never shows as a guide too.
+ for(const [width,height,side,cols] of [[2200,1080,true,3],[1600,900,true,3],[1280,800,true,2],[820,1100,false,0],[390,844,false,0]]){
+  const {context,page}=await open({width,height});
+  const label=`Shorts ${width}px`;
+  const measure=()=>page.evaluate(()=>{
+   const box=e=>{const b=e.getBoundingClientRect();return {l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width,h:b.height};};
+   const seen=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent);
+   const shorts=seen('.short-card'),guides=seen('.clip-card'),thumb=shorts[0]?.querySelector('.clip-thumb');
+   return {shorts:shorts.length,guides:guides.length,short:shorts[0]&&box(shorts[0]),guide:guides[0]&&box(guides[0]),grid:box(document.getElementById('clipsGrid')),wide:box(document.querySelector('.clips-wide')),
+    block:shorts[0]&&box(document.getElementById('shorts')),aspect:thumb?box(thumb).w/box(thumb).h:0,radius:shorts[0]&&[getComputedStyle(shorts[0]).borderRadius,getComputedStyle(guides[0]||shorts[0]).borderRadius],
+    heads:[...document.querySelectorAll('.game-section-label')].map(e=>getComputedStyle(e).letterSpacing+getComputedStyle(e).fontSize),
+    inGuides:shorts.filter(e=>document.querySelector(`#clipsGrid [data-clip="${e.querySelector('.clip-thumb').dataset.clip}"]`)).length,
+    title:shorts[0]?parseFloat(getComputedStyle(shorts[0].querySelector('.short-title')).fontSize):0,link:shorts[0]?.querySelector('.short-link').getBoundingClientRect().height,
+    cols:new Set(shorts.map(e=>Math.round(e.getBoundingClientRect().left))).size,count:Number(document.getElementById('clipCount').textContent),scrollX:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+  });
+  let s=await measure();
+  assert.ok(s.shorts>0&&s.inGuides===0,`${label}: Shorts show once, apart from the guides`);
+  assert.ok(Math.abs(s.aspect-9/16)<0.02,`${label}: upright pictures (${s.aspect})`);
+  assert.equal(s.radius[0],s.radius[1],`${label}: Shorts and guide cards share the same corners`);
+  assert.equal(new Set(s.heads).size,1,`${label}: the Shorts heading matches the game headings`);
+  assert.ok(s.title>=15&&s.link>=32,`${label}: readable title ${s.title}px, link ${s.link}px`);
+  assert.equal(s.count,s.shorts+s.guides,`${label}: the count covers guides and Shorts`);
+  assert.equal(s.scrollX,0,`${label}: no horizontal page scroll`);
+  if(side){
+   assert.ok(s.wide.w>=Math.min(width-80,2320)-1,`${label}: the page uses the full width (${s.wide.w}px)`);
+   assert.ok(s.block.l>=s.grid.r&&Math.abs(s.block.r-s.wide.r)<2&&Math.abs(s.short.t-s.guide.t)<2,`${label}: guides left, Shorts right, level with each other`);
+   assert.equal(s.cols,Math.min(cols,s.shorts),`${label}: ${s.cols} Shorts across`);
+  }else assert.ok(s.block.b<=s.guide.t&&s.block.r<=width,`${label}: one row of Shorts above the guides, inside the page`);
+  await page.click('.game-btn[data-game="god-of-war"]');
+  s=await measure();
+  assert.ok(s.shorts===0&&!(await page.locator('#shorts').isVisible()),`${label}: a game with no Shorts hides the block`);
+  assert.ok(Math.abs(s.grid.w-s.wide.w)<2,`${label}: the guides then take the whole width`);
+  await page.click('.game-btn[data-game="all"]');
+  await page.locator('.short-thumb').first().click();
+  s=await page.evaluate(()=>{const b=e=>document.querySelector(e).getBoundingClientRect();const f=b('.clip-modal-frame');return {aspect:f.width/f.height,close:b('#clipClose').top,end:b('#clipSource').bottom,h:innerHeight,src:document.getElementById('clipFrame').getAttribute('src'),id:document.querySelector('.short-thumb').dataset.clip};});
+  assert.ok(Math.abs(s.aspect-9/16)<0.02&&s.src.includes(`/embed/${s.id}?`),`${label}: a Short plays upright`);
+  assert.ok(s.close>=0&&s.end<=s.h,`${label}: Close, the player and the title all fit (${Math.round(s.close)} to ${Math.round(s.end)} of ${s.h})`);
+  await page.keyboard.press('Escape');
+  await page.locator('.clip-card .clip-thumb').first().click();
+  assert.ok(await page.evaluate(()=>{const f=document.querySelector('.clip-modal-frame').getBoundingClientRect();return Math.abs(f.width/f.height-16/9)<0.02;}),`${label}: a guide still plays wide`);
+  await context.close();
+ }
+ console.log('CLIPS_CARDS=PASS 1600 and 390, motion and reduced motion: visible at rest, clean picture, readable sizes, player focus, filters, thumbnail fallbacks, Shorts in their own block from 2200 to 390');
 }finally{await browser.close();server.close();}
