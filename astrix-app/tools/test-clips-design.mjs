@@ -22,7 +22,7 @@ function checkDesign(html,label){
   assert.ok(body.includes('ax-stroke'),`${label}: body.ax-stroke (strobe stroke) is present`);
   assert.match(html,/<link rel="stylesheet" href="\/css\/astrix-brand\.css\?v=[^"]+">/,`${label}: the brand stylesheet link is present`);
   assert.match(html,/<link rel="stylesheet" href="\/astrix-app\/shared\/astrix-paradox-background\.css\?v=[^"]+">/,`${label}: the map background stylesheet link is present`);
-  for(const marker of ['<!-- CLIPS:START -->','<!-- CLIPS:END -->','<!-- CLIPS-COUNT:START -->','<!-- CLIPS-COUNT:END -->','<!-- CLIPS-GAMES:START -->','<!-- CLIPS-GAMES:END -->'])
+  for(const marker of ['<!-- CLIPS:START -->','<!-- CLIPS:END -->','<!-- CLIPS-COUNT:START -->','<!-- CLIPS-COUNT:END -->','<!-- CLIPS-GAMES:START -->','<!-- CLIPS-GAMES:END -->','<!-- SHORTS:START -->','<!-- SHORTS:END -->'])
     assert.equal(html.split(marker).length-1,1,`${label}: ${marker} appears once`);
   // Every filter is a shared flat chip (css/astrix-brand.css .ax-chip).
   const buttons=[...html.matchAll(/<button class="([^"]*(?:filter-btn|news-filter)[^"]*)"/g)].map(match=>match[1].split(/\s+/));
@@ -90,6 +90,36 @@ try{
   assert.match(withNew,/<button class="ax-chip filter-btn game-btn" data-game="test-new-game" aria-pressed="false">Test New Game<\/button>/,'The new chip uses the chip classes on the page');
   assert.deepEqual(clipIds(withNew),ids,'Adding a playlist keeps every existing clip');
   checkDesign(withNew,'after adding a playlist');
+
+  // Shorts come from the channel's own list. A Short that is also in a game's playlist shows once,
+  // with the Shorts, and a list that cannot be read keeps the Shorts and still updates the guides.
+  const shortsRun=(file,shorts)=>execFileSync(python,['-B','-c',[
+    'import sys,urllib.error',
+    'import scripts.build_clips as clips',
+    'clips.API_KEY="test"',
+    'def fetch(playlist_id):',
+    `  if playlist_id==clips.SHORTS_PLAYLIST: ${shorts}`,
+    '  return [{"id":"GUIDE000001","title":"|Guide| Path of Exile 2 - A Guide","published":"2026-12-28T00:00:00Z"},{"id":"SHORT000001","title":"|Boss| Path of Exile 2 - A Short","published":"2026-12-28T00:00:00Z"}] if playlist_id==clips.PLAYLISTS[0]["id"] else []',
+    'clips.fetch_playlist=fetch',
+    'clips.fetch_durations=lambda ids:{i:"PT20S" for i in ids}',
+    `sys.argv=["build_clips.py","--page",${JSON.stringify(file)}]`,
+    'clips.main()'
+  ].join('\n')],{cwd:root,stdio:'pipe'});
+  const shortsBlock=html=>html.split('<!-- SHORTS:START -->')[1].split('<!-- SHORTS:END -->')[0];
+  const withShorts=join(dir,'shorts.html');
+  writeFileSync(withShorts,original);
+  shortsRun(withShorts,'return [{"id":"SHORT000001","title":"|Boss| Path of Exile 2 - A Short","published":"2026-12-28T00:00:00Z"},{"id":"SHORT000002","title":"Some Other Game - Clip","published":"2026-12-27T00:00:00Z"}]');
+  const shortsPage=readFileSync(withShorts,'utf8');
+  assert.deepEqual(clipIds(shortsBlock(shortsPage)),['SHORT000001','SHORT000002'],'Shorts show newest first, a game without a playlist included');
+  assert.match(shortsBlock(shortsPage),/data-game="path-of-exile-2" data-type="boss"/,'A Short takes its game and type from its title');
+  assert.equal(shortsPage.split('data-clip="SHORT000001"').length-1,1,'A Short also in a game playlist shows once');
+  assert.ok(clipIds(shortsPage).includes('GUIDE000001'),'The guides still update');
+  assert.equal(clipCount(shortsPage),clipIds(shortsPage).length,'The count covers guides and Shorts');
+  const unread=join(dir,'unread.html');
+  writeFileSync(unread,original);
+  shortsRun(unread,'raise urllib.error.HTTPError("x",404,"not found",None,None)');
+  assert.equal(shortsBlock(readFileSync(unread,'utf8')),shortsBlock(once),'An unreadable Shorts list keeps the Shorts on the page');
+  assert.ok(clipIds(readFileSync(unread,'utf8')).includes('GUIDE000001'),'and never stops the guides');
 
   // Without the markers the builder stops and leaves the file untouched.
   const bare=join(dir,'bare.html');

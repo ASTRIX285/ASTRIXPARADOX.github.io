@@ -38,8 +38,9 @@
   <style>
     /* Keep this page and the automated builder in sync: readable text uses the shared palette. */
     .footer-copy{color:var(--grey)}
+    :root{--clips-wide:2320px}
     .filter-wrap{background:var(--dark-2);border-bottom:1px solid rgba(139,0,0,0.25);padding:0 40px}
-    .filter-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+    .filter-inner{max-width:var(--clips-wide);margin:0 auto;display:flex;flex-direction:column;gap:0}
     .filter-row{display:flex;align-items:center;gap:0;min-height:52px;border-bottom:1px solid rgba(139,0,0,0.1)}
     .filter-row:last-child{border-bottom:none}
     .filter-label{min-width:60px;padding-right:16px;border-right:1px solid rgba(139,0,0,0.2);margin-right:8px;flex-shrink:0}
@@ -54,7 +55,7 @@
     .game-section{margin-bottom:60px}
     /* Cards: the picture stays clean (only the play mark and the running time on it), the
        words sit underneath at a readable size. Visible at rest: no scroll reveal. */
-    .clips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+    .clips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
     .clip-card{display:flex;flex-direction:column;background:var(--ax-panel);border:1px solid var(--ax-line,#2c2c30);overflow:hidden;position:relative;transition:border-color .2s ease}
     .clip-card.hidden{display:none}
     .clip-thumb{display:block;width:100%;aspect-ratio:16/9;position:relative;margin:0;padding:0;border:0;background:var(--ax-black);cursor:pointer;overflow:hidden}
@@ -73,10 +74,45 @@
     .clip-link{margin-left:auto;font:600 13px/1 var(--ax-font-body);letter-spacing:.08em;text-transform:uppercase;color:#dcdcda;text-decoration:none;padding:10px 0}
     .clip-link:hover,.clip-link:focus-visible{color:var(--ax-ember-hi)}
     @media (hover:hover) and (pointer:fine){
-      .clip-card:hover{border-color:var(--ax-ember)}
-      .clip-card:hover .clip-thumb img{transform:scale(1.03)}
-      .clip-card:hover .clip-play{background:var(--ax-ember-hi)}
+      .clip-card:hover,.short-card:hover{border-color:var(--ax-ember)}
+      .clip-card:hover .clip-thumb img,.short-card:hover .clip-thumb img{transform:scale(1.03)}
+      .clip-card:hover .clip-play,.short-card:hover .clip-play{background:var(--ax-ember-hi)}
     }
+    /* Wide screens: the page uses the full width, guides on the left and Shorts in their own
+       block on the right. With no Shorts showing, the guides take the whole width. */
+    .clips-wide{max-width:var(--clips-wide);margin:0 auto}
+    .section.clips-section{padding-left:40px;padding-right:40px}
+    .shorts.hidden,.short-card.hidden{display:none}
+    .shorts{min-width:0;margin-bottom:60px}
+    .shorts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+    .short-card{display:flex;flex-direction:column;min-width:0;background:var(--ax-map-panel,var(--ax-panel));border:1px solid var(--ax-hairline,#2c2c30);overflow:hidden;position:relative;transition:border-color .2s ease}
+    .short-card{border-radius:var(--apx-radius-md);box-shadow: inset 0 1px 0 var(--apx-hairline), 0 14px 34px -22px rgb(0 0 0 / 70%)}
+    .short-thumb{aspect-ratio:9/16}
+    .short-thumb .clip-play{width:46px;height:46px;margin:-23px 0 0 -23px}
+    .short-body{display:flex;flex-direction:column;gap:8px;padding:12px 12px 6px}
+    .short-title{margin:0;font:600 15px/1.35 var(--ax-font-body);color:var(--white);text-wrap:pretty}
+    .short-game{font:600 13px/1.2 var(--ax-font-body);color:var(--ax-ember-hi)}
+    .short-date{font:400 13px/1.2 var(--ax-font-body);color:#c9c9c8}
+    .short-link{margin:0;align-self:flex-start}
+    @media(min-width:1180px){
+      .clips-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,34%);column-gap:32px;align-items:start}
+      .clips-layout #clipsGrid{grid-column:1;grid-row:1;min-width:0}
+      .clips-layout .shorts{grid-column:2;grid-row:1}
+      .clips-layout:not(:has(.shorts:not(.hidden))) #clipsGrid{grid-column:1/-1}
+      .clips-layout:not(:has(.game-section:not(.hidden))) .shorts{grid-column:1/-1}
+      .clips-layout:not(:has(.game-section:not(.hidden))) .shorts-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+    }
+    @media(min-width:1180px) and (max-width:1439px){.shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1900px){.clips-grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
+    /* Tablet and phone: one row of Shorts above the guides that swipes inside its own box. */
+    @media(max-width:1179px){
+      .shorts{margin-bottom:36px}
+      .shorts-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--ax-line-hi,#46464c) transparent}
+      .short-card{flex:0 0 clamp(140px,38vw,200px);scroll-snap-align:start}
+    }
+    @media(max-width:768px){.section.clips-section{padding-left:20px;padding-right:20px}}
+    .clip-modal.is-short .clip-modal-inner{width:min(92vw,calc((100dvh - 270px)*9/16))}
+    .clip-modal.is-short .clip-modal-frame{padding-top:177.78%}
     .clip-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(11,11,12,.95);align-items:center;justify-content:center}
     .clip-modal.open{display:flex}
     .clip-modal-inner{position:relative;width:92vw;max-width:1100px}
@@ -89,7 +125,7 @@
     .clip-modal-source{font:400 14px/1.4 var(--ax-font-body);letter-spacing:.08em;color:#c9c9c8;text-align:center;margin-top:6px;text-transform:uppercase}
     .clips-stats{display:flex;gap:24px;align-items:center;padding:12px 0;font:400 14px/1.4 var(--ax-font-body);letter-spacing:.08em;color:#c9c9c8;border-bottom:1px solid var(--ax-line,#2c2c30);margin-bottom:24px;flex-wrap:wrap;text-transform:uppercase}
     .clips-stats span{color:var(--white)}
-    @media (prefers-reduced-motion:reduce){.clip-thumb img,.clip-play{transition:none}.clip-card:hover .clip-thumb img{transform:none}}
+    @media (prefers-reduced-motion:reduce){.clip-thumb img,.clip-play{transition:none}.clip-card:hover .clip-thumb img,.short-card:hover .clip-thumb img{transform:none}}
     @media(max-width:768px){.clips-grid{grid-template-columns:1fr;gap:16px}.filter-wrap{padding:0 20px}.filter-row{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}.filter-label{min-width:0;padding:0;margin:0;border-right:0}.filter-pills{padding:0}}
   </style>
   <script src="../astrix-app/shared/astrix-embers.js?v=20260925-embers-1" defer></script>
@@ -192,12 +228,66 @@
   </div>
 </div>
 
-<section class="section" style="background:var(--dark);padding-top:32px;">
-  <div style="max-width:1100px;margin:0 auto;">
+<section class="section clips-section" style="background:var(--dark);padding-top:32px;">
+  <div class="clips-wide">
     <div class="clips-stats">
-      SHOWING <span id="clipCount"><!-- CLIPS-COUNT:START -->61<!-- CLIPS-COUNT:END --></span> CLIPS
+      SHOWING <span id="clipCount"><!-- CLIPS-COUNT:START -->64<!-- CLIPS-COUNT:END --></span> CLIPS
       &nbsp;&middot;&nbsp; <a href="https://www.youtube.com/@ASTRIXPARADOX" target="_blank" style="color:var(--gold);font-family:'bahnschrift-semicondensed',monospace;font-size:11px;letter-spacing:2px;">SUBSCRIBE ON YOUTUBE &#8599;</a>
     </div>
+    <div class="clips-layout">
+    <!-- SHORTS:START -->
+      <aside class="shorts" id="shorts" aria-labelledby="shortsTitle">
+        <div class="game-section-header">
+          <div class="game-section-line"></div>
+          <span class="game-section-label" id="shortsTitle" role="heading" aria-level="2">Shorts</span>
+          <div class="game-section-line"></div>
+        </div>
+        <div class="shorts-grid">
+
+      <div class="short-card" data-game="path-of-exile-2" data-type="boss">
+        <button class="clip-thumb short-thumb" type="button" data-clip="nHgXk4OuOVc" data-short="true" data-label="Krutog Kill With 25% Life Left" data-source="Path of Exile 2 | Short" aria-label="Play Short: Krutog Kill With 25% Life Left">
+          <img src="https://img.youtube.com/vi/nHgXk4OuOVc/oar2.jpg" data-fallback="https://img.youtube.com/vi/nHgXk4OuOVc/hqdefault.jpg|../img/games/path-of-exile-2.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          <span class="clip-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="clip-duration">0:23</span>
+        </button>
+        <div class="short-body">
+          <p class="short-title">Krutog Kill With 25% Life Left</p>
+          <span class="short-game">Path of Exile 2</span>
+          <span class="short-date">Dec 28, 2026</span>
+          <a class="clip-link short-link" href="https://www.youtube.com/shorts/nHgXk4OuOVc" target="_blank" rel="noopener">On YouTube</a>
+        </div>
+      </div>
+
+      <div class="short-card" data-game="path-of-exile-2" data-type="boss">
+        <button class="clip-thumb short-thumb" type="button" data-clip="5KxYaTWscMI" data-short="true" data-label="Watch Krutog&#x27;s Health Bar Melt" data-source="Path of Exile 2 | Short" aria-label="Play Short: Watch Krutog&#x27;s Health Bar Melt">
+          <img src="https://img.youtube.com/vi/5KxYaTWscMI/oar2.jpg" data-fallback="https://img.youtube.com/vi/5KxYaTWscMI/hqdefault.jpg|../img/games/path-of-exile-2.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          <span class="clip-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="clip-duration">0:17</span>
+        </button>
+        <div class="short-body">
+          <p class="short-title">Watch Krutog's Health Bar Melt</p>
+          <span class="short-game">Path of Exile 2</span>
+          <span class="short-date">Dec 28, 2026</span>
+          <a class="clip-link short-link" href="https://www.youtube.com/shorts/5KxYaTWscMI" target="_blank" rel="noopener">On YouTube</a>
+        </div>
+      </div>
+
+      <div class="short-card" data-game="path-of-exile-2" data-type="boss">
+        <button class="clip-thumb short-thumb" type="button" data-clip="V6CCvBxFGlQ" data-short="true" data-label="Krutog Killed Me, Round 2" data-source="Path of Exile 2 | Short" aria-label="Play Short: Krutog Killed Me, Round 2">
+          <img src="https://img.youtube.com/vi/V6CCvBxFGlQ/oar2.jpg" data-fallback="https://img.youtube.com/vi/V6CCvBxFGlQ/hqdefault.jpg|../img/games/path-of-exile-2.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          <span class="clip-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="clip-duration">0:26</span>
+        </button>
+        <div class="short-body">
+          <p class="short-title">Krutog Killed Me, Round 2</p>
+          <span class="short-game">Path of Exile 2</span>
+          <span class="short-date">Dec 28, 2026</span>
+          <a class="clip-link short-link" href="https://www.youtube.com/shorts/V6CCvBxFGlQ" target="_blank" rel="noopener">On YouTube</a>
+        </div>
+      </div>
+        </div>
+      </aside>
+    <!-- SHORTS:END -->
     <div id="clipsGrid">
     <!-- CLIPS:START -->
       <div class="game-section" data-section="path-of-exile-2">
@@ -1227,6 +1317,7 @@
       </div>
     <!-- CLIPS:END -->
     </div>
+    </div>
   </div>
 </section>
 
@@ -1265,7 +1356,7 @@
       btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
       if(dim==='game') activeGame=btn.dataset.game; else activeType=btn.dataset.type;
       var count=0;
-      document.querySelectorAll('.clip-card').forEach(function(card){
+      document.querySelectorAll('.clip-card,.short-card').forEach(function(card){
         var show=(activeGame==='all'||card.dataset.game===activeGame)&&(activeType==='all'||card.dataset.type===activeType);
         card.classList.toggle('hidden',!show);
         if(show) count++;
@@ -1273,6 +1364,8 @@
       document.querySelectorAll('.game-section').forEach(function(sec){
         sec.classList.toggle('hidden',sec.querySelectorAll('.clip-card:not(.hidden)').length===0);
       });
+      var shorts=document.getElementById('shorts');
+      if(shorts) shorts.classList.toggle('hidden',shorts.querySelectorAll('.short-card:not(.hidden)').length===0);
       document.getElementById('clipCount').textContent=count;
     }
     function openClip(thumb){
@@ -1280,6 +1373,7 @@
       frame.src='https://www.youtube.com/embed/'+encodeURIComponent(thumb.dataset.clip)+'?autoplay=1&rel=0';
       document.getElementById('clipLabel').textContent=thumb.dataset.label;
       document.getElementById('clipSource').textContent=thumb.dataset.source;
+      modal.classList.toggle('is-short',thumb.dataset.short==='true');
       modal.classList.add('open');
       document.body.style.overflow='hidden';
       closeBtn.focus();
